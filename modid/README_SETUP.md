@@ -87,6 +87,14 @@ The lines go to `logs/latest.log`.
 
 "Show All Hidden Particles" (Dev > Mod Settings) brings back every particle this mod hides, straight away.
 
+## Hide Particles (Misc)
+
+On by default, with a switch for each kind: explosions, damage hearts and sword sweeps, hit sparks and arrow trails, mob
+death clouds, potion swirls, block breaking bits, fireworks, falling leaves with ash and rain splashes, and smoke and
+flames (off by default). Only what is drawn changes; sounds stay, and features that read particles keep working.
+Explosions, damage hearts and sword sweeps are always hidden. Of the other kinds, only the ones your own game makes are
+hidden, because the ones Hypixel sends can mean something (burrows, Wishing Compass, powder chests, boss warnings).
+
 ## What's new in this version
 
 - **Mod Settings tab** (top of the sidebar, opens by default): "Edit HUD" opens a screen where you drag overlays
