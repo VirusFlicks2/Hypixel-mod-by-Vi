@@ -2,7 +2,6 @@ package vi.modid.client;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -113,7 +112,7 @@ public final class ChestValueClient {
 
     public static void register(ChestValueFeature f) {
         feature = f;
-        f.kismetLog.load(FabricLoader.getInstance().getConfigDir());
+        f.kismetLog.init();
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             watchReroll(mc);
             if (feature.isEnabled() && chestMenu() != null) {
@@ -219,6 +218,10 @@ public final class ChestValueClient {
                 id = lore.isEmpty() ? "" : ItemPricer.idFor(DungeonRun.clean(lore.get(0)));
             }
         }
+        if (id.equals("PET")) { // every pet shares this id: its price is listed by type and rarity
+            CustomData data = st.get(DataComponents.CUSTOM_DATA);
+            id = data == null ? id : DungeonProfitLogic.petPriceId(data.copyTag().getStringOr("petInfo", ""));
+        }
         if (id.isEmpty()) id = ItemPricer.idFor(name);
         double each = bazaar(id);
         if (each <= 0 && feature.lowestBin.get()) each = LowestBinPrices.SHARED.price(id);
@@ -251,6 +254,7 @@ public final class ChestValueClient {
             ItemStack st = s.getItem();
             if (log != null && !st.isEmpty()) log.append("\n  slot ").append(s.index).append(": '").append(Text.name(st))
                     .append("' x").append(st.getCount()).append(" id=").append(Text.skyblockId(st))
+                    .append(" pet=").append(st.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getStringOr("petInfo", ""))
                     .append(" lore=").append(String.join(" / ", Text.lore(st)));
             if (isFiller(st)) continue;
             out.add(new Priced(name(st), st.getCount(), value(st)));

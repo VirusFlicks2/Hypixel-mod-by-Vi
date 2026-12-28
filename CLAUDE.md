@@ -7,6 +7,7 @@ package `vi.modid` (kept from the template on purpose), display name "Mod by Vi"
 ## Layout
 
 The Gradle project is in `modid/`, not the repo root. Run every Gradle command from there.
+For where things live, read `modid/CODE_MAP.md` first. When you give a helper a job, name the files to open.
 
 ```
 modid/
@@ -32,17 +33,19 @@ Debug switches and test tools show on the Dev tab, not on the feature: end the s
 `addDev(...)`. They stay fields of their own feature and save there. Never give a feature `Category.DEV`.
 To hide particles, add a rule with `HiddenParticles.register(...)` and nowhere else, so the Dev tab's "Show All Hidden
 Particles" switch brings them back. Never cancel the particle packet: other mods read it too.
-Config files are written to the game's `config/skyhub_*.json`.
+Config files are written to the game's `config/skyhub_*.json`. Stats and trackers are kept per SkyBlock profile in
+`config/skyhub_profiles/<profile id>/`: add the file name to `Profiles.FILES`, then call `Profiles.store(save, load)`, where load
+asks `Profiles.file(name)` for the path and starts from empty. `TrackerFiles.bind` and `PeriodTracker` already do this.
 
 ## Branches
 
 Only four long-lived branches. Changes move one way: your own branch, then `beta`, then `main`.
 
-- One branch per owner: `brady` for Brady, and one for his friend. All of an owner's work goes on their own branch;
+- One branch per owner: `virusflicks` for VirusFlicks, and `bolts` for Bolts. All of an owner's work goes on their own branch;
   don't start a new branch per feature, and don't push to the other owner's branch.
 - `beta`: both owners' work combined, and the jar to test. Merge into it with a merge commit, never a squash.
   Nothing is written directly on `beta` except what is needed to make the two sides fit together.
-- `main`: only what has been tested in game from `beta`, and only with Brady's go-ahead.
+- `main`: only what has been tested in game from `beta`, and only with VirusFlicks's go-ahead.
 - After `beta` changes, merge `beta` back into your own branch before starting new work, so the two sides stay close.
 
 ## Build

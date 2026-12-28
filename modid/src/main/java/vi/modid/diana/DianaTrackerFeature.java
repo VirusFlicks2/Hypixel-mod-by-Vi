@@ -1,5 +1,6 @@
 package vi.modid.diana;
 
+import vi.modid.core.Profiles;
 import vi.modid.core.SafeFiles;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -149,16 +150,20 @@ public class DianaTrackerFeature extends Feature {
 
     public void init(Path configDir) {
         prices.init(configDir);
-        file = configDir.resolve("skyhub_diana.json");
+        Profiles.store(this::saveOnExit, this::load);
+    }
+
+    private void load() {
+        file = Profiles.file("skyhub_diana.json");
         Map<Integer, DianaStats> terms = new LinkedHashMap<>();
         Map<Integer, DianaStats> loaded = SafeFiles.readJson(file, GSON, new TypeToken<Map<Integer, DianaStats>>() {}.getType(), LOGGER);
         if (loaded != null) terms.putAll(loaded);
         terms.values().removeIf(java.util.Objects::isNull);
         tracker = new DianaTracker(terms);
-        periodsFile = configDir.resolve("skyhub_diana_periods.json");
+        periodsFile = Profiles.file("skyhub_diana_periods.json");
         tracker.load(SafeFiles.readJson(periodsFile, GSON, new TypeToken<Periods<DianaStats>>() {}.getType(), LOGGER));
 
-        sinceFile = configDir.resolve("skyhub_diana_since.json");
+        sinceFile = Profiles.file("skyhub_diana_since.json");
         DianaSince.Data sd = SafeFiles.readJson(sinceFile, GSON, DianaSince.Data.class, LOGGER);
         since = new DianaSince(sd);
     }
@@ -200,20 +205,52 @@ public class DianaTrackerFeature extends Feature {
 
     public void onChat(String plain) {
         DianaChat.Event e = DianaChat.parse(plain);
-        if (e == null) return;
+        if (e == null) {
+            if (isEnabled()) otherLine(plain);
+            return;
+        }
         // Burrow lines only happen while digging in the Hub. Remembered even with the tracker off,
         // so other features (Mining Profit) can tell you're doing Diana.
         if (e.kind() != DianaChat.Kind.DROP || e.dugOut()) { lastDigMs = System.currentTimeMillis(); leftMs = 0; }
         if (!isEnabled()) return;
         if (debug.get()) LOGGER.info("[diana chat] '{}' -> {}", plain, e);
+        if (debug.get() && e.kind() == DianaChat.Kind.DROP && !DianaDrops.counts(e))
+            LOGGER.info("[diana chat] not counted, not a known Diana drop: '{}'", e.item());
         long now = System.currentTimeMillis();
         if (e.kind() == DianaChat.Kind.MOB) since.onMob(e.item());
-        if (e.kind() == DianaChat.Kind.DROP && (e.dugOut() || tracker.dianaRecentlyNow(now))) since.onDrop(e.item());
+        // a drop from someone else's mob does not end your own "since" streak
+        if (e.kind() == DianaChat.Kind.DROP && DianaDrops.counts(e) && !tracker.shared(e, now)
+                && (e.dugOut() || tracker.dianaRecentlyNow(now)))
+            since.onDrop(e.item());
         tracker.onChat(e, now);
     }
 
+    /** Lines that are not a dig, mob or drop themselves but change what a drop means. */
+    private void otherLine(String plain) {
+        long now = System.currentTimeMillis();
+        if (DianaChat.isLootShare(plain)) {
+            if (debug.get()) LOGGER.info("[diana chat] loot share: '{}'", plain);
+            tracker.onLootShare(now);
+            return;
+        }
+        DianaChat.Helmet helmet = DianaChat.helmet(plain);
+        if (helmet == null) {
+            if (debug.get() && (plain.contains("JACKPOT!") || plain.contains("WOMP WOMP!")))
+                LOGGER.info("[diana helmet] line not understood: '{}'", plain);
+            return;
+        }
+        DianaTracker.MobDrop drop = tracker.onArchfiend(helmet, now);
+        if (debug.get()) LOGGER.info("[diana helmet] '{}' -> {}", plain, drop == null ? "no Diana drop to change" : drop);
+        // a deleted drop never happened, so its "since" streak goes on
+        if (drop != null && !helmet.doubled() && !drop.shared()) since.onDropDeleted(drop.item());
+    }
+
     public void onSackItem(String name, long amount) {
-        if (isEnabled()) tracker.onSackItem(name, amount, System.currentTimeMillis());
+        if (!isEnabled()) return;
+        long now = System.currentTimeMillis();
+        if (debug.get() && amount > 0 && tracker.dianaRecentlyNow(now) && !DianaDrops.isDianaItem(name))
+            LOGGER.info("[diana sack] not counted, not a known Diana drop: {} x{}", name, amount);
+        tracker.onSackItem(name, amount, now);
     }
 
     public void onHelmet(String crownUuid, long coins) {
@@ -477,7 +514,7 @@ public class DianaTrackerFeature extends Feature {
         save();
         try {
             // the numbers from before the first import, in case you want them back
-            Path before = file.resolveSibling("skyhub_diana.before-sbo.json");
+            Path before = Profiles.file("skyhub_diana.before-sbo.json");
             if (Files.exists(file) && !Files.exists(before)) Files.copy(file, before);
         } catch (java.io.IOException e) {
             LOGGER.warn("Could not back up {}", file, e);

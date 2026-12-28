@@ -9,7 +9,6 @@ import vi.modid.tracker.TrackerFiles;
 import vi.modid.tracker.TrackerUi;
 import vi.modid.tracker.Views;
 
-import java.nio.file.Path;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -18,7 +17,7 @@ import java.util.Map;
 
 /**
  * Hunting > Hunting Tracker: shards caught (Session, Daily and Total), shards/hour and Bazaar value/hour.
- * Shards are counted from chat messages that name a shard (see HuntingClient), and also added to your
+ * Shards are counted from the chat lines for a new catch (see ShardChat), and also added to your
  * saved shard counts so the Shard Planner stays current between Hunting Box visits.
  */
 public class HuntingTrackerFeature extends Feature {
@@ -59,8 +58,8 @@ public class HuntingTrackerFeature extends Feature {
         return add(s);
     }
 
-    public void init(Path configDir) {
-        TrackerFiles.bind(log, configDir.resolve("skyhub_hunting_periods.json"), Pile.class);
+    public void init() {
+        TrackerFiles.bind(log, "skyhub_hunting_periods.json", Pile.class);
     }
 
     public void onShard(ShardData.Shard s, int amount) {

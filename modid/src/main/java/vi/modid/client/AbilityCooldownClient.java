@@ -42,7 +42,8 @@ import static vi.modid.hud.Panel.*;
  *    when you right-click with the item. A right-click with a mana ability also counts unless Hypixel answers
  *    "not enough mana" or "on cooldown" within a moment;
  *  - "This ability is on cooldown for 3s." corrects the timer to what Hypixel says.
- * Dungeon class abilities announce themselves ("... is now available!"); those are passed on as an alert.
+ * Dungeon class and pickaxe abilities announce themselves ("... is now available!"): a running timer for that
+ * ability ends there, and it is passed on as an alert.
  * Hotbar: each hotbar slot whose item has an ability cooling down gets a countdown (and a darkening that shrinks as
  * the cooldown runs out), so you can see it at a glance while swapping items, wherever you are.
  * Hints: low health while a heal ability is ready, and big abilities ready when your slayer boss spawns.
@@ -60,7 +61,7 @@ public final class AbilityCooldownClient {
     private static final Pattern NO_MANA = Pattern.compile("not have enough mana|not enough mana", Pattern.CASE_INSENSITIVE);
     private static final Pattern CLASS_READY = Pattern.compile("^(.+) is now available!$");
     private static final long PENDING_MS = 700, SAME_USE_MS = 1500, READY_SHOWN_MS = 3000, HEAL_HINT_EVERY_MS = 8000,
-            BOSS_HINT_DELAY_MS = 1500;
+            BOSS_HINT_DELAY_MS = 1500, ARRIVAL_MS = 5000, ARRIVAL_MAX_MS = 20_000;
 
     record Ability(String name, String click, long cooldownMs, int mana, String item) {}
 
@@ -79,6 +80,10 @@ public final class AbilityCooldownClient {
     private static String lastBarAbility, lastLoggedBar = "";
     private static long barHealthAt, lastHealHint, bossHintAt;
     private static double barHealth = 1;
+    /** The world the health is read in, when you got there, and whether your health there can be trusted yet. */
+    private static Object healthWorld;
+    private static long healthWorldAt;
+    private static boolean healthSettled;
     private static boolean bossUp;
     private static ItemStack icon;
     /** Per hotbar slot: the stack last parsed and its abilities, so lore is only read again when the slot changes. */
@@ -202,7 +207,24 @@ public final class AbilityCooldownClient {
         if (NO_MANA.matcher(s).find()) { pending = null; return; }
 
         Matcher cls = CLASS_READY.matcher(s);
-        if (cls.matches() && feature.classAbilities.get() && s.length() < 60) remind(cls.group(1).trim());
+        if (cls.matches() && s.length() < 60) nowAvailable(cls.group(1).trim(), now);
+    }
+
+    /** "X is now available!": ends a timer still running for X (it was ready early), with one alert only. */
+    private static void nowAvailable(String name, long now) {
+        if (justReady.keySet().stream().anyMatch(name::equalsIgnoreCase)) return; // our own timer just said it
+        boolean wanted = feature.classAbilities.get();
+        for (Iterator<String> it = readyAt.keySet().iterator(); it.hasNext(); ) {
+            String n = it.next();
+            if (!n.equalsIgnoreCase(name)) continue;
+            it.remove();
+            justReady.put(n, now);
+            if (pending != null && pending.name().equals(n)) pending = null;
+            Ability a = known.get(n);
+            if (a != null && a.cooldownMs() >= feature.minCooldown.get() * 1000 && isCarried(n)) wanted = true;
+            break;
+        }
+        if (wanted) remind(name);
     }
 
     private static void tick(Minecraft mc) {
@@ -307,14 +329,29 @@ public final class AbilityCooldownClient {
     private static boolean ready(Ability a) { return a.cooldownMs() > 0 && !readyAt.containsKey(a.name()); }
 
     private static void healHint(Minecraft mc, long now) {
+        // Right after a server switch Hypixel is still loading your stats, so your health can look low when it is not.
+        // Wait a few seconds, then until it has looked fine once. If it stays low for longer, it really is low.
+        if (mc.level != healthWorld) {
+            healthWorld = mc.level;
+            healthWorldAt = now;
+            healthSettled = false;
+            barHealthAt = 0; // that reading was from the last server
+        }
+        long here = now - healthWorldAt;
+        if (here < ARRIVAL_MS) return;
         if (!feature.healHint.get() || now - lastHealHint < HEAL_HINT_EVERY_MS) return;
-        double ratio = now - barHealthAt < 3000 ? barHealth
+        boolean fromBar = now - barHealthAt < 3000;
+        double ratio = fromBar ? barHealth
                 : mc.player.getMaxHealth() > 0 ? mc.player.getHealth() / mc.player.getMaxHealth() : 1;
-        if (ratio <= 0 || ratio * 100 >= feature.healAt.get()) return;
+        boolean low = ratio * 100 < feature.healAt.get();
+        if (!low || here >= ARRIVAL_MAX_MS) healthSettled = true;
+        if (ratio <= 0 || !low || !healthSettled) return;
         for (Ability a : known.values()) {
             if (!a.name().toLowerCase(Locale.ROOT).contains("heal") || !ready(a)) continue;
             lastHealHint = now;
             Alerts.show("Low health: use " + a.name() + "!", ORANGE, false);
+            if (feature.debug.get()) SkyHubClient.LOGGER.info("[ability cd] low health hint at {}% from the {}, {}s after arriving",
+                    Math.round(ratio * 100), fromBar ? "action bar" : "hearts", here / 1000);
             if (feature.readySound.get()) Alerts.ding(0.8f);
             return;
         }

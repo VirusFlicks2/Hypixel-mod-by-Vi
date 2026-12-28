@@ -139,6 +139,8 @@ public final class Features {
     public static vi.modid.kuudra.KuudraProfitFeature KUUDRA_PROFIT;
     public static vi.modid.farming.VisitorsFeature VISITORS;
     public static vi.modid.farming.CropFeverFeature CROP_FEVER;
+    public static vi.modid.greenhouse.GreenhouseFeature GREENHOUSE;
+    public static vi.modid.greenhouse.GreenhousePanelFeature GREENHOUSE_PANEL;
     public static vi.modid.mining.GlaciteFeature GLACITE;
     public static vi.modid.items.SackLogFeature SACK_LOG;
     public static vi.modid.itemsearch.ItemSearchFeature ITEM_SEARCH;
@@ -148,12 +150,15 @@ public final class Features {
 
     public static vi.modid.bazaar.BazaarAlertFeature BAZAAR_ALERTS;
     public static vi.modid.misc.BuffTimersFeature BUFF_TIMERS;
+    public static vi.modid.misc.HideParticlesFeature HIDE_PARTICLES;
+    public static vi.modid.mining.ForgeTimersFeature FORGE_TIMERS;
 
     private Features() {}
 
     public static void registerAll() {
         MOD_SETTINGS = FeatureRegistry.register(new ModSettingsFeature());
         MISC_SETTINGS = FeatureRegistry.register(new MiscSettingsFeature());
+        HIDE_PARTICLES = FeatureRegistry.register(new vi.modid.misc.HideParticlesFeature());
         ALERTS = FeatureRegistry.register(new AlertsFeature());
         OTHER_MODS = FeatureRegistry.register(new vi.modid.compat.OtherModsFeature());
         OTHER_MODS.settingsOnly();
@@ -166,6 +171,8 @@ public final class Features {
         PEST_SWAP = FeatureRegistry.register(new PestSwapFeature());
         VISITORS = FeatureRegistry.register(new vi.modid.farming.VisitorsFeature());
         CROP_FEVER = FeatureRegistry.register(new vi.modid.farming.CropFeverFeature());
+        GREENHOUSE = FeatureRegistry.register(new vi.modid.greenhouse.GreenhouseFeature(vi.modid.client.GreenhouseClient::openScreen));
+        GREENHOUSE_PANEL = FeatureRegistry.register(new vi.modid.greenhouse.GreenhousePanelFeature(vi.modid.client.GreenhouseClient::forgetPlants));
 
         FISHING = FeatureRegistry.register(new FishingFeature());
         HOOK_TIMER = FeatureRegistry.register(new HookTimerFeature());
@@ -177,6 +184,7 @@ public final class Features {
         MINING_PROFIT = FeatureRegistry.register(new MiningProfitFeature());
         MINING_INFO = FeatureRegistry.register(new MiningInfoFeature());
         GLACITE = FeatureRegistry.register(new vi.modid.mining.GlaciteFeature());
+        FORGE_TIMERS = FeatureRegistry.register(new vi.modid.mining.ForgeTimersFeature());
 
         CH_STATE = new CrystalHollowsState();
         JUNGLE_CHEESE = FeatureRegistry.register(new JungleCheeseFeature(CH_STATE));

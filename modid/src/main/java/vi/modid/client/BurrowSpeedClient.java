@@ -1,5 +1,6 @@
 package vi.modid.client;
 
+import vi.modid.core.Profiles;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
@@ -54,11 +55,16 @@ public final class BurrowSpeedClient {
 
     public static void register(BurrowSpeedFeature f, Path configDir) {
         feature = f;
-        travelFile = configDir.resolve("skyhub_burrow_travel.json");
         spotsFile = configDir.resolve("skyhub_burrow_spots.json");
-        TRAVEL.load(SafeFiles.readJson(travelFile, GSON, TravelBook.Data.class, SkyHubClient.LOGGER));
         SPOTS.load(SafeFiles.readJson(spotsFile, GSON, new TypeToken<List<int[]>>() {}.getType(), SkyHubClient.LOGGER));
-        TrackerFiles.bind(log, configDir.resolve("skyhub_burrow_speed.json"), BurrowPace.Pile.class);
+        // how fast you travel depends on the profile's gear and warps; where burrows can be is the same for all
+        Profiles.store(BurrowSpeedClient::save, () -> {
+            travelFile = Profiles.file("skyhub_burrow_travel.json");
+            TRAVEL.load(SafeFiles.readJson(travelFile, GSON, TravelBook.Data.class, SkyHubClient.LOGGER));
+            pace.reset();
+            mobSince = 0;
+        });
+        TrackerFiles.bind(log, "skyhub_burrow_speed.json", BurrowPace.Pile.class);
         // Burrow Speed was new in term 533, so everything it counted before it had an Event view is from that event
         log.withEvent(() -> String.valueOf(SkyBlockTime.electionYear(System.currentTimeMillis())),
                 (term, total) -> term.equals("533") ? total.copy() : new BurrowPace.Pile());
@@ -84,6 +90,7 @@ public final class BurrowSpeedClient {
 
     private static void onChat(String line) {
         if (feature == null || !feature.isEnabled()) return;
+        if (DianaChat.isKilled(line)) { mobSince = 0; return; } // that fight is over
         DianaChat.Event e = DianaChat.parse(line);
         if (e == null || e.kind() == DianaChat.Kind.DROP && !e.dugOut()) return;
         long now = System.currentTimeMillis();
