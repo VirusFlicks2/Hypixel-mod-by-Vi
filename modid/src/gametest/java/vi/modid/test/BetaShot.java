@@ -20,6 +20,8 @@ public class BetaShot implements FabricClientGameTest {
                 check(FeatureRegistry.all().stream().flatMap(f -> f.settings().stream()).noneMatch(s -> s.id().equals("block_search")), "no block search");
                 check(Features.MOD_SETTINGS.testMode.isDev() && Features.MOD_SETTINGS.testChecklist.isDev(), "test mode on Dev tab");
                 check(!Features.DEPLOYABLES.debug.get(), "debug off");
+                check(Features.FORGE_TIMERS != null && Features.HIDE_PARTICLES != null, "forge timers and hide particles are in");
+                check(Features.HIDE_PARTICLES.hidesNow(Features.HIDE_PARTICLES.blocks), "hide particles works"); Features.MOD_SETTINGS.showParticles.set(true); check(!Features.HIDE_PARTICLES.hidesNow(Features.HIDE_PARTICLES.blocks), "dev switch brings particles back"); Features.MOD_SETTINGS.showParticles.set(false);
                 Features.MOD_SETTINGS.testMode.set(true);
                 check(Features.DEPLOYABLES.debug.get() && !Features.DEPLOYABLES.debug.saved(), "test mode turns debug on");
             });
