@@ -112,6 +112,7 @@ public final class SlayerTimerClient {
             questEnded = false;
             bossSpawn = 0;
             questStart = now;
+            lastEnd = 0; // or the new quest would not be read until ten seconds after the last boss
         } else if (now - lastEnd < 10_000) return; // sidebar still shows the finished quest for a moment
         if (questEnded) {
             if (!PROGRESS.matcher(status).find()) return; // still the finished quest

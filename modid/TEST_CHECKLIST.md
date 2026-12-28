@@ -47,5 +47,31 @@
 - Garden: pests, visitors, crop fever. [pest alert] [pest swap] [visitors] [crop fever]
 - Beacon Reminder on Galatea. [beacon]
 - Sack Pickup Log: pick up a few things into sacks. [sack log]
+- Forge Timers (Mining, off by default): put items in the forge, open The Forge, check names and times in the panel. Collect one and check it leaves. Turn on the tab list Forges widget and check it updates without the menu. Wait for one to finish on another island, and once with the game closed. [forge]
 - Commissions, Active Pet Display, Quiver Warning, Hoppity Egg Alert. [mining info] [pet display] [quiver] [hoppity egg]
 - Diana: highlight, cocoon marker, crown. [diana highlight] [cocoon marker] [diana crown]
+
+# 5. Added by the other branch, wording not confirmed
+- Dungeon waypoints: copy them from Odin, run /vidwp import, then take secrets and check their waypoints hide. [dungeon]
+- Split or Steal Rounds and Century Cakes: play a game, eat a cake, check the counts and timers. [split or steal] [century cakes]
+- Bazaar Price Alerts: set a price that is already reached and check the alert. [bazaar alerts]
+- Burrow Finder and Only With A Griffin: dig a chain with and without your Griffin. [burrow finder] [griffin check]
+- Crystal Hollows: compass, metal detector, powder chests and their loot, Nucleus loot, worms and golden goblin. [compass] [metal detector] [treasure chest] [chest loot] [nucleus loot] [worm] [goblin]
+- Waypoints from party coordinates, mining or foraging route import, sea creature alert. [waypoints] [routes] [sea creature alert]
+- Tab list: run /lodestone tab and paste the result. [tab dump]
+
+## 0.37.1 fixes (test these first)
+- Right click a shard: the Hunting Box goes up once, the tracker does not. [shard chat] [shard syphon]
+- Open the Hunting Box with shard debug on. [shard menu]
+- Dig Diana with other mobs near: only Diana drops count. [diana chat] [diana sack]
+- Die to your own Diana mob: its burrow is removed. Try loot share and Archfiend Helmet. [burrow finder] [diana helmet]
+- Check your cookie, God Potion and a forge timer against the tab list. [buff timers]
+- Hover an Etherwarp item, a stacking enchant tool and a Duplex bow: every row has a price.
+- Loot a Frozen Corpse: new drops have prices. [GlaciteCorpse]
+- Let Pickobulus come ready early: one alert, no countdown. [ability cd]
+- Run out of arrows. [quiver]
+- Kill a slayer boss and claim at Maddox: counted once. [slayer loot]
+- Sven T5 and slayer bosses are hidden behind walls, and the Sven pup to hit glows. [sven t5] [slayer highlight]
+- F7: a section time ends when its gate breaks. [dungeon]
+- Fishing: the hook timer counts down, offline pests alert. [hook timer] [pest alert]
+- Open the Pets menu page with your Kuudra pet: chat says the saved bonus. [kuudra pet]
