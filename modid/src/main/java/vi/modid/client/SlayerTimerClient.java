@@ -11,6 +11,7 @@ import vi.modid.hud.Panel;
 import vi.modid.skyblock.Sidebar;
 import vi.modid.skyblock.Text;
 import vi.modid.slayer.SlayerTimerFeature;
+import vi.modid.slayer.SlayerType;
 
 import java.util.List;
 import java.util.Locale;
@@ -66,7 +67,7 @@ public final class SlayerTimerClient {
             questEnded = false;
             questStart = now;
             bossSpawn = 0;
-            feature.noteQuestStart(now);
+            feature.noteActivity(boss, now);
         } else if (SLAIN.matcher(s).matches()) {
             if (now - lastEnd < DUPLICATE_MS && !questActive) return; // the second of the two kill lines
             if (bossSpawn > 0) {
@@ -81,7 +82,7 @@ public final class SlayerTimerClient {
             bossSpawn = 0;
             lastEnd = now;
         } else if (FAILED.matcher(s).matches()) {
-            feature.recordFail(now);
+            feature.recordFail(boss, now);
             questActive = false;
             questEnded = true;
             bossSpawn = 0;
@@ -92,7 +93,7 @@ public final class SlayerTimerClient {
     private static void tick(Minecraft mc) {
         if (feature == null || !feature.isEnabled() || mc.player == null) return;
         if (++ticks % 5 != 0) return;
-        feature.tickClock(System.currentTimeMillis());
+        feature.tickClock(boss, System.currentTimeMillis());
         List<String> lines = Sidebar.lines(mc);
         int idx = -1;
         for (int i = 0; i < lines.size(); i++) if (lines.get(i).equalsIgnoreCase("Slayer Quest")) { idx = i; break; }
@@ -103,9 +104,15 @@ public final class SlayerTimerClient {
             questEnded = false;
             return;
         }
-        if (now - lastEnd < 10_000) return; // sidebar still shows the finished quest for a moment
         String name = idx + 1 < lines.size() ? lines.get(idx + 1) : "";
         String status = idx + 2 < lines.size() ? lines.get(idx + 2) : "";
+        SlayerType type = SlayerType.of(name), before = SlayerType.of(boss);
+        boolean swapped = type != null && before != null && type != before; // another slayer is surely a new quest
+        if (swapped) {
+            questEnded = false;
+            bossSpawn = 0;
+            questStart = now;
+        } else if (now - lastEnd < 10_000) return; // sidebar still shows the finished quest for a moment
         if (questEnded) {
             if (!PROGRESS.matcher(status).find()) return; // still the finished quest
             questEnded = false; // a fresh kill or XP counter: a new quest whose start line we missed
@@ -115,7 +122,7 @@ public final class SlayerTimerClient {
             if (!joined.equals(lastLoggedSidebar)) { lastLoggedSidebar = joined; SkyHubClient.LOGGER.info("[slayer timer] sidebar {}", joined); }
         }
         if (!name.isEmpty()) boss = name;
-        if (!status.equals(progress) || bossSpawn > 0) feature.noteActivity(now);
+        if (!status.equals(progress) || bossSpawn > 0) feature.noteActivity(boss, now);
         progress = status;
         if (!questActive) { questActive = true; questStart = now; } // joined mid-quest
         if (status.toLowerCase(Locale.ROOT).contains("slay the boss") && bossSpawn == 0) {
@@ -140,14 +147,15 @@ public final class SlayerTimerClient {
         if (!boss.isEmpty()) p.line(boss, WHITE, "", WHITE, "", WHITE);
         if (bossSpawn > 0) p.line("Boss alive", LABEL, "", WHITE, secs(now - bossSpawn), GOLD);
         else if (questActive) p.line("Spawning", LABEL, "", WHITE, progress.isEmpty() ? Text.duration(now - questStart) : progress, WHITE);
-        if (feature.lastKillMs > 0) p.line("Last kill", LABEL, "", WHITE, secs(feature.lastKillMs), WHITE);
+        SlayerTimerFeature.Session s = feature.session(boss);
+        if (s.lastKillMs > 0) p.line("Last kill", LABEL, "", WHITE, secs(s.lastKillMs), WHITE);
         long best = feature.best(boss);
         if (best > 0) p.line("Best", LABEL, "", WHITE, secs(best), GREEN);
-        if (feature.kills > 0) {
-            p.line("Average", LABEL, "", WHITE, secs(feature.killTimeSum / feature.kills), WHITE);
-            p.line("Kills", LABEL, String.valueOf(feature.kills), WHITE, Text.rate(feature.kills, feature.activeMs(), false), AQUA);
+        if (s.kills > 0) {
+            p.line("Average", LABEL, "", WHITE, secs(s.killTimeSum / s.kills), WHITE);
+            p.line("Kills", LABEL, String.valueOf(s.kills), WHITE, Text.rate(s.kills, s.activeMs, false), AQUA);
         }
-        if (feature.fails > 0) p.line("Failed", LABEL, "", WHITE, String.valueOf(feature.fails), RED);
+        if (s.fails > 0) p.line("Failed", LABEL, "", WHITE, String.valueOf(s.fails), RED);
         if (p.isEmpty()) return null;
         return p.build();
     }
