@@ -6,16 +6,19 @@
     "AbstractContainerScreenAccessor",
     "AngryParticleMixin",
     "BurrowParticleMixin",
+    "BlockBitsMixin",
     "DungeonSoundMixin",
     "ChatComponentMixin",
     "EntityTeamColorMixin",
+    "FireworkSparksMixin",
     "FriendsKeyMixin",
     "HideParticlesMixin",
     "HollowsPacketMixin",
     "MinecraftGlowMixin",
     "PetWheelHideChestMixin",
     "PetWheelHideMenuMixin",
-    "PlayerTabOverlayAccessor"
+    "PlayerTabOverlayAccessor",
+    "ServerParticleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

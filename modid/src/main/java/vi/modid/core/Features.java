@@ -150,12 +150,14 @@ public final class Features {
 
     public static vi.modid.bazaar.BazaarAlertFeature BAZAAR_ALERTS;
     public static vi.modid.misc.BuffTimersFeature BUFF_TIMERS;
+    public static vi.modid.misc.HideParticlesFeature HIDE_PARTICLES;
 
     private Features() {}
 
     public static void registerAll() {
         MOD_SETTINGS = FeatureRegistry.register(new ModSettingsFeature());
         MISC_SETTINGS = FeatureRegistry.register(new MiscSettingsFeature());
+        HIDE_PARTICLES = FeatureRegistry.register(new vi.modid.misc.HideParticlesFeature());
         ALERTS = FeatureRegistry.register(new AlertsFeature());
         OTHER_MODS = FeatureRegistry.register(new vi.modid.compat.OtherModsFeature());
         OTHER_MODS.settingsOnly();
