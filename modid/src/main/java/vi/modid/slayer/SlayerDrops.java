@@ -14,7 +14,7 @@ final class SlayerDrops {
             "^(?:RARE|VERY RARE|CRAZY RARE|INSANE|PRAY TO RNGESUS|RNGESUS INCARNATE|EXTRAORDINARILY RARE)?\\s*DROP!\\s+"
             // "(24x Foul Flesh) (+233% ✯ Magic Find)" or "24x Foul Flesh (+208 ✯ Magic Find)"
             + "(?:\\((?:(\\d+)x\\s+)?(.+?)\\)|(?:(\\d+)x\\s+)?(.+?))\\s*(?:\\([^()]*Magic Find\\))?$");
-    private static final Pattern DIED = Pattern.compile("^(?:NICE! )?SLAYER BOSS SLAIN!?$|^SLAYER QUEST COMPLETE!?$");
+    static final Pattern DIED = Pattern.compile("^(?:NICE! )?SLAYER BOSS SLAIN!?$|^SLAYER QUEST COMPLETE!?$");
     /** Fishing, mining and digging wording: an item name never has these words. */
     private static final Pattern OTHER_SOURCE = Pattern.compile("(?i)\\b(?:you|your|caught|found|dug)\\b");
     /** The drop lines can arrive just before or just after the kill line. */

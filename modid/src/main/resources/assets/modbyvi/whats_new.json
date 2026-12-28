@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.41.0",
+    "title": "Slayer panels follow the slayer you are doing",
+    "lines": [
+      "Slayer Loot and Slayer Boss Timer now keep separate numbers for each slayer, and swap by themselves when you start another one.",
+      "To look at another slayer on Slayer Loot, open your inventory and click its name at the top of the panel. All Slayers shows everything together.",
+      "Loot from before this update can't be split up, so you only see it under All Slayers.",
+      "Reset Session on the Slayer Loot panel only resets the slayer it shows."
+    ]
+  },
+  {
     "version": "0.40.0",
     "title": "Hide Particles and Bolts's updates together",
     "lines": [
