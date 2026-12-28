@@ -59,6 +59,11 @@ public final class SvenT5Tracker {
         final ArrayDeque<Integer> leapTicks = new ArrayDeque<>(); // Warrior: recent leaps at you
         final ArrayDeque<Integer> tpTicks = new ArrayDeque<>();   // Explosive: recent teleports
         Pup(Chief type) { this.type = type; }
+        /** True if you can see the chief (or its nametag, when no body is known). */
+        public boolean visibleTo(net.minecraft.world.entity.player.Player me) {
+            Entity seen = body != null ? body : tag;
+            return seen != null && me.hasLineOfSight(seen);
+        }
         public Vec3 pos() { return body != null ? body.position() : tag.position().add(0, -1.5, 0); }
         public AABB box() {
             if (body != null) return body.getBoundingBox();
@@ -69,7 +74,7 @@ public final class SvenT5Tracker {
         public Chief type() { return type; }
     }
 
-    private static final Pattern HP = Pattern.compile("([\\d.,]+)\\s*([kKmMbB])?\\s*(?:/[\\d.,]+[kKmMbB]?)?\\s*❤");
+    private static final Pattern HP = Pattern.compile("([\\d.,]+)\\s*([kKmMbB])?\\s*(?:/[\\d.,]+[kKmMbB]?)?\\s*[❤\\uE010]");
     private static final Pattern COLOUR = Pattern.compile("§.");
     private static final String BOSS_KEY = "packmaster soul";
 

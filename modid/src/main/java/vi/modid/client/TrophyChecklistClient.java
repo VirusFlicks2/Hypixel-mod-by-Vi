@@ -21,6 +21,8 @@ public final class TrophyChecklistClient {
     private static TrophyChecklistFeature feature;
     private static FishingFeature fishing;
     private static ItemStack icon;
+    private static HudWidget.Content cached;
+    private static long cachedAt;
 
     private TrophyChecklistClient() {}
 
@@ -31,20 +33,26 @@ public final class TrophyChecklistClient {
                 () -> f.isEnabled() && fishing.isEnabled() && FishingClient.visibleNow()
                         && (f.anywhere.get() || SkyBlockLocation.isCrimsonIsle()),
                 TrophyChecklistClient::panel)
-                .where(HudWidget.Where.CRIMSON_ISLE).when(HudWidget.When.FISHING));
+                // also tagged Anywhere, or "Show Outside The Crimson Isle Too" could never show it; the check above keeps it home
+                .where(HudWidget.Where.CRIMSON_ISLE, HudWidget.Where.ANYWHERE).when(HudWidget.When.FISHING));
     }
 
-    /** "Name|TIER" -> count, every area and type added up, names compared case-insensitively. */
+    /** "Name|TIER" -> count, every area and type added up. See {@link #key} for how names are compared. */
     private static Map<String, Long> counts() {
         Map<String, Long> out = new HashMap<>();
         for (FishingStats s : fishing.tracker().totalAll().values()) {
             if (s.trophies == null) continue;
-            s.trophies.forEach((k, v) -> out.merge(Text.norm(k.replace('|', ' ')), v, Long::sum));
+            s.trophies.forEach((k, v) -> out.merge(key(k.replace('|', ' ')), v, Long::sum));
         }
         return out;
     }
 
+    /** Ignores case, spaces and dashes: chat says "Lavahorse" and "Obfuscated-1". */
+    private static String key(String name) { return Text.norm(name).replace(" ", ""); }
+
     private static HudWidget.Content panel(boolean preview) {
+        long now = System.currentTimeMillis();
+        if (!preview && cached != null && now - cachedAt < 1000) return cached; // counting once a second is enough
         if (icon == null) icon = new ItemStack(Items.TROPICAL_FISH);
         Map<String, Long> c = preview ? Map.of() : counts();
         Panel p = new Panel("Trophy Fish", GOLD, icon).tag("B / S / G / D", null);
@@ -53,7 +61,7 @@ public final class TrophyChecklistClient {
             long[] n = new long[4];
             int missing = 0;
             for (int t = 0; t < 4; t++) {
-                n[t] = c.getOrDefault(Text.norm(fish + " " + TrophyChecklistFeature.TIERS.get(t)), 0L);
+                n[t] = c.getOrDefault(key(fish + " " + TrophyChecklistFeature.TIERS.get(t)), 0L);
                 if (n[t] == 0) missing++;
             }
             if (missing == 0) complete++;
@@ -65,6 +73,8 @@ public final class TrophyChecklistClient {
         }
         p.divider();
         p.line("Every tier", LABEL, "", WHITE, complete + "/" + TrophyChecklistFeature.FISH.size(), AQUA);
-        return p.build();
+        HudWidget.Content built = p.build();
+        if (!preview) { cached = built; cachedAt = now; }
+        return built;
     }
 }

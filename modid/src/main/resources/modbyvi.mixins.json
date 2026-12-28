@@ -5,9 +5,20 @@
   "client": [
     "AbstractContainerScreenAccessor",
     "AngryParticleMixin",
+    "BurrowParticleMixin",
+    "BlockBitsMixin",
+    "DungeonSoundMixin",
     "ChatComponentMixin",
     "EntityTeamColorMixin",
-    "MinecraftGlowMixin"
+    "FireworkSparksMixin",
+    "FriendsKeyMixin",
+    "HideParticlesMixin",
+    "HollowsPacketMixin",
+    "MinecraftGlowMixin",
+    "PetWheelHideChestMixin",
+    "PetWheelHideMenuMixin",
+    "PlayerTabOverlayAccessor",
+    "ServerParticleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -10,7 +10,10 @@ import java.util.regex.Pattern;
 public final class DianaChat {
     public enum Kind { BURROW, COINS, MOB, DROP }
 
-    public record Event(Kind kind, String item, long amount) {}
+    /** dugOut: a drop that came straight out of a treasure burrow ("RARE DROP! You dug out a Griffin Feather!"). */
+    public record Event(Kind kind, String item, long amount, boolean dugOut) {
+        public Event(Kind kind, String item, long amount) { this(kind, item, amount, false); }
+    }
 
     private static final Pattern COLOR = Pattern.compile("§.");
     private static final Pattern BURROW = Pattern.compile(
@@ -26,16 +29,24 @@ public final class DianaChat {
     public static final java.util.List<String> MOBS = java.util.List.of(
             "Minos Inquisitor", "Minos Champion", "Gaia Construct", "Stranded Nymph", "Siamese Lynx",
             "Minos Hunter", "Cretan Bull", "King Minos", "Manticore", "Minotaur", "Sphinx", "Harpy");
-    // "Enchanted Book (Chimera I)" -> "Chimera I". A bare "Enchanted Book" from Diana can only be Chimera.
+    // "Enchanted Book (Chimera I)" -> "Chimera I"
     private static final Pattern BOOK = Pattern.compile("^Enchanted Book(?:\\s*\\((.+)\\))?$", Pattern.CASE_INSENSITIVE);
+    // What the High Class Archfiend Helmet did to the drop just before. Wording from SBO, not seen in game yet.
+    private static final Pattern HELMET = Pattern.compile(
+            "^(?:JACKPOT|WOMP WOMP)! You(?:r High Class Archfiend Helmet)? just (DOUBLED|DELETED) an? (.+?)(?: x[\\d,]+)?!$");
+
+    /** The helmet doubled the drop, or else deleted it. */
+    public record Helmet(boolean doubled, String item) {}
     private static final Pattern COUNT = Pattern.compile("^(\\d[\\d,]*)x (.+)$");
+    // "LOOT SHARE You received ... for assisting Steve!" comes just before the drops from someone else's mob
+    private static final Pattern LOOT_SHARE = Pattern.compile("^LOOT SHARE You received .+ for assisting .+");
 
     // "CAUGHT! You cocooned a Empyrean Harpy!" ("a" even before a vowel). Other mobs' cocoons use the same line.
     private static final Pattern COCOON = Pattern.compile("^CAUGHT! You cocooned an? (.+?)!.*$");
 
     // Mob nametags have a level or a health bar; anything else with a mob's name in it is not a mob.
-    private static final Pattern MOB_TAG = Pattern.compile("\\[Lv\\s?\\d+]|❤");
-    private static final Pattern DEAD_TAG = Pattern.compile("(?:^|\\s)0(?:/[\\d.,]+[kKmMbB]?)?❤");
+    private static final Pattern MOB_TAG = Pattern.compile("\\[Lv\\s?\\d+]|[❤\\uE010]");
+    private static final Pattern DEAD_TAG = Pattern.compile("(?:^|\\s)0(?:/[\\d.,]+[kKmMbB]?)?[❤\\uE010]");
 
     private DianaChat() {}
 
@@ -44,6 +55,17 @@ public final class DianaChat {
         Matcher m = COCOON.matcher(clean(raw));
         return m.matches() ? mobIn(m.group(1)) : null;
     }
+
+    /** The Archfiend Helmet line, or null for anything else. */
+    public static Helmet helmet(String raw) {
+        Matcher m = HELMET.matcher(clean(raw));
+        return m.matches() ? new Helmet(m.group(1).equals("DOUBLED"), unwrapBook(m.group(2))) : null;
+    }
+
+    /** " ☠ You were killed by Minos Hunter." */
+    public static boolean isKilled(String raw) { return clean(raw).startsWith("☠ You were killed by "); }
+
+    public static boolean isLootShare(String raw) { return LOOT_SHARE.matcher(clean(raw)).matches(); }
 
     /** The Diana mob named somewhere in this text (chat or a nametag), or null. */
     public static String mobIn(String text) {
@@ -86,23 +108,24 @@ public final class DianaChat {
         if (m.matches()) {
             String body = MAGIC_FIND.matcher(m.group(1)).replaceAll("").trim();
             Matcher d = DUG_OUT.matcher(body);
-            if (d.matches()) body = d.group(1).trim();
+            boolean dugOut = d.matches();
+            if (dugOut) body = d.group(1).trim();
             long count = 1;
             Matcher c = COUNT.matcher(body);
             if (c.matches()) { count = parseAmount(c.group(1)); body = c.group(2).trim(); }
             if (body.endsWith("!")) body = body.substring(0, body.length() - 1).trim();
             body = unwrapBook(body);
             if (body.isEmpty()) return null;
-            return new Event(Kind.DROP, body, Math.max(1, count));
+            return new Event(Kind.DROP, body, Math.max(1, count), dugOut);
         }
         return null;
     }
 
-    /** "Enchanted Book (Chimera I)" -> "Chimera I"; plain "Enchanted Book" -> "Chimera I" (the only Diana book). */
+    /** "Enchanted Book (Chimera I)" -> "Chimera I". A plain "Enchanted Book" stays, as it could be any book. */
     public static String unwrapBook(String name) {
         Matcher b = BOOK.matcher(name.trim());
         if (!b.matches()) return name;
-        return b.group(1) != null ? b.group(1).trim() : "Chimera I";
+        return b.group(1) != null ? b.group(1).trim() : name;
     }
 
     /** Lowercase, letters/digits/spaces only, trailing "(Some Sack)" removed. Used to match names. */

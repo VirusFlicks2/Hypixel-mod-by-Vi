@@ -12,18 +12,40 @@ import java.util.regex.Pattern;
 final class SlayerDrops {
     static final Pattern DROP = Pattern.compile(
             "^(?:RARE|VERY RARE|CRAZY RARE|INSANE|PRAY TO RNGESUS|RNGESUS INCARNATE|EXTRAORDINARILY RARE)?\\s*DROP!\\s+"
-            + "(?:\\((.+?)\\)|(?:(\\d+)x\\s+)?(.+?))\\s*(?:\\(\\+?[\\d,.]+%\\s*✯?\\s*Magic Find\\))?$");
+            // "(24x Foul Flesh) (+233% ✯ Magic Find)" or "24x Foul Flesh (+208 ✯ Magic Find)"
+            + "(?:\\((?:(\\d+)x\\s+)?(.+?)\\)|(?:(\\d+)x\\s+)?(.+?))\\s*(?:\\([^()]*Magic Find\\))?$");
     private static final Pattern DIED = Pattern.compile("^(?:NICE! )?SLAYER BOSS SLAIN!?$|^SLAYER QUEST COMPLETE!?$");
     /** Fishing, mining and digging wording: an item name never has these words. */
     private static final Pattern OTHER_SOURCE = Pattern.compile("(?i)\\b(?:you|your|caught|found|dug)\\b");
     /** The drop lines can arrive just before or just after the kill line. */
     static final long BEFORE_KILL_MS = 2_000, AFTER_KILL_MS = 10_000;
 
+    private static final Pattern SLAIN = Pattern.compile("^(?:NICE! )?SLAYER BOSS SLAIN!?$");
+    private static final Pattern COMPLETE = Pattern.compile("^SLAYER QUEST COMPLETE!?$");
+    private static final Pattern QUEST_OVER = Pattern.compile("^SLAYER QUEST (?:STARTED|FAILED)!?$");
+    /** Both kill lines can arrive for one boss. */
+    private static final long SAME_KILL_MS = 5_000;
+
     record Drop(String name, long count) {}
     private record Held(Drop drop, long at) {}
 
     private final List<Held> held = new ArrayList<>();
     private long diedAt = Long.MIN_VALUE / 2;
+    private long killedAt = Long.MIN_VALUE / 2;
+    /** A "SLAIN" boss was counted and its "COMPLETE" line (when claimed at Maddox) has not come yet. */
+    private boolean claimDue;
+
+    /** True when this chat line means one more boss was killed. */
+    boolean newKill(String line, long now) {
+        if (QUEST_OVER.matcher(line).matches()) claimDue = false;
+        boolean slain = SLAIN.matcher(line).matches();
+        if (!slain && !COMPLETE.matcher(line).matches()) return false;
+        boolean claim = !slain && claimDue;
+        claimDue = slain;
+        if (claim || now - killedAt <= SAME_KILL_MS) return false;
+        killedAt = now;
+        return true;
+    }
 
     /** The drops to count now that this chat line has arrived. */
     List<Drop> accept(String line, boolean questOnSidebar, long now) {
@@ -49,9 +71,10 @@ final class SlayerDrops {
     static Drop parse(String line) {
         Matcher m = DROP.matcher(line);
         if (!m.matches()) return null;
-        String name = (m.group(1) != null ? m.group(1) : m.group(3)).trim();
+        boolean inParens = m.group(2) != null;
+        String name = m.group(inParens ? 2 : 4).trim(), count = m.group(inParens ? 1 : 3);
         if (name.isEmpty() || OTHER_SOURCE.matcher(name).find()) return null;
-        if (m.group(2) != null && m.group(2).length() > 9) return null; // not a real amount
-        return new Drop(name, m.group(2) != null ? Long.parseLong(m.group(2)) : 1);
+        if (count != null && count.length() > 9) return null; // not a real amount
+        return new Drop(name, count != null ? Long.parseLong(count) : 1);
     }
 }
