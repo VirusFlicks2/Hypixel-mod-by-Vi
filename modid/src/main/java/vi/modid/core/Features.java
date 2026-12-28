@@ -151,6 +151,7 @@ public final class Features {
     public static vi.modid.bazaar.BazaarAlertFeature BAZAAR_ALERTS;
     public static vi.modid.misc.BuffTimersFeature BUFF_TIMERS;
     public static vi.modid.misc.HideParticlesFeature HIDE_PARTICLES;
+    public static vi.modid.mining.ForgeTimersFeature FORGE_TIMERS;
 
     private Features() {}
 
@@ -183,6 +184,7 @@ public final class Features {
         MINING_PROFIT = FeatureRegistry.register(new MiningProfitFeature());
         MINING_INFO = FeatureRegistry.register(new MiningInfoFeature());
         GLACITE = FeatureRegistry.register(new vi.modid.mining.GlaciteFeature());
+        FORGE_TIMERS = FeatureRegistry.register(new vi.modid.mining.ForgeTimersFeature());
 
         CH_STATE = new CrystalHollowsState();
         JUNGLE_CHEESE = FeatureRegistry.register(new JungleCheeseFeature(CH_STATE));

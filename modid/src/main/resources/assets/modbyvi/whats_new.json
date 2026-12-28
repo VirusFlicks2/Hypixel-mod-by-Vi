@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.40.0",
+    "title": "Hide Particles and Bolts's updates together",
+    "lines": [
+      "This version has Hide Particles and everything Bolts added: Forge Timers, the Kuudra pet bonus, the Sven glow, and lots of counting and price fixes.",
+      "Slayer Boss Highlight no longer shows through walls.",
+      "The details are under 0.37.0 to 0.39.0 below."
+    ]
+  },
+  {
     "version": "0.39.0",
     "title": "Hide particles that get in the way",
     "lines": [
@@ -7,6 +16,41 @@
       "It is on from the start. Every kind has its own switch, so you can bring back the ones you like. Smoke and flames can be hidden too, but that one starts off.",
       "Particles SkyBlock uses to show you something, like Diana burrows, the Wishing Compass and powder chests, stay visible.",
       "Show All Hidden Particles on the Dev tab brings everything back at once."
+    ]
+  },
+  {
+    "version": "0.38.0",
+    "title": "Kuudra pet read for you",
+    "lines": [
+      "Kuudra Profit reads your Kuudra pet's essence bonus when you open the Pets menu, and remembers it for each profile.",
+      "To set it yourself, turn that off and use the slider."
+    ]
+  },
+  {
+    "version": "0.37.2",
+    "title": "Sven glow",
+    "lines": [
+      "The Sven T5 helper now makes the pup to hit glow, only when you can see it."
+    ]
+  },
+  {
+    "version": "0.37.1",
+    "title": "Lots of fixes",
+    "lines": [
+      "Diana: other sack items, other mobs' drops and plain Enchanted Books no longer count as loot. Looting VII has a price and Archfiend Helmet is handled.",
+      "Hunting: moving shards into the Hunting Box no longer counts as catching them, and shard progress is read properly.",
+      "Prices: Etherwarp Conduit, stacking enchants, Efficiency 6 to 10, renamed enchants, Frozen Corpse drops and Spirit pets now have prices.",
+      "Quiver warning, cookie and God Potion times, offline pests, Charcoal minions, trophy fish and the fishing hook timer are fixed.",
+      "Kuudra Profit: set your Kuudra pet's extra essence (starts at 0).",
+      "Slayer and Sven highlights no longer show through walls."
+    ]
+  },
+  {
+    "version": "0.37.0",
+    "title": "Forge Timers",
+    "lines": [
+      "New Forge Timers (under Mining, off until you turn it on): what is in each forge slot, the time left, and an alert when something is ready.",
+      "It has not been tried on Hypixel yet."
     ]
   },
   {

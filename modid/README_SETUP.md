@@ -671,6 +671,10 @@ Flares with a deployable skin are not recognised.
 - Cookie & God Potion Timers (Items & Pets, off by default): time left on both, per SkyBlock profile, with a warning when low and when gone. Move it in Edit HUD. Saved in `config/skyhub_buffs.json`. Debug tag `[buffs]`.
 - Pet XP Per Hour (Active Pet Display setting, off by default): a line on the pet panel with XP per hour and time to level 100 or 200. Needs the tab list Pet widget (`/widget`).
 
+## Forge Timers
+
+- Forge Timers (Mining, off by default): what is in each forge slot and the time left, per SkyBlock profile, with an alert when something is ready. Open The Forge once to read it. The tab list Forges widget also updates it. Move it in Edit HUD. Saved in `config/skyhub_forge.json`. Debug tag `[forge]`.
+
 # Greenhouse Planner and Greenhouse Panel (Farming > Greenhouse, 0.36.0)
 
 Open it from Farming > Greenhouse Planner or with `/lodestone greenhouse`. Display only: it never plants, waters or clicks.
@@ -692,3 +696,14 @@ Open it from Farming > Greenhouse Planner or with `/lodestone greenhouse`. Displ
 - Plant data and pictures come from SkyShards (greenhouse.skyshards.com, MIT), see
   `assets/modbyvi/greenhouse/SKYSHARDS_LICENSE.txt`. The suggested layouts are made by this mod.
 - Not confirmed in game yet: how plant heads are named, what a locked slot looks like, Timestalk's drops and the Godseed rule.
+
+## Changes in 0.37.1
+- Diana Tracker: rare drops and sack items only count if Diana can drop them. Anything you dig out always counts.
+- Hunting Tracker: only catch messages count. Moving or fusing shards does not.
+- Frozen Corpse drops that are not on the Bazaar count at lowest BIN.
+- Kuudra Profit: "Kuudra Pet Extra Crimson Essence (%)", 0 to 20.
+- Slayer Boss Highlight and Sven T5 Helper only draw what you can see, never through walls.
+
+## Kuudra pet (0.38.0)
+- Open the Pets menu page that has your Kuudra pet. The bonus is saved per profile and only goes up.
+- To use your own number, or after selling the pet, turn off "Read Kuudra Pet From The Pets Menu" and use the slider.
