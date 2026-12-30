@@ -33,8 +33,8 @@ public class SlayerMeterFeature extends Feature {
     public final Setting.Bool showLevel = add(new Setting.Bool("show_level", "Show Slayer Level And XP To The Next", true));
     public final Setting.Bool fullAlert = add(new Setting.Bool("full_alert", "Alert When The Next Boss Fills The Meter", true));
     public final Setting.Group layout = add(new Setting.Group("layout", "Panel Position & Size"));
-    public final Setting.Slider x = inLayout(new Setting.Slider("x", "Panel X (%)", 0, 0, 100, 1));
-    public final Setting.Slider y = inLayout(new Setting.Slider("y", "Panel Y (%)", 85, 0, 100, 1));
+    public final Setting.Slider x = inLayout(new Setting.Slider("x", "Panel X (%)", 100, 0, 100, 1));
+    public final Setting.Slider y = inLayout(new Setting.Slider("y", "Panel Y (%)", 90, 0, 100, 1));
     public final Setting.Slider scale = inLayout(new Setting.Slider("scale", "Panel Size", 1.0, 0.5, 3.0, 0.1));
     public final Setting.Bool debug = add(new Setting.Bool("debug", "Log RNG Meter Chat & Menu (debug)", false));
 
