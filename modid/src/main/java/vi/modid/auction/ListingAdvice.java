@@ -11,7 +11,7 @@ import java.util.Set;
  * as good as yours, so that is the one to beat: not simply the cheapest with the same name, which may lack your upgrades.
  * No Minecraft classes in here.
  */
-public record ListingAdvice(Trust trust, long price, List<Listing> alike, Listing cheapestAny, double sold, double soldPerDay,
+public record ListingAdvice(Trust trust, long price, List<Listing> alike, Listing cheapestAny, double sold, double soldCount,
                             double upgradeValue, List<String> notes) {
 
     /** GOOD is copied by itself. ROUGH is only shown: there was nothing close enough to compare with. */
@@ -27,7 +27,7 @@ public record ListingAdvice(Trust trust, long price, List<Listing> alike, Listin
     }
 
     /** What sold lately. fits = it is about items like yours, not upgraded ones or the other way round. */
-    public record Sales(double median, double perDay, boolean fits) {
+    public record Sales(double median, double count, boolean fits) {
         public static final Sales NONE = new Sales(0, 0, false);
     }
 
@@ -69,24 +69,24 @@ public record ListingAdvice(Trust trust, long price, List<Listing> alike, Listin
                 each = beat.each();
                 notes.add("The cheapest looks like a mistake, so");
                 notes.add("this beats the next one.");
-            } else if (!own && sales.fits() && sales.perDay() >= 1 && each > sold * TOO_HIGH) {
+            } else if (!own && sales.fits() && sales.count() >= 1 && each > sold * TOO_HIGH) {
                 notes.add("The ones listed cost far more than");
                 notes.add("what they sell for, so this is that.");
-                return new ListingAdvice(Trust.GOOD, Math.round(sold * mine.count()), alike, cheapest, sold, sales.perDay(), 0, notes);
+                return new ListingAdvice(Trust.GOOD, Math.round(sold * mine.count()), alike, cheapest, sold, sales.count(), 0, notes);
             }
             if (own) notes.add("You have the cheapest one up already.");
             long total = (long) Math.floor(each * mine.count());
-            return new ListingAdvice(Trust.GOOD, Math.max(1, own ? total : total - 1), alike, cheapest, sold, sales.perDay(), 0, notes);
+            return new ListingAdvice(Trust.GOOD, Math.max(1, own ? total : total - 1), alike, cheapest, sold, sales.count(), 0, notes);
         }
         if (rough > 0) {
             notes.add("No listing like yours is up.");
             if (added > 0) notes.add("Guessed from one without your upgrades.");
             else notes.add("Yours has something the others lack.");
-            return new ListingAdvice(Trust.ROUGH, Math.max(1, Math.round(rough * mine.count())), alike, cheapest, sold, sales.perDay(), added, notes);
+            return new ListingAdvice(Trust.ROUGH, Math.max(1, Math.round(rough * mine.count())), alike, cheapest, sold, sales.count(), added, notes);
         }
         if (sold > 0) {
             notes.add("None are up now. This is what they sold for.");
-            return new ListingAdvice(Trust.ROUGH, Math.max(1, Math.round(sold * mine.count())), alike, cheapest, sold, sales.perDay(), 0, notes);
+            return new ListingAdvice(Trust.ROUGH, Math.max(1, Math.round(sold * mine.count())), alike, cheapest, sold, sales.count(), 0, notes);
         }
         notes.add("None are up and none sold lately.");
         return new ListingAdvice(Trust.NONE, 0, alike, cheapest, 0, 0, 0, notes);
@@ -97,7 +97,7 @@ public record ListingAdvice(Trust trust, long price, List<Listing> alike, Listin
         double low = alike.get(0).each(), next = alike.get(1).each();
         if (low >= next * TOO_LOW) return false;
         // the next one must be a fair price itself: close to what they sell for, or to the one after it
-        if (sales.fits() && sales.perDay() >= 1) return low < sales.median() * TOO_LOW && next <= sales.median() * TOO_HIGH;
+        if (sales.fits() && sales.count() >= 1) return low < sales.median() * TOO_LOW && next <= sales.median() * TOO_HIGH;
         return alike.size() >= 3 && next >= alike.get(2).each() * 0.75;
     }
 

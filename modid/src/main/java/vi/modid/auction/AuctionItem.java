@@ -41,6 +41,20 @@ public record AuctionItem(String tag, int count, int tier, int petLevel, boolean
     private static final List<String> IDENTITY = List.of("new_years_cake", "party_hat_color", "party_hat_emoji", "party_hat_year",
             "is_shiny", "raffle_year", "captured_player", "cake_owner", "potion_level", "splash", "enhanced", "extended", "mob_id");
 
+    /** The game and the price site name a few enchants differently. */
+    private static String enchantId(String id) {
+        String k = id.toLowerCase(Locale.ROOT);
+        return switch (k) {
+            case "looting_new" -> "looting";
+            case "pyroclasm" -> "magmarizer";
+            case "drain" -> "syphon";
+            case "gravity" -> "dragon_hunter";
+            case "prismatic" -> "pristine";
+            case "ultimate_duplex", "duplex" -> "ultimate_reiterate";
+            default -> k;
+        };
+    }
+
     /** flat: the item's hidden data as plain key -> text, nested parts lifted out (see ListingPriceClient.flatten). */
     public static AuctionItem of(String tag, String name, int count, int tier, Map<String, Integer> enchants, Map<String, String> flat) {
         Map<String, Long> up = new HashMap<>();
@@ -52,7 +66,10 @@ public record AuctionItem(String tag, int count, int tier, int petLevel, boolean
         if (flat.containsKey("stats_book")) up.put("stats_book", 1L);
         for (String k : APPLIED) {
             String id = flat.get(k);
-            if (id != null && !id.isBlank() && !id.equals("null")) up.put("item:" + id.toUpperCase(Locale.ROOT), 1L);
+            if (id == null || id.isBlank() || id.equals("null")) continue;
+            id = id.toUpperCase(Locale.ROOT);
+            if (k.equals("skin") && tag.startsWith("PET_") && !id.startsWith("PET_SKIN_")) id = "PET_SKIN_" + id;
+            up.put("item:" + id, 1L);
         }
         String scrolls = flat.get("ability_scroll");
         if (scrolls != null) for (String s : scrolls.split("[ ,]+")) if (!s.isBlank()) up.put("item:" + s, 1L);
@@ -66,10 +83,12 @@ public record AuctionItem(String tag, int count, int tier, int petLevel, boolean
         }
         Matcher m = PET_LEVEL.matcher(name);
         int level = tag.startsWith("PET_") && m.find() ? Integer.parseInt(m.group(1)) : 0;
+        Map<String, Integer> named = new HashMap<>();
+        enchants.forEach((k, v) -> named.merge(enchantId(k), v, Math::max));
         // the item's own id is no upgrade of it (a skin or drill part being sold by itself)
         up.remove("item:" + tag);
         return new AuctionItem(tag, Math.max(1, count), tier, level, level > 0 && number(flat.get("candyUsed")) > 0,
-                Map.copyOf(enchants), Map.copyOf(up), Map.copyOf(same));
+                Map.copyOf(named), Map.copyOf(up), Map.copyOf(same));
     }
 
     /** One auction as sky.coflnet.com returns it. */
@@ -78,7 +97,7 @@ public record AuctionItem(String tag, int count, int tier, int petLevel, boolean
         if (o.get("enchantments") != null && o.get("enchantments").isJsonArray())
             for (JsonElement e : o.getAsJsonArray("enchantments")) {
                 JsonObject x = e.getAsJsonObject();
-                ench.put(text(x, "type").toLowerCase(Locale.ROOT), (int) number(text(x, "level")));
+                ench.put(text(x, "type"), (int) number(text(x, "level")));
             }
         Map<String, String> flat = new HashMap<>();
         if (o.get("flatNbt") != null && o.get("flatNbt").isJsonObject())

@@ -28,7 +28,7 @@ public final class AuctionLookup {
     /** The site gives 10 listings a page, cheapest first. */
     private static final int PAGE = 10, MAX_PAGES = 3, ENOUGH = 3;
 
-    public record Result(List<ListingAdvice.Listing> listings, double soldMedian, double soldPerDay) {}
+    public record Result(List<ListingAdvice.Listing> listings, double soldMedian, double soldCount) {}
 
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8))
             .followRedirects(HttpClient.Redirect.NORMAL).build();
@@ -49,7 +49,11 @@ public final class AuctionLookup {
             if (v < 0) v = 1; // no price known: worth asking for when nothing else is
             if (v > bestValue) { best = e.getKey(); bestValue = v; }
         }
-        if (best != null) narrow.put(best, mine.enchants().get(best) + "-20");
+        if (best != null) narrow.put(best.equals("looting") ? "looting_new" : best, mine.enchants().get(best) + "-20");
+        for (String k : mine.upgrades().keySet()) {
+            if (k.startsWith("item:PET_SKIN_")) narrow.put("PetSkin", "Any");
+            else if (k.endsWith("_SCROLL") && !k.contains("POWER")) narrow.put("AbilityScroll", "Any");
+        }
 
         CompletableFuture<double[]> sold = sold(mine.tag(), base).exceptionally(t -> new double[2]);
         CompletableFuture<List<JsonObject>> up = pages(mine, values, narrow, 0, new ArrayList<>());

@@ -117,12 +117,12 @@ public final class ListingPriceClient {
         if (f.error() != null) { problem = f.error(); return; }
         AuctionLookup.Result r = f.result();
         String me = mc.player == null ? "" : mc.player.getUUID().toString().replace("-", "");
-        ListingAdvice.Sales sales = new ListingAdvice.Sales(r.soldMedian(), r.soldPerDay(),
+        ListingAdvice.Sales sales = new ListingAdvice.Sales(r.soldMedian(), r.soldCount(),
                 r.soldMedian() > 0 && ListingAdvice.plain(wanted, VALUES, r.soldMedian()));
         advice = ListingAdvice.of(wanted, r.listings(), sales, VALUES, me);
         if (feature.debug.get()) {
-            LOGGER.info("[listing price] {} listings, sold {} ({} a day, fits {}) -> {} {} {}", r.listings().size(),
-                    r.soldMedian(), r.soldPerDay(), sales.fits(), advice.trust(), advice.price(), advice.notes());
+            LOGGER.info("[listing price] {} listings, sold {} ({} of them, fits {}) -> {} {} {}", r.listings().size(),
+                    r.soldMedian(), r.soldCount(), sales.fits(), advice.trust(), advice.price(), advice.notes());
             for (ListingAdvice.Listing l : r.listings()) LOGGER.info("[listing price]   {} each, missing {}: {}",
                     l.each(), l.item(), advice.alike().contains(l) ? "alike" : "not alike");
         }
@@ -140,6 +140,7 @@ public final class ListingPriceClient {
     private static final ListingAdvice.Values VALUES = new ListingAdvice.Values() {
         @Override public double enchant(String id, int level) {
             double v = ItemBreakdown.enchantPrice(id, level);
+            if (v <= 0 && id.equals("looting")) v = ItemBreakdown.enchantPrice("looting_new", level);
             if (v > 0) return v;
             // a book nobody sells: low levels come from the enchanting table, high ones are rare
             return ItemPricer.bazaar().isLoaded() && level <= 5 && !id.startsWith("ultimate_") ? 0 : -1;
@@ -277,7 +278,6 @@ public final class ListingPriceClient {
             p.line("Cheapest without your upgrades", Panel.LABEL, "", Panel.WHITE, Text.count(Math.round(a.cheapestAny().each() * n)), Panel.GOLD);
         if (a.upgradeValue() > 0) p.line("Your upgrades cost", Panel.LABEL, "", Panel.WHITE, Text.coins(a.upgradeValue()), Panel.GOLD);
         if (a.sold() > 0) p.line("Sold for lately", Panel.LABEL, "", Panel.WHITE, Text.count(Math.round(a.sold() * n)), Panel.GOLD);
-        if (a.soldPerDay() > 0) p.line("Sold per day", Panel.LABEL, "", Panel.WHITE, Text.count(Math.round(a.soldPerDay())), Panel.WHITE);
         p.note("Prices from SkyCofl", Panel.GRAY);
         return p.build();
     }
