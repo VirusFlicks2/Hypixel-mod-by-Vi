@@ -27,7 +27,7 @@ public final class SlayerHighlightClient {
     /** Lower-case pieces of every slayer boss name (all tiers). */
     private static final String[] BOSS_KEYS = {
             "revenant horror", "atoned horror",            // Zombie
-            "tarantula broodfather", "conjoined brood",    // Spider
+            "broodfather", "conjoined brood",              // Spider (tier 5 is the Primordial Broodfather)
             "sven packmaster", "packmaster soul",          // Wolf
             "voidgloom seraph",                            // Enderman
             "inferno demonlord",                           // Blaze
@@ -106,18 +106,18 @@ public final class SlayerHighlightClient {
         }
     }
 
-    private static boolean isBoss(String low) {
+    static boolean isBoss(String low) {
         for (String k : BOSS_KEYS) if (low.contains(k)) return true;
         return false;
     }
 
-    private static boolean near(Entity e, List<Entity> others, double r) {
+    static boolean near(Entity e, List<Entity> others, double r) {
         for (Entity o : others) if (o.distanceToSqr(e) < r * r) return true;
         return false;
     }
 
     /** The mob a floating nametag belongs to: the tag itself if it's a visible mob, else the nearest mob just below it. */
-    private static Entity bodyFor(Minecraft mc, Entity tag, boolean playerModel) {
+    static Entity bodyFor(Minecraft mc, Entity tag, boolean playerModel) {
         if (canBeBody(tag, playerModel)) return tag;
         Vec3 t = tag.position();
         Entity best = null; double bestD = Double.MAX_VALUE;
@@ -143,7 +143,7 @@ public final class SlayerHighlightClient {
         return playerModel ? e instanceof Player p && p.getUUID().version() != 4 : !(e instanceof Player);
     }
 
-    private static String name(Entity e) {
+    static String name(Entity e) {
         try {
             if (e.getCustomName() == null) return null;
             String s = e.getCustomName().getString();
