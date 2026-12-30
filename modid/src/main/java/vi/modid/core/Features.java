@@ -88,6 +88,9 @@ public final class Features {
     public static SvenT5Feature SVEN_T5;
     public static SlayerHighlightFeature SLAYER_HIGHLIGHT;
     public static SlayerHelperFeature SLAYER_HELPER;
+    public static vi.modid.slayer.MiniBossFeature MINI_BOSS;
+    public static vi.modid.slayer.SlayerMeterFeature SLAYER_METER;
+    public static vi.modid.rift.EffigyFeature EFFIGIES;
     public static FishingFeature FISHING;
     public static HookTimerFeature HOOK_TIMER;
     public static ForagingFeature FORAGING;
@@ -223,6 +226,8 @@ public final class Features {
         SLAYER_TIMER = FeatureRegistry.register(new SlayerTimerFeature());
         SLAYER_LOOT = FeatureRegistry.register(new vi.modid.slayer.SlayerLootFeature());
         SLAYER_HELPER = FeatureRegistry.register(new SlayerHelperFeature());
+        MINI_BOSS = FeatureRegistry.register(new vi.modid.slayer.MiniBossFeature());
+        SLAYER_METER = FeatureRegistry.register(new vi.modid.slayer.SlayerMeterFeature());
         SVEN_T5 = FeatureRegistry.register(new SvenT5Feature());
         SLAYER_HIGHLIGHT = FeatureRegistry.register(new SlayerHighlightFeature());
 
@@ -246,6 +251,7 @@ public final class Features {
 
         UBIK_CUBE = FeatureRegistry.register(new UbikCubeFeature(
                 vi.modid.client.UbikCubeClient::startNow, vi.modid.client.UbikCubeClient::clear));
+        EFFIGIES = FeatureRegistry.register(new vi.modid.rift.EffigyFeature());
         SPLIT_OR_STEAL = FeatureRegistry.register(new vi.modid.rift.SplitOrStealFeature(vi.modid.client.SplitOrStealClient::reset));
 
         DIANA = FeatureRegistry.register(new DianaTrackerFeature());

@@ -460,6 +460,14 @@ Rift tab > Ubik's Cube Timer (toggle on, click the card for settings).
   block a Voidgloom holds and the block under your feet. Each part has a switch in that slayer's dropdown. Markers never
   show through walls and it never clicks or swaps anything for you. Health steps are from the SkyBlock wiki; the exact
   texts are not confirmed. Debug: `[slayer helper]` logs every text within 16 blocks of the boss when it changes.
+- **Mini-Boss Alerts** (Combat > Slayers): alert from Hypixel's spawn line (any line with a known mini-boss name and
+  "spawned", or one starting with "MINIBOSS!" / "SLAYER MINI-BOSS") and an outline around mini-bosses of your slayer.
+  Never through walls. Debug: `[mini-boss]`.
+- **Slayer RNG Meter** (Combat > Slayers): reads "RNG Meter - N Stored XP" and "X Slayer LVL N - Next LVL in N XP!" after
+  a boss and the RNG meter menu (that is the only place with the needed XP). Saved per profile in
+  `skyhub_slayer_meter.json`. "About N bosses" uses the XP of your last boss. Debug: `[slayer meter]`.
+- **Blood Effigy Waypoints** (Rift): the six effigies at Stillgore Château. Near one, its block tells if it is broken
+  (redstone or bedrock), further away the colours on the sidebar's Effigies line do. Debug: `[effigies]`.
 - **Ability Cooldowns** (Combat): a timer for each item ability you use, with a panel (Edit HUD: "Ability Cooldowns"),
   an alert + ding when it is ready again (only for cooldowns of at least N seconds, default 3), and dungeon class
   abilities' "... is now available!" passed on as an alert. Cooldowns come from your hotbar items' lore

@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.44.0",
+    "title": "Mini-bosses, RNG meter and effigies",
+    "lines": [
+      "New under Combat > Slayers: Mini-Boss Alerts. A big alert when a slayer mini-boss spawns, and an outline around the ones you can see. Gold means a stronger one.",
+      "New under Combat > Slayers: Slayer RNG Meter. How full your meter is, for which drop, about how many bosses are left, and your slayer level. Open the RNG meter menu of each slayer once so it knows how much XP the drop needs.",
+      "New under Rift: Blood Effigy Waypoints. Shows the effigies you still have to break at Stillgore Chateau.",
+      "Slayer Boss Helper: the Enderman glyph is now also marked while the boss holds it and while it is in the air, not only after it lands."
+    ]
+  },
+  {
     "version": "0.43.0",
     "title": "Slayer Boss Helper for every slayer",
     "lines": [

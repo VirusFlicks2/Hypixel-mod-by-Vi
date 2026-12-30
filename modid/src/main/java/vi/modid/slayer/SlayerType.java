@@ -28,6 +28,17 @@ public enum SlayerType {
         return null;
     }
 
+    /** Like {@link #of}, and also by what Hypixel calls the slayer itself: "Zombie Slayer", "Enderman". */
+    public static SlayerType named(String text) {
+        SlayerType t = of(text);
+        if (t != null) return t;
+        String s = text.toLowerCase(Locale.ROOT);
+        String[] skills = {"zombie", "spider", "wolf", "enderman", "vampire", "blaze"};
+        SlayerType[] types = {REVENANT, TARANTULA, SVEN, VOIDGLOOM, BLOODFIEND, INFERNO};
+        for (int i = 0; i < skills.length; i++) if (s.contains(skills[i])) return types[i];
+        return null;
+    }
+
     static SlayerType byLabel(String label) {
         for (SlayerType t : values()) if (t.label.equals(label)) return t;
         return null;

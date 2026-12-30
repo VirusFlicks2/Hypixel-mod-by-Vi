@@ -26,7 +26,7 @@ Where to look. Paths are under `src/main/java/vi/modid/`. Open the files named f
 | `mining/`, `crystalhollows/` | mining profit, glacite, forge timers; hollows map, routes, chests |
 | `dungeons/`, `kuudra/` | map, splits, score, waypoints, chest value and profit; Kuudra run and profit |
 | `diana/` | burrows, mobs, loot, past events |
-| `slayer/`, `combat/` | slayer timer, loot, highlights, Sven T5; deployables, cooldowns, quiver |
+| `slayer/`, `combat/` | slayer timer, loot, highlights, Sven T5, boss helper, mini-bosses, RNG meter; deployables, cooldowns, quiver |
 | `fishing/`, `foraging/`, `hunting/`, `chocolate/` | those skills, shards and the planner |
 | `farming/`, `greenhouse/`, `minions/` | pests and visitors; greenhouse planner; minion fuel and profit |
 | `items/`, `itemsearch/`, `bazaar/` | price breakdown and tooltips; item search, shopping list; price alerts |

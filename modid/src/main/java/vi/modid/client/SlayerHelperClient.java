@@ -7,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -344,8 +345,9 @@ public final class SlayerHelperClient {
         }
         if (carrying) {
             carriedAt = now;
-            row("Holding a glyph", AQUA);
-        }
+            row("Holding a glyph", AQUA, "throws in " + secs(left("carry", 2_000, now)), GOLD);
+            marks.add(new Mark(body.getBoundingBox().inflate(0.1), "Glyph", AQUA, false));
+        } else if (now - carriedAt < GLYPH_LOOK_MS && glyphs.isEmpty()) flying(mc);
         if (now - carriedAt < GLYPH_LOOK_MS && ticks % 2 == 0)
             for (BlockPos p : beacons(mc))
                 if (!oldBeacons.contains(p) && glyphs.putIfAbsent(p, now) == null) alert("Glyph landed: stand on it!", RED);
@@ -354,6 +356,20 @@ public final class SlayerHelperClient {
             String left = secs(Math.max(0, (GLYPH_MS - (now - g.getValue())) / 1000.0));
             row("Stand on the glyph", RED, left, GOLD);
             marks.add(new Mark(new AABB(g.getKey()), left, AQUA, true));
+        }
+    }
+
+    /** The thrown beacon on its way down: a stand wearing it, or a falling block. */
+    private static void flying(Minecraft mc) {
+        for (Entity e : mc.level.entitiesForRendering()) {
+            if (e.position().distanceTo(at) > GLYPH_R * 1.5) continue;
+            Vec3 p;
+            if (e instanceof ArmorStand stand && stand.getItemBySlot(EquipmentSlot.HEAD).is(Items.BEACON)) p = e.getEyePosition();
+            else if (e instanceof FallingBlockEntity falling && falling.getBlockState().is(Blocks.BEACON)) p = e.getBoundingBox().getCenter();
+            else continue;
+            row("Glyph in the air", AQUA);
+            marks.add(new Mark(new AABB(p, p).inflate(0.5), "Glyph", AQUA, true));
+            return;
         }
     }
 

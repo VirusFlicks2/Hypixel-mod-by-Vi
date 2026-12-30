@@ -42,6 +42,7 @@ public final class Profiles {
             "skyhub_foraging_periods.json",
             "skyhub_slayer.json",
             "skyhub_slayer_periods.json",
+            "skyhub_slayer_meter.json",
             "skyhub_kuudra.json",
             "skyhub_kuudra_profit.json",
             "skyhub_kuudra_pet.json",
