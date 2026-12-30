@@ -94,6 +94,8 @@ death clouds, potion swirls, block breaking bits, fireworks, falling leaves with
 flames (off by default). Only what is drawn changes; sounds stay, and features that read particles keep working.
 Explosions, damage hearts and sword sweeps are always hidden. Of the other kinds, only the ones your own game makes are
 hidden, because the ones Hypixel sends can mean something (burrows, Wishing Compass, powder chests, boss warnings).
+"Smoke And Flames Around Blazes" (on by default) hides them within 10 blocks of a blaze or the Blaze slayer boss, also
+after it splits. "Log Particles Hypixel Sends Near Blazes" (Dev tab) writes what is left to the log as `[blaze particles]`.
 
 ## What's new in this version
 
@@ -446,7 +448,7 @@ Rift tab > Ubik's Cube Timer (toggle on, click the card for settings).
 - **Bait Warning** (Fishing): while your bobber has been out in the last 30 s, counts bait in your inventory
   (stacks, or "Bait Remaining: N" in the lore). Alerts once at "low" (slider) and once at "none". Small "Bait" panel too.
 - **Slayer Boss Timer** (Combat > Slayers): spawn-to-kill time, best per boss (saved in `config/skyhub_slayer.json`),
-  session average, kills and bosses/hour, failed quests, and a "boss spawned" alert. Reads "SLAYER QUEST STARTED!",
+  session average, kills and bosses/hour per slayer, failed quests, and a "boss spawned" alert. Reads "SLAYER QUEST STARTED!",
   "NICE! SLAYER BOSS SLAIN!" / "SLAYER QUEST COMPLETE!", "SLAYER QUEST FAILED!" and the sidebar's "Slayer Quest" /
   "Slay the boss!" lines. Debug: `[slayer timer]` logs both.
 - **Slayer Boss Highlight** (Combat > Slayers): outlines slayer bosses of every type. "Only Highlight My Bosses"
@@ -626,6 +628,8 @@ confirmed in `logs/latest.log`).
 - **Slayer Loot Tracker** (Combat > Slayers): drops from `RARE DROP!` style lines while a slayer quest is on the
   sidebar or for 30 s after the boss dies, Bazaar value, bosses/hour, coins/hour. Prices in
   `config/skyhub_slayer_prices.json`. Only chat drop lines count, so armour swaps and storage moves can't add loot.
+  Loot, bosses and time are separate per slayer. The panel follows the quest on the sidebar ("Auto: Voidgloom"); with your
+  inventory open, click that name to pick one slayer or All Slayers. Loot from before 0.41.0 is only in All Slayers.
   The timer behind the hourly numbers pauses when there is no kill, drop or boss fight for "Pause When Idle" minutes.
 - **Garden Visitors** (Farming): who is waiting (tab list "Visitors: (N)"), next visitor timer, alerts on a new visitor
   and a full queue.

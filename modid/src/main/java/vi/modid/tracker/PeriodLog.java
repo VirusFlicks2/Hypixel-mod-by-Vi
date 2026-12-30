@@ -3,6 +3,7 @@ package vi.modid.tracker;
 import java.time.LocalDate;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 /** Session, Daily and Total of one tracker with its idle clock. Every gain goes into all three. Plain Java. */
@@ -17,6 +18,7 @@ public final class PeriodLog<T extends PeriodLog.Pile> {
 
     private final Supplier<T> fresh;
     private final Supplier<String> today;
+    private Function<T, ? extends Pile> timePile = p -> p;
     private Supplier<String> eventNow; // null = no Event view
     private final IdleClock clock = new IdleClock();
     private Periods<T> data = new Periods<>();
@@ -30,6 +32,15 @@ public final class PeriodLog<T extends PeriodLog.Pile> {
         this.fresh = fresh;
         this.today = today;
         load(null);
+    }
+
+    /**
+     * Puts the time into a part of each pile instead of the pile itself (one slayer, for example).
+     * Call {@link #flush} before changing which part that is.
+     */
+    public synchronized PeriodLog<T> timeInto(Function<T, ? extends Pile> part) {
+        timePile = part;
+        return this;
     }
 
     /** Takes over what was saved (null = nothing) and how to save it from now on. */
@@ -118,6 +129,9 @@ public final class PeriodLog<T extends PeriodLog.Pile> {
 
     public synchronized long activeMs(String view, long now) { return get(view).activeMs + clock.pending(now); }
 
+    /** Time not in the piles yet, for panels that add up the parts of a pile themselves. */
+    public synchronized long pendingMs(long now) { return clock.pending(now); }
+
     public synchronized boolean paused(long now) { return clock.paused(now); }
 
     /** A fresh Session. Daily and Total keep everything. */
@@ -129,17 +143,25 @@ public final class PeriodLog<T extends PeriodLog.Pile> {
         save.run();
     }
 
+    /** Changes only the Session, to reset a part of it. Daily and Total keep everything. */
+    public synchronized void changeSession(Consumer<T> change) {
+        flush();
+        change.accept(data.session);
+        dirty = false;
+        save.run();
+    }
+
     /** Adds the held back time to the piles, so it isn't lost on quit. */
-    synchronized void flush() {
+    public synchronized void flush() {
         addTime(clock.take());
     }
 
     private void addTime(long ms) {
         if (ms <= 0) return;
-        data.session.activeMs += ms;
-        if (data.daily != null) data.daily.activeMs += ms;
-        data.total.activeMs += ms;
-        if (eventNow != null) data.event.activeMs += ms;
+        timePile.apply(data.session).activeMs += ms;
+        if (data.daily != null) timePile.apply(data.daily).activeMs += ms;
+        timePile.apply(data.total).activeMs += ms;
+        if (eventNow != null) timePile.apply(data.event).activeMs += ms;
         dirty = true;
     }
 }
