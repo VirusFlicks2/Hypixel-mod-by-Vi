@@ -15,6 +15,7 @@
 # 2. Never tried on Hypixel: items
 - Item Search (press O): open each storage once. Try tabs, sorting, prices and clicking an item to light it up.
 - Sack counts: mine or farm with Sack Notifications on, then check Item Search counts go up. [item search]
+- Auction Listing Price: put a plain item, an upgraded item, a pet and a stack in Create BIN Auction. Check the panel against the Auction House and that Ctrl+V pastes the green price. [listing price]
 - Shopping List: add an item, check the count beside your inventory and click a Bazaar item.
 
 # 3. Never tried on Hypixel: dungeons and Hollows
