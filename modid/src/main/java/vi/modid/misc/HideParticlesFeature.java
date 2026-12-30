@@ -2,6 +2,7 @@ package vi.modid.misc;
 
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
+import vi.modid.client.BlazeParticlesClient;
 import vi.modid.core.Category;
 import vi.modid.core.Feature;
 import vi.modid.core.Setting;
@@ -37,7 +38,9 @@ public class HideParticlesFeature extends Feature {
     public final Setting.Bool blocks = add(new Setting.Bool("blocks", "Block Breaking Bits", true));
     public final Setting.Bool fireworks = add(new Setting.Bool("fireworks", "Fireworks", true));
     public final Setting.Bool air = add(new Setting.Bool("air", "Falling Leaves, Ash And Rain Splashes", true));
+    public final Setting.Bool blazes = add(new Setting.Bool("blazes", "Smoke And Flames Around Blazes (And Blaze Slayer)", true));
     public final Setting.Bool fire = add(new Setting.Bool("fire", "Smoke And Flames From Blocks And Mobs", false));
+    public final Setting.Bool blazeDebug = add(new Setting.Bool("blaze_debug", "Log Particles Hypixel Sends Near Blazes (debug)", false));
 
     public HideParticlesFeature() {
         super("hide_particles", "Hide Particles",
@@ -45,10 +48,11 @@ public class HideParticlesFeature extends Feature {
                         + "something, like burrows and boss warnings, stay.",
                 Category.MISC);
         setEnabled(true);
-        HiddenParticles.register((particle, x, y, z) -> isEnabled() && hides(particle.getType()));
+        HiddenParticles.register((particle, x, y, z) -> isEnabled() && hides(particle.getType(), x, y, z));
     }
 
-    private boolean hides(ParticleType<?> type) {
+    private boolean hides(ParticleType<?> type, double x, double y, double z) {
+        if (HiddenParticles.fromServer() && blazeDebug.get()) BlazeParticlesClient.count(type, x, y, z);
         if (EXPLOSIONS.contains(type)) return explosions.get();
         if (HEARTS.contains(type)) return hearts.get();
         if (HiddenParticles.fromServer()) return false;
@@ -56,7 +60,8 @@ public class HideParticlesFeature extends Feature {
         if (type == ParticleTypes.FLASH) return fireworks.get();
         // never add FIREWORK here: the game crashes when that one is missing. FireworkSparksMixin leaves them out
         return sparks.get() && SPARKS.contains(type) || swirls.get() && SWIRLS.contains(type)
-                || air.get() && AIR.contains(type) || fire.get() && FIRE.contains(type);
+                || air.get() && AIR.contains(type) || FIRE.contains(type)
+                && (fire.get() || blazes.get() && BlazeParticlesClient.near(x, y, z));
     }
 
     /** For the few particles that don't pass through {@link HiddenParticles#hides}: is this kind hidden now? */

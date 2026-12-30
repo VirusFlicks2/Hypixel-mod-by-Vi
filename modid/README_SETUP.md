@@ -94,6 +94,8 @@ death clouds, potion swirls, block breaking bits, fireworks, falling leaves with
 flames (off by default). Only what is drawn changes; sounds stay, and features that read particles keep working.
 Explosions, damage hearts and sword sweeps are always hidden. Of the other kinds, only the ones your own game makes are
 hidden, because the ones Hypixel sends can mean something (burrows, Wishing Compass, powder chests, boss warnings).
+"Smoke And Flames Around Blazes" (on by default) hides them within 10 blocks of a blaze or the Blaze slayer boss, also
+after it splits. "Log Particles Hypixel Sends Near Blazes" (Dev tab) writes what is left to the log as `[blaze particles]`.
 
 ## What's new in this version
 
