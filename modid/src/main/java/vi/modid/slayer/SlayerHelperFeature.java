@@ -44,8 +44,8 @@ public class SlayerHelperFeature extends Feature {
     public final Setting.Bool spring = in(vampire, new Setting.Bool("spring", "Killer Spring And Blood Ichor Markers", true));
 
     public final Setting.Group layout = add(new Setting.Group("layout", "Panel Position & Size"));
-    public final Setting.Slider x = in(layout, new Setting.Slider("x", "Panel X (%)", 70, 0, 100, 1));
-    public final Setting.Slider y = in(layout, new Setting.Slider("y", "Panel Y (%)", 30, 0, 100, 1));
+    public final Setting.Slider x = in(layout, new Setting.Slider("x", "Panel X (%)", 100, 0, 100, 1));
+    public final Setting.Slider y = in(layout, new Setting.Slider("y", "Panel Y (%)", 45, 0, 100, 1));
     public final Setting.Slider scale = in(layout, new Setting.Slider("scale", "Panel Size", 1.2, 0.5, 3.0, 0.1));
 
     public final Setting.Bool debug = add(new Setting.Bool("debug", "Log What Is Around The Boss (debug)", false));

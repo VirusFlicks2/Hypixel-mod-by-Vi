@@ -27,6 +27,9 @@ public class HelperShot implements FabricClientGameTest {
         String s = state(); System.out.println("HELPCHECK " + what + ": " + s);
         for (String h : has) if (h.startsWith("!") ? s.contains(h.substring(1)) : !s.contains(h)) { bad.append("\n" + what + " wrong: " + h); System.out.println("HELPBAD " + what + ": " + h); }
     }
+    void carry(TestSingleplayerContext w, net.minecraft.world.level.block.state.BlockState b) {
+        w.getServer().runOnServer(s -> { for (var e : s.overworld().getAllEntities()) if (e instanceof net.minecraft.world.entity.monster.Enderman m) m.setCarriedBlock(b); });
+    }
     void shot(String n) { c.takeScreenshot("helper-" + n); }
     @Override public void runTest(ClientGameTestContext ctx) {
         c = ctx;
@@ -54,8 +57,8 @@ public class HelperShot implements FabricClientGameTest {
             // Enderman
             boss("enderman", "☠ Voidgloom Seraph 210M❤"); name("boss", "☠ Voidgloom Seraph 100 Hits"); want("shield", "VOIDGLOOM", "tier=4", "100 hits");
             name("boss", "☠ Voidgloom Seraph 130M❤"); cmd.accept("setblock 5 -60 9 beacon"); c.waitTicks(5);
-            cmd.accept("data modify entity @e[tag=body,limit=1] carriedBlockState set value {Name:\"minecraft:beacon\"}"); c.waitTicks(10); want("carry", "Holding a glyph", "!Stand on the glyph");
-            cmd.accept("data remove entity @e[tag=body,limit=1] carriedBlockState"); cmd.accept("setblock 3 -60 5 beacon"); c.waitTicks(10); want("glyph", "Stand on the glyph", "Glyph landed"); shot("3-glyph");
+            carry(w, net.minecraft.world.level.block.Blocks.BEACON.defaultBlockState()); c.waitTicks(10); want("carry", "Holding a glyph", "!Stand on the glyph");
+            carry(w, null); cmd.accept("setblock 3 -60 5 beacon"); c.waitTicks(10); want("glyph", "Stand on the glyph", "Glyph landed"); shot("3-glyph");
             cmd.accept("setblock 3 -60 5 air"); c.waitTicks(5); want("glyph gone", "!Stand on the glyph");
             String head = "{Tags:[\"all\"],Invisible:1b,NoGravity:1b,equipment:{head:{id:\"player_head\",count:1}}";
             cmd.accept("summon armor_stand 4.5 -60 3.5 " + head + "}"); c.waitTicks(10); // somebody's pet, there before the heads

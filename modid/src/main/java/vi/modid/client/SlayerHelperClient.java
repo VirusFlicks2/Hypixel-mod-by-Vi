@@ -445,7 +445,7 @@ public final class SlayerHelperClient {
         String text = a + (shield.hits() > 0 ? " " + shield.hits() : "");
         row(who, LABEL, text, a.color);
         Vec3 p = tag.position();
-        marks.add(new Mark(new AABB(p.x, p.y + 0.6, p.z, p.x, p.y + 0.6, p.z), text, a.color, false)); // no size: only the text
+        marks.add(new Mark(new AABB(p.x, p.y + 1.4, p.z, p.x, p.y + 1.4, p.z), text, a.color, false)); // no size: only the text
     }
 
     /** What to do with your daggers for this attunement. The mode is only known if the dagger's description has it. */
