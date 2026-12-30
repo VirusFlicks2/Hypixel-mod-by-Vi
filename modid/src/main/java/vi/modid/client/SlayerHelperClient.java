@@ -7,7 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.entity.monster.enderman.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -337,7 +337,7 @@ public final class SlayerHelperClient {
 
     /** The beacon the boss holds, then throws somewhere near. You break it by standing on it within 5 seconds. */
     private static void glyphs(Minecraft mc, long now) {
-        boolean carrying = body instanceof EnderMan man && man.getCarriedBlock() != null && man.getCarriedBlock().is(Blocks.BEACON);
+        boolean carrying = body instanceof Enderman man && man.getCarriedBlock() != null && man.getCarriedBlock().is(Blocks.BEACON);
         if (starts("carry", carrying, now)) {
             if (now - carriedAt > GLYPH_LOOK_MS) oldBeacons = beacons(mc);
             alert("Glyph coming: watch where it lands", AQUA);
@@ -586,7 +586,7 @@ public final class SlayerHelperClient {
         for (Sign s : all) if (s.entity().position().distanceTo(at) < SIGN_RANGE) b.append(" | ").append(s.text());
         boolean sits = body != null && body.isPassenger();
         String under = blockUnder(mc, me);
-        String held = body instanceof EnderMan man ? String.valueOf(man.getCarriedBlock()) : "-";
+        String held = body instanceof Enderman man ? String.valueOf(man.getCarriedBlock()) : "-";
         String same = (b + " " + sits + held + under).replaceAll("\\d", "");
         if (same.equals(lastLog)) return;
         lastLog = same;
