@@ -277,7 +277,10 @@ public final class ListingPriceClient {
         if (alike.isEmpty() && a.cheapestAny() != null)
             p.line("Cheapest without your upgrades", Panel.LABEL, "", Panel.WHITE, Text.count(Math.round(a.cheapestAny().each() * n)), Panel.GOLD);
         if (a.upgradeValue() > 0) p.line("Your upgrades cost", Panel.LABEL, "", Panel.WHITE, Text.coins(a.upgradeValue()), Panel.GOLD);
-        if (a.sold() > 0) p.line("Sold for lately", Panel.LABEL, "", Panel.WHITE, Text.count(Math.round(a.sold() * n)), Panel.GOLD);
+        // the site's figure mixes every version of the item, so say so when it is far from what yours is worth
+        double each = (double) a.price() / Math.max(1, n);
+        boolean mixed = a.sold() > each * 1.5 || a.sold() < each / 1.5;
+        if (a.sold() > 0) p.line(mixed ? "Sold lately, any upgrades" : "Sold for lately", Panel.LABEL, "", Panel.WHITE, Text.count(Math.round(a.sold() * n)), Panel.GOLD);
         p.note("Prices from SkyCofl", Panel.GRAY);
         return p.build();
     }

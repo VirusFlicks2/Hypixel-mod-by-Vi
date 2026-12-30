@@ -86,6 +86,7 @@ public record ListingAdvice(Trust trust, long price, List<Listing> alike, Listin
         }
         if (sold > 0) {
             notes.add("None are up now. This is what they sold for.");
+            if (!sales.fits()) notes.add("Yours has upgrades, so it may be worth more.");
             return new ListingAdvice(Trust.ROUGH, Math.max(1, Math.round(sold * mine.count())), alike, cheapest, sold, sales.count(), 0, notes);
         }
         notes.add("None are up and none sold lately.");
