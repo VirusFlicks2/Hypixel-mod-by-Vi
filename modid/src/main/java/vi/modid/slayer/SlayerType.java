@@ -7,7 +7,7 @@ import java.util.Locale;
 /** The six slayers, told apart by the boss name under "Slayer Quest" on the sidebar. Plain Java. */
 public enum SlayerType {
     REVENANT("Revenant", "revenant", "atoned horror"),
-    TARANTULA("Tarantula", "tarantula", "conjoined brood"),
+    TARANTULA("Tarantula", "tarantula", "broodfather", "conjoined brood"),
     SVEN("Sven", "sven"),
     VOIDGLOOM("Voidgloom", "voidgloom"),
     BLOODFIEND("Bloodfiend", "bloodfiend"),

@@ -42,6 +42,7 @@
 - Ubik's Cube Timer: finish a Split or Steal match. [ubik cube]
 - Slayer Boss Timer, Loot and Highlight: do one boss. [slayer timer] [slayer loot] [slayer highlight]
 - Sven T5 Helper: do a Tier V Sven. [sven t5]
+- Slayer Boss Helper: do one boss of each slayer, the highest tier you can. Check the panel, alerts and markers. [slayer helper]
 - Ability Cooldowns: use a few abilities. [ability cd]
 - Deployable Alerts: place each orb, flare, lantern, umberella, black hole or totem you have. Check the panel, time, ending soon, ran out and out of range. [deployable]
 - Glacite: check Cold and mineshaft alerts, and corpse loot. [glacite] [GlaciteCorpse] [MineshaftAdvisor]

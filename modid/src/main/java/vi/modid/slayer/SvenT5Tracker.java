@@ -637,7 +637,8 @@ public final class SvenT5Tracker {
         } catch (RuntimeException ex) { return null; }
     }
 
-    static double parseHp(String n) {
+    /** The health in a nametag ("1.5M❤"), or -1. */
+    public static double parseHp(String n) {
         if (n == null) return -1;
         Matcher m = HP.matcher(n);
         if (!m.find()) return -1;

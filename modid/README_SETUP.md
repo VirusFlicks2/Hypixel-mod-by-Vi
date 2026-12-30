@@ -455,6 +455,11 @@ Rift tab > Ubik's Cube Timer (toggle on, click the card for settings).
   (on by default) only boxes bosses with your own "Spawned by: <you>" line under them; turn it off to also box other
   players' bosses in grey. The Tier V Sven is left to the Sven T5 Helper when that is on. Debug: `[slayer highlight]`
   logs each boss and the "Spawned by" lines next to it.
+- **Slayer Boss Helper** (Combat > Slayers): one panel plus alerts and markers for the Zombie, Spider, Enderman, Blaze and
+  Vampire bosses (Tier V Sven has its own helper). It reads the floating texts around your own boss, its health, the
+  block a Voidgloom holds and the block under your feet. Each part has a switch in that slayer's dropdown. Markers never
+  show through walls and it never clicks or swaps anything for you. Health steps are from the SkyBlock wiki; the exact
+  texts are not confirmed. Debug: `[slayer helper]` logs every text within 16 blocks of the boss when it changes.
 - **Ability Cooldowns** (Combat): a timer for each item ability you use, with a panel (Edit HUD: "Ability Cooldowns"),
   an alert + ding when it is ready again (only for cooldowns of at least N seconds, default 3), and dungeon class
   abilities' "... is now available!" passed on as an alert. Cooldowns come from your hotbar items' lore
