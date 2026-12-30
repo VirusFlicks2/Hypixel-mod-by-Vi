@@ -35,7 +35,7 @@ public final class SlayerSigns {
     private static final Pattern HITS = Pattern.compile("\\b(\\d{1,3})\\s*Hits?\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern PILLAR = Pattern.compile("(\\d{1,2})s\\s+(\\d)\\s*hits?\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern SHIELD = Pattern.compile("\\b(ASHEN|SPIRIT|AURIC|CRYSTAL)\\b(?:[^0-9A-Za-z]*(\\d{1,2})(?![\\d:]))?");
-    private static final Pattern CLOCK = Pattern.compile("(?<![\\d:])(\\d):(\\d\\d)(?![\\d:])");
+    private static final Pattern CLOCK = Pattern.compile("(?<![\\d:])(\\d{1,2}):(\\d\\d)(?![\\d:])");
     private static final Pattern IMPEL = Pattern.compile("\\b(CLICK UP|CLICK DOWN|JUMP|SNEAK)\\b");
     private static final Pattern ROMAN = Pattern.compile("\\b(I|II|III|IV|V)$");
     private static final Pattern ATTUNED = Pattern.compile("attuned?\\b.*?\\b(ashen|spirit|auric|crystal)\\b", Pattern.CASE_INSENSITIVE);
@@ -43,7 +43,30 @@ public final class SlayerSigns {
     private static final String[] TWILIGHT = {"twilight dagger", "mawdredge dagger", "deathripper dagger"};
     private static final List<String> NUMERALS = List.of("I", "II", "III", "IV", "V");
 
+    /** The whole health of a tag that shows both: "9.2M/60M❤". */
+    private static final Pattern FULL_HP = Pattern.compile("/([\\d.,]+[kKmMbB]?\\s*[❤\\uE010])");
+
     private SlayerSigns() {}
+
+    /**
+     * Whose boss this line says it is: TRUE = mine, FALSE = someone else's, null = not such a line. Hypixel puts
+     * "VirusFlicks' SLAYER BOSS" or "Dave's SLAYER BOSS" on every slayer boss (seen in game, December 2026); other
+     * mobs have "Spawned by: Dave".
+     */
+    public static Boolean owner(String line, String me) {
+        String low = line.toLowerCase(Locale.ROOT);
+        if (low.contains("spawned by")) return Pattern.compile("(?<!\\w)" + Pattern.quote(me.toLowerCase(Locale.ROOT)) + "(?!\\w)").matcher(low).find();
+        int at = low.indexOf(" slayer boss");
+        if (at <= 0 || !low.substring(0, at).matches(".*(?:'s|')")) return null;
+        String who = low.substring(0, low.lastIndexOf('\'', at));
+        return who.substring(who.lastIndexOf(' ') + 1).equals(me.toLowerCase(Locale.ROOT));
+    }
+
+    /** The boss's whole health if the tag shows it, else -1. */
+    public static double fullHp(String tag) {
+        Matcher m = FULL_HP.matcher(tag);
+        return m.find() ? SvenT5Tracker.parseHp(m.group(1)) : -1;
+    }
 
     /** Hits left on a Voidgloom's shield, or -1. */
     public static int hits(String tag) {
@@ -62,7 +85,7 @@ public final class SlayerSigns {
         return new Shield(Attunement.valueOf(m.group(1)), m.group(2) == null ? 0 : Integer.parseInt(m.group(2)));
     }
 
-    /** Seconds on the clock over the boss ("2:47"), or -1. */
+    /** Seconds on the clock over the boss ("02:47"), or -1. */
     public static int clock(String tag) {
         Matcher m = CLOCK.matcher(tag);
         return m.find() ? Integer.parseInt(m.group(1)) * 60 + Integer.parseInt(m.group(2)) : -1;

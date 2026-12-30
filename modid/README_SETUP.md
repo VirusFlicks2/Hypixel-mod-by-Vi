@@ -452,9 +452,9 @@ Rift tab > Ubik's Cube Timer (toggle on, click the card for settings).
   "NICE! SLAYER BOSS SLAIN!" / "SLAYER QUEST COMPLETE!", "SLAYER QUEST FAILED!" and the sidebar's "Slayer Quest" /
   "Slay the boss!" lines. Debug: `[slayer timer]` logs both.
 - **Slayer Boss Highlight** (Combat > Slayers): outlines slayer bosses of every type. "Only Highlight My Bosses"
-  (on by default) only boxes bosses with your own "Spawned by: <you>" line under them; turn it off to also box other
+  (on by default) only boxes bosses with your own "<you>'s SLAYER BOSS" line over them; turn it off to also box other
   players' bosses in grey. The Tier V Sven is left to the Sven T5 Helper when that is on. Debug: `[slayer highlight]`
-  logs each boss and the "Spawned by" lines next to it.
+  logs each boss and the owner lines next to it.
 - **Slayer Boss Helper** (Combat > Slayers): one panel plus alerts and markers for the Zombie, Spider, Enderman, Blaze and
   Vampire bosses (Tier V Sven has its own helper). It reads the floating texts around your own boss, its health, the
   block a Voidgloom holds and the block under your feet. Each part has a switch in that slayer's dropdown. Markers never

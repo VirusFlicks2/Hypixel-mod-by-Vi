@@ -10,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
 import vi.modid.core.Features;
 import vi.modid.render.WorldRender;
 import vi.modid.slayer.SlayerHighlightFeature;
+import vi.modid.slayer.SlayerSigns;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -19,7 +20,7 @@ import java.util.Set;
 
 /**
  * Finds slayer bosses once a tick and outlines them for {@link SlayerHighlightFeature}.
- * Hypixel shows a boss as a floating nametag ("☠ Revenant Horror 1.5M❤") with a "Spawned by: Name"
+ * Hypixel shows a boss as a floating nametag ("☠ Revenant Horror 1.5M❤") with a "Name's SLAYER BOSS"
  * line just under it; the mob itself is the living entity right below the tag.
  */
 public final class SlayerHighlightClient {
@@ -56,19 +57,17 @@ public final class SlayerHighlightClient {
         if (!feature.isEnabled() || mc.player == null || mc.level == null) { logged.clear(); return; }
         ticks++;
         Player me = mc.player;
-        String myName = me.getName().getString().toLowerCase(Locale.ROOT);
+        String myName = me.getName().getString();
 
         List<Entity> tags = new ArrayList<>();
-        List<Entity> myOwners = new ArrayList<>(), anyOwners = new ArrayList<>();
+        List<Entity> owners = new ArrayList<>();
         for (Entity e : mc.level.entitiesForRendering()) {
             if (e == me || e.distanceToSqr(me) > 64 * 64) continue;
             String n = name(e);
             if (n == null) continue;
             String low = n.toLowerCase(Locale.ROOT);
-            if (low.contains("spawned by")) {
-                anyOwners.add(e);
-                if (low.contains(myName)) myOwners.add(e);
-            } else if (isBoss(low)) tags.add(e);
+            if (SlayerSigns.owner(n, myName) != null) owners.add(e);
+            else if (isBoss(low)) tags.add(e);
         }
 
         boolean svenHelper = Features.SVEN_T5 != null && Features.SVEN_T5.isEnabled();
@@ -76,12 +75,12 @@ public final class SlayerHighlightClient {
             String n = name(tag);
             String low = n.toLowerCase(Locale.ROOT);
             if (svenHelper && low.contains("packmaster soul")) continue; // the Sven T5 Helper draws that one
-            // Yours only if your own "Spawned by" line is right by it. No line at all = can't tell, so it
+            // Yours only if the owner line right by it has your name. No line at all = can't tell, so it
             // only counts when "Only Highlight My Bosses" is off.
-            boolean mine = near(tag, myOwners, 3.5);
+            boolean mine = Boolean.TRUE.equals(mine(tag, owners, myName));
             if (feature.debug.get() && logged.add(tag.getId()))
-                SkyHubClient.LOGGER.info("[slayer highlight] boss '{}' mine={} spawned-by lines nearby={}", n, mine,
-                        anyOwners.stream().filter(o -> o.distanceToSqr(tag) < 4 * 4).map(SlayerHighlightClient::name).toList());
+                SkyHubClient.LOGGER.info("[slayer highlight] boss '{}' mine={} owner lines nearby={}", n, mine,
+                        owners.stream().filter(o -> o.distanceToSqr(tag) < 4 * 4).map(SlayerHighlightClient::name).toList());
             if (feature.onlyMine.get() && !mine) continue;
             bosses.add(new Boss(tag, bodyFor(mc, tag, low.contains("bloodfiend")), n, mine));
         }
@@ -111,9 +110,13 @@ public final class SlayerHighlightClient {
         return false;
     }
 
-    static boolean near(Entity e, List<Entity> others, double r) {
-        for (Entity o : others) if (o.distanceToSqr(e) < r * r) return true;
-        return false;
+    /** What the owner line closest to this nametag says: TRUE = yours, FALSE = someone else's, null = no line there. */
+    public static Boolean mine(Entity tag, List<Entity> owners, String me) {
+        Entity best = null;
+        for (Entity o : owners)
+            if (o.distanceToSqr(tag) < 3.5 * 3.5 && (best == null || o.distanceToSqr(tag) < best.distanceToSqr(tag))) best = o;
+        String line = best == null ? null : name(best);
+        return line == null ? null : SlayerSigns.owner(line, me);
     }
 
     /** The mob a floating nametag belongs to: the tag itself if it's a visible mob, else the nearest mob just below it. */

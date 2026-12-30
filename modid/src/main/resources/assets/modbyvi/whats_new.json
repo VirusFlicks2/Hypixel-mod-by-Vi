@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.45.1",
+    "title": "Slayer helpers know your boss now",
+    "lines": [
+      "Fixed: Slayer Boss Helper and Slayer Boss Highlight never saw that a boss was yours, so they showed nothing. The Enderman beacon, alerts and panel work off that. The Sven T5 Helper now also skips other players' bosses that stand close to you.",
+      "Fixed: another player's level up message no longer changes your level in the Slayer RNG Meter.",
+      "Slayer RNG Meter: the number of bosses to the next slayer level is counted more exactly."
+    ]
+  },
+  {
     "version": "0.45.0",
     "title": "Mini-bosses, RNG meter and effigies",
     "lines": [

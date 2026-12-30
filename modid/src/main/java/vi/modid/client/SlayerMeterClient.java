@@ -114,7 +114,7 @@ public final class SlayerMeterClient {
         String name;
         if (preview) {
             m = new Meter();
-            m.item = "Judgement Core"; m.stored = 612_000; m.required = 885_000; m.lastGain = 1_500; m.level = 8; m.nextLevelXp = 240_000;
+            m.item = "Judgement Core"; m.stored = 612_000; m.required = 885_000; m.lastGain = m.lastLevelGain = 1_500; m.level = 8; m.nextLevelXp = 240_000;
             name = "Voidgloom";
         } else {
             SlayerType t = doing != null ? doing : shown;
@@ -139,7 +139,7 @@ public final class SlayerMeterClient {
             p.line("Slayer level", LABEL, "", WHITE, m.maxed ? m.level + " (max)" : String.valueOf(m.level), WHITE);
             if (m.nextLevelXp > 0) {
                 p.line("XP to " + (m.level + 1), LABEL, "", WHITE, Text.count(m.nextLevelXp), WHITE);
-                if (m.bosses(m.nextLevelXp) > 0) p.line("Bosses to " + (m.level + 1), LABEL, "", WHITE, "about " + Text.count(m.bosses(m.nextLevelXp)), AQUA);
+                if (m.bossesToLevel() > 0) p.line("Bosses to " + (m.level + 1), LABEL, "", WHITE, "about " + Text.count(m.bossesToLevel()), AQUA);
             }
         }
         return p.build();

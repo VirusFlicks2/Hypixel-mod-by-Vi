@@ -26,7 +26,7 @@ public class SlayerMeterFeature extends Feature {
     private static final Logger LOGGER = LoggerFactory.getLogger("skyhub");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Pattern STORED = Pattern.compile("RNG Meter\\b.*?([\\d,]+)\\s*Stored XP", Pattern.CASE_INSENSITIVE);
-    private static final Pattern LEVEL = Pattern.compile("(\\w+) Slayer LVL (\\d+)\\b(?:.*?Next LVL in ([\\d,]+) XP)?", Pattern.CASE_INSENSITIVE);
+    private static final Pattern LEVEL = Pattern.compile("^\\W*(?:LVL UP!\\W*)?(\\w+) Slayer LVL (\\d+)\\b(?:.*?Next LVL in ([\\d,]+) XP)?", Pattern.CASE_INSENSITIVE);
     private static final Pattern PICKED = Pattern.compile("You set your (.+) RNG Meter to drop (.+)!");
 
     public final Setting.Bool showPanel = add(new Setting.Bool("show_panel", "Show Panel (off = hidden, still counts)", true));
@@ -41,7 +41,7 @@ public class SlayerMeterFeature extends Feature {
     /** What we know of one slayer. 0 or "" = not known. */
     public static final class Meter {
         public String item = "";
-        public long stored, required, lastGain, nextLevelXp;
+        public long stored, required, lastGain, lastLevelGain, nextLevelXp;
         public int level;
         public boolean maxed;
 
@@ -49,7 +49,12 @@ public class SlayerMeterFeature extends Feature {
         public double fraction() { return required > 0 ? Math.min(1, stored / (double) required) : -1; }
 
         /** Bosses like the last one until this much XP is in, or 0 when that can't be told. */
-        public long bosses(long xp) { return lastGain > 0 && xp > 0 ? (xp + lastGain - 1) / lastGain : 0; }
+        public long bosses(long xp) { return bosses(xp, lastGain); }
+
+        /** The same for the next slayer level: a boss gives a different amount for that than for the meter. */
+        public long bossesToLevel() { return bosses(nextLevelXp, lastLevelGain); }
+
+        private static long bosses(long xp, long gain) { return gain > 0 && xp > 0 ? (xp + gain - 1) / gain : 0; }
     }
 
     private final Map<String, Meter> meters = new LinkedHashMap<>();
@@ -94,10 +99,10 @@ public class SlayerMeterFeature extends Feature {
             Meter meter = meter(t);
             int level = Integer.parseInt(m.group(2));
             long next = m.group(3) == null ? 0 : number(m.group(3));
-            if (next > 0 && level == meter.level && meter.nextLevelXp > next) meter.lastGain = meter.nextLevelXp - next;
+            if (next > 0 && level == meter.level && meter.nextLevelXp > next) meter.lastLevelGain = meter.nextLevelXp - next;
             meter.level = level;
             meter.nextLevelXp = next;
-            meter.maxed = next == 0;
+            meter.maxed = line.contains("MAX");
             save();
             return t;
         }

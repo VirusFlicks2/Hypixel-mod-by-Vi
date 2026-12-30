@@ -79,6 +79,7 @@ public final class SlayerHelperClient {
     private static List<Mark> marks = new ArrayList<>();
     private static boolean boomCircle;
     private static String lastLog = "";
+    private static final Set<String> seenTags = new HashSet<>(); // only for the log
 
     private SlayerHelperClient() {}
 
@@ -105,11 +106,11 @@ public final class SlayerHelperClient {
         if (mc.player == null || mc.level == null || !feature.isEnabled()) { if (type != null) end(); return; }
         ticks++;
         Player me = mc.player;
-        String myName = me.getName().getString().toLowerCase(Locale.ROOT);
+        String myName = me.getName().getString();
         long now = System.currentTimeMillis();
 
         List<Sign> signs = new ArrayList<>();
-        List<Entity> mine = new ArrayList<>(), owners = new ArrayList<>();
+        List<Entity> owners = new ArrayList<>();
         List<Sign> bosses = new ArrayList<>();
         for (Entity e : mc.level.entitiesForRendering()) {
             if (e == me || e.distanceToSqr(me) > RANGE * RANGE) continue;
@@ -118,13 +119,11 @@ public final class SlayerHelperClient {
             Sign s = new Sign(e, n);
             signs.add(s);
             String low = n.toLowerCase(Locale.ROOT);
-            if (low.contains("spawned by")) {
-                owners.add(e);
-                if (low.contains(myName)) mine.add(e);
-            } else if (SlayerHighlightClient.isBoss(low) && e.getId() != doneTag && SlayerType.of(low) != SlayerType.SVEN) bosses.add(s);
+            if (SlayerSigns.owner(n, myName) != null) owners.add(e);
+            else if (SlayerHighlightClient.isBoss(low) && e.getId() != doneTag && SlayerType.of(low) != SlayerType.SVEN) bosses.add(s);
         }
 
-        Sign boss = findBoss(bosses, mine, owners, me);
+        Sign boss = findBoss(bosses, owners, me, myName);
         if (boss != null) {
             SlayerType t = SlayerType.of(boss.text());
             if (t == null) return;
@@ -158,17 +157,24 @@ public final class SlayerHelperClient {
     }
 
     /** The boss of this fight, or a new one to follow. */
-    private static Sign findBoss(List<Sign> bosses, List<Entity> mine, List<Entity> owners, Player me) {
+    private static Sign findBoss(List<Sign> bosses, List<Entity> owners, Player me, String myName) {
         Sign best = null;
         double bestD = Double.MAX_VALUE;
         for (Sign s : bosses) {
-            if (type != null && s.entity().getId() == tagId) return s;
-            boolean isMine = SlayerHighlightClient.near(s.entity(), mine, 3.5);
-            // a tag without any "Spawned by" line right where our boss just was is our boss with a new tag
-            boolean goesOn = type != null && SlayerType.of(s.text()) == type && s.entity().position().distanceTo(at) < 12
-                    && !SlayerHighlightClient.near(s.entity(), owners, 3.5);
-            if (feature.onlyMine.get() && !isMine && !goesOn) continue;
-            double d = s.entity().distanceToSqr(me) - (isMine ? 1e6 : 0);
+            Entity e = s.entity();
+            Boolean owner = SlayerHighlightClient.mine(e, owners, myName);
+            boolean isMine = Boolean.TRUE.equals(owner);
+            if (type != null && e.getId() == tagId && (owner == null || isMine || !feature.onlyMine.get())) return s;
+            // No owner line at all: ours if it is right where our boss just was (it got a new tag), or if it stays close
+            // to us without one, so that other wording on Hypixel's side doesn't switch the whole helper off.
+            boolean goesOn = owner == null && (type != null && SlayerType.of(s.text()) == type && e.position().distanceTo(at) < 12
+                    || e.tickCount > 40 && e.distanceToSqr(me) < 10 * 10 && SlayerMeterClient.doing() == SlayerType.of(s.text()));
+            boolean ours = !feature.onlyMine.get() || isMine || goesOn;
+            if (feature.debug.get() && seenTags.add(e.getId() + " " + owner + ours))
+                SkyHubClient.LOGGER.info("[slayer helper] boss '{}' ours={} owner line={}", s.text(), ours,
+                        owners.stream().filter(o -> o.distanceToSqr(e) < 25).map(SlayerHighlightClient::name).toList());
+            if (!ours) continue;
+            double d = e.distanceToSqr(me) - (isMine ? 1e6 : 0);
             if (d < bestD) { bestD = d; best = s; }
         }
         return best;
@@ -200,7 +206,7 @@ public final class SlayerHelperClient {
             maxHp = 0;
             if (feature.conjoined.get()) alert("Second boss: Conjoined Brood!", RED);
         }
-        if (h >= 0) { hp = h; maxHp = Math.max(maxHp, h); }
+        if (h >= 0) { hp = h; maxHp = Math.max(maxHp, Math.max(h, SlayerSigns.fullHp(boss.text()))); }
         if (ticks % 20 == 0 || tier == 0) {
             tier = SlayerSigns.tierByHealth(type, maxHp);
             List<String> side = Sidebar.lines(mc);
@@ -347,7 +353,7 @@ public final class SlayerHelperClient {
             carriedAt = now;
             row("Holding a glyph", AQUA, "throws in " + secs(left("carry", 2_000, now)), GOLD);
             marks.add(new Mark(body.getBoundingBox().inflate(0.1), "Glyph", AQUA, false));
-        } else if (now - carriedAt < GLYPH_LOOK_MS && glyphs.isEmpty()) flying(mc);
+        } else if (glyphs.isEmpty()) flying(mc, now);
         if (now - carriedAt < GLYPH_LOOK_MS && ticks % 2 == 0)
             for (BlockPos p : beacons(mc))
                 if (!oldBeacons.contains(p) && glyphs.putIfAbsent(p, now) == null) alert("Glyph landed: stand on it!", RED);
@@ -360,13 +366,18 @@ public final class SlayerHelperClient {
     }
 
     /** The thrown beacon on its way down: a stand wearing it, or a falling block. */
-    private static void flying(Minecraft mc) {
+    private static void flying(Minecraft mc, long now) {
         for (Entity e : mc.level.entitiesForRendering()) {
             if (e.position().distanceTo(at) > GLYPH_R * 1.5) continue;
             Vec3 p;
             if (e instanceof ArmorStand stand && stand.getItemBySlot(EquipmentSlot.HEAD).is(Items.BEACON)) p = e.getEyePosition();
             else if (e instanceof FallingBlockEntity falling && falling.getBlockState().is(Blocks.BEACON)) p = e.getBoundingBox().getCenter();
             else continue;
+            if (now - carriedAt > GLYPH_LOOK_MS) { // we never saw the boss hold it
+                oldBeacons = beacons(mc);
+                alert("Glyph coming: watch where it lands", AQUA);
+            }
+            carriedAt = now;
             row("Glyph in the air", AQUA);
             marks.add(new Mark(new AABB(p, p).inflate(0.5), "Glyph", AQUA, true));
             return;
