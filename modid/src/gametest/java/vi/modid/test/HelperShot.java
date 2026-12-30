@@ -60,7 +60,7 @@ public class HelperShot implements FabricClientGameTest {
         say("  RNG Meter - 884,000 Stored XP"); say("  RNG Meter - 884,500 Stored XP"); want("meter full", "Next boss fills the RNG meter!");
         say("You set your Zombie Slayer RNG Meter to drop Scythe Blade!"); is("picked", meter(vi.modid.slayer.SlayerType.REVENANT), "Scythe Blade|0|0|0|0|0|false");
         // effigies
-        cmd.accept("fill 146 71 85 154 71 99 stone"); cmd.accept("setblock 150 73 95 bedrock"); cmd.accept("tp @a 150.5 72 86.5 -15 -10"); c.waitTicks(60);
+        cmd.accept("tp @a 150.5 72 86.5 -15 -10"); c.waitTicks(60); cmd.accept("fill 146 71 85 154 71 99 stone"); cmd.accept("setblock 150 73 95 bedrock"); cmd.accept("tp @a 150.5 72 86.5 -15 -10"); c.waitTicks(60);
         c.runOnClient(mc -> { try { var k = Class.forName("vi.modid.lodestone.HypixelLocation"); var a = k.getDeclaredField("currentMap"); a.setAccessible(true); a.set(null, "The Rift"); var b = k.getDeclaredField("mapWorld"); b.setAccessible(true); b.set(null, mc.level); } catch (Exception e) { throw new RuntimeException(e); } });
         line(1, "\"\""); line(2, "\"\"");
         line(3, "[{text:\"Effigies: \",color:\"white\"},{text:\"⧯⧯\",color:\"gray\"},{text:\"⧯\",color:\"red\"},{text:\"⧯⧯⧯\",color:\"gray\"}]"); c.waitTicks(30);
