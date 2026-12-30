@@ -1,6 +1,6 @@
 [
   {
-    "version": "0.44.0",
+    "version": "0.45.0",
     "title": "Mini-bosses, RNG meter and effigies",
     "lines": [
       "New under Combat > Slayers: Mini-Boss Alerts. A big alert when a slayer mini-boss spawns, and an outline around the ones you can see. Gold means a stronger one.",
