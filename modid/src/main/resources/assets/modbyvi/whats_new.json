@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.44.0",
+    "title": "The right price when you list on the Auction House",
+    "lines": [
+      "New: Auction Listing Price (Items & Pets, on from the start). Put an item in the Create BIN Auction menu and it copies a price that beats the cheapest listing like yours. Paste it with Ctrl+V.",
+      "It compares enchants, stars, potato books, scrolls, skins, rarity and pet level, so an upgraded item is no longer priced like a plain one.",
+      "If the cheapest listing looks like a mistake it beats the next one instead. If nothing like yours is up, it shows a guess and does not copy it.",
+      "Turn off Copy Underbid Price in SkyHanni and Skyblocker. They copy their own price too."
+    ]
+  },
+  {
     "version": "0.42.0",
     "title": "Less smoke around blazes",
     "lines": [

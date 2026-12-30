@@ -488,6 +488,13 @@ Rift tab > Ubik's Cube Timer (toggle on, click the card for settings).
   "?" means no price / no known XP cost. Collection XP discounts (-25% on some enchants) aren't applied.
   XP costs come from NEU-REPO's enchants_xp_cost (MIT, `assets/modbyvi/data/`). Debug toggle logs the hovered
   item's hidden data as `[price breakdown]`.
+- **Auction Listing Price** (Items & Pets, on by default): put an item in the Create BIN Auction menu. A panel shows the
+  cheapest listings that are at least as good as yours (enchants, stars, books, scrolls, gems, runes, skins, rarity, pet
+  level and candy), what it sold for in the last two days, and the price to list it for: one coin under the cheapest.
+  That price is copied, paste it with Ctrl+V. When nothing like yours is up it shows a guess in orange and copies nothing
+  until you click it. Prices come from SkyCofl (sky.coflnet.com, listings up to about 2 minutes old); only the item's id,
+  rarity, stars, pet level and best enchant are sent. Turn off Copy Underbid Price in SkyHanni and Skyblocker, they fill the same clipboard.
+  Debug: `[listing price]`.
 - **Commissions & Powder** (Mining): your commissions (DONE in green) and powder from the tab list, with powder gained
   this session and powder/hour (pauses when powder stops going up; spending powder never counts as negative).
   Needs the Commissions / Powders widgets on in Hypixel's /tab settings. Debug: `[mining info]`.
