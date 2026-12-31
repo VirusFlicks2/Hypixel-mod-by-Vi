@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.45.3",
+    "title": "Boss alert on time",
+    "lines": [
+      "Fixed: when your next slayer boss spawned right after the last one, the \"spawned!\" alert came up to 10 seconds late, in the middle of the fight.",
+      "Fixed: the kill timer started late in those fights too, so some kill times and best times were too fast. Reset your best times once under Slayer Boss Timer if they look wrong."
+    ]
+  },
+  {
     "version": "0.45.2",
     "title": "Enderman beacon, second try",
     "lines": [
