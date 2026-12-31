@@ -121,6 +121,12 @@ public final class ItemBreakdown {
 
     private static String bookId(String enchant, int tier) { return "ENCHANTMENT_" + enchant.toUpperCase(Locale.ROOT) + "_" + tier; }
 
+    /** What the book for one enchant at this level costs now, 0 when the Bazaar has none. */
+    public static double enchantPrice(String enchant, int tier) {
+        if (enchant.equals("efficiency") && tier > 5) return buyPrice("SIL_EX") * (tier - 5);
+        return ItemPricer.bazaar().instantBuy(bookId(enchant, STACKING.contains(enchant) ? 1 : tier));
+    }
+
     /** What buying one costs right now: Bazaar instant buy, else auction lowest BIN, else 0. */
     public static double buyPrice(String id) {
         BazaarPrices bz = ItemPricer.bazaar();

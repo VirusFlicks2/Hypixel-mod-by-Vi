@@ -12,6 +12,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import vi.modid.client.Chat;
 import vi.modid.client.SkyHubClient;
+import vi.modid.client.SlayerHighlightClient;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -132,22 +133,18 @@ public final class SvenT5Tracker {
         ticks++;
         bodies = null;
         Player me = mc.player;
-        String myName = me.getName().getString().toLowerCase(Locale.ROOT);
+        String myName = me.getName().getString();
 
         // ---- 1. find nametags near us ----
         List<Entity> named = new ArrayList<>();
-        List<Entity> owners = new ArrayList<>();    // "Spawned by: <you>"
-        List<Entity> anyOwners = new ArrayList<>(); // "Spawned by: <anyone>"
+        List<Entity> owners = new ArrayList<>();    // "<anyone>'s SLAYER BOSS"
         Entity foundBoss = null;
         for (Entity e : mc.level.entitiesForRendering()) {
             if (e == me || e.distanceToSqr(me) > 48 * 48) continue;
             String n = name(e);
             if (n == null) continue;
             String low = n.toLowerCase(Locale.ROOT);
-            if (low.contains("spawned by")) {
-                anyOwners.add(e);
-                if (low.contains(myName)) owners.add(e);
-            }
+            if (SlayerSigns.owner(n, myName) != null) owners.add(e);
             else if (low.contains(BOSS_KEY)) named.add(0, e);
             else if (chiefOf(low) != null) named.add(e);
         }
@@ -158,8 +155,8 @@ public final class SvenT5Tracker {
                 if (e.getId() == bossTagId) { foundBoss = e; break; }
                 continue;
             }
-            // "Only My Boss": needs your "Spawned by: <you>" line right by it; others' bosses are skipped
-            if (f.onlyMine.get() && !isMine(e, owners, anyOwners, me)) continue;
+            // "Only My Boss": needs your "<you>'s SLAYER BOSS" line right by it; others' bosses are skipped
+            if (f.onlyMine.get() && !isMine(e, owners, myName, me)) continue;
             double d = bossLastPos != null ? e.position().distanceToSqr(bossLastPos) : e.distanceToSqr(me);
             if (bossLastPos != null && d > 20 * 20) continue; // mid-fight re-lock: must be where ours was
             if (d < bestD) { bestD = d; foundBoss = e; }
@@ -600,19 +597,19 @@ public final class SvenT5Tracker {
     }
 
     /**
-     * Yours if your "Spawned by" line is next to it. If there's no "Spawned by" line next to it at all
+     * Yours if your "SLAYER BOSS" line is next to it. If there's no such line next to it at all
      * (Hypixel didn't send one, or it's a different kind of entity), it counts as yours when it's close to you;
      * a boss with someone else's name under it is never yours.
      */
-    private boolean isMine(Entity boss, List<Entity> owners, List<Entity> anyOwners, Player me) {
-        if (near(boss, owners, 5)) return true;
-        boolean someoneElses = near(boss, anyOwners, 5);
-        boolean mine = !someoneElses && boss.distanceToSqr(me) < 12 * 12;
+    private boolean isMine(Entity boss, List<Entity> owners, String myName, Player me) {
+        Boolean owner = SlayerHighlightClient.mine(boss, owners, myName);
+        if (Boolean.TRUE.equals(owner)) return true;
+        boolean mine = owner == null && boss.distanceToSqr(me) < 12 * 12;
         if (f.debug.get() && ticks % 40 == 0) {
-            SkyHubClient.LOGGER.info("[sven t5] boss '{}' {}: spawned-by lines nearby={}, mine={}, distance to you={}",
-                    name(boss), mine ? "accepted" : "skipped", anyOwners.stream()
+            SkyHubClient.LOGGER.info("[sven t5] boss '{}' {}: owner lines nearby={}, owner={}, distance to you={}",
+                    name(boss), mine ? "accepted" : "skipped", owners.stream()
                             .filter(o -> o.distanceToSqr(boss) < 25).map(SvenT5Tracker::name).toList(),
-                    owners.size(), String.format(Locale.ROOT, "%.1f", Math.sqrt(boss.distanceToSqr(me))));
+                    owner, String.format(Locale.ROOT, "%.1f", Math.sqrt(boss.distanceToSqr(me))));
         }
         return mine;
     }
@@ -624,10 +621,6 @@ public final class SvenT5Tracker {
         return dy > -0.5 && dy < 4.0 && Math.hypot(b.x - t.x, b.z - t.z) < 2.0;
     }
 
-    private static boolean near(Entity e, List<Entity> others, double r) {
-        for (Entity o : others) if (o.distanceToSqr(e) < r * r) return true;
-        return false;
-    }
 
     static String name(Entity e) {
         try {
@@ -637,7 +630,8 @@ public final class SvenT5Tracker {
         } catch (RuntimeException ex) { return null; }
     }
 
-    static double parseHp(String n) {
+    /** The health in a nametag ("1.5M❤"), or -1. */
+    public static double parseHp(String n) {
         if (n == null) return -1;
         Matcher m = HP.matcher(n);
         if (!m.find()) return -1;

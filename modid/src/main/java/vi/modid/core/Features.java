@@ -46,6 +46,7 @@ import vi.modid.minions.MinionFuelFeature;
 import vi.modid.minions.MinionProfitFeature;
 import vi.modid.rift.UbikCubeFeature;
 import vi.modid.pets.PetDisplayFeature;
+import vi.modid.slayer.SlayerHelperFeature;
 import vi.modid.slayer.SlayerHighlightFeature;
 import vi.modid.slayer.SlayerTimerFeature;
 import vi.modid.slayer.SvenT5Feature;
@@ -86,6 +87,10 @@ public final class Features {
     public static ChocolateShopFeature CHOCOLATE_SHOP;
     public static SvenT5Feature SVEN_T5;
     public static SlayerHighlightFeature SLAYER_HIGHLIGHT;
+    public static SlayerHelperFeature SLAYER_HELPER;
+    public static vi.modid.slayer.MiniBossFeature MINI_BOSS;
+    public static vi.modid.slayer.SlayerMeterFeature SLAYER_METER;
+    public static vi.modid.rift.EffigyFeature EFFIGIES;
     public static FishingFeature FISHING;
     public static HookTimerFeature HOOK_TIMER;
     public static ForagingFeature FORAGING;
@@ -106,6 +111,7 @@ public final class Features {
     public static RoutesFeature MINING_ROUTES;
     public static RoutesFeature FORAGING_ROUTES;
     public static PriceTooltipFeature PRICE_TOOLTIP;
+    public static vi.modid.auction.ListingPriceFeature LISTING_PRICE;
     public static MiningInfoFeature MINING_INFO;
     public static PetDisplayFeature PET_DISPLAY;
     public static vi.modid.pets.PetWheelFeature PET_WHEEL;
@@ -220,6 +226,9 @@ public final class Features {
 
         SLAYER_TIMER = FeatureRegistry.register(new SlayerTimerFeature());
         SLAYER_LOOT = FeatureRegistry.register(new vi.modid.slayer.SlayerLootFeature());
+        SLAYER_HELPER = FeatureRegistry.register(new SlayerHelperFeature());
+        MINI_BOSS = FeatureRegistry.register(new vi.modid.slayer.MiniBossFeature());
+        SLAYER_METER = FeatureRegistry.register(new vi.modid.slayer.SlayerMeterFeature());
         SVEN_T5 = FeatureRegistry.register(new SvenT5Feature());
         SLAYER_HIGHLIGHT = FeatureRegistry.register(new SlayerHighlightFeature());
 
@@ -243,6 +252,7 @@ public final class Features {
 
         UBIK_CUBE = FeatureRegistry.register(new UbikCubeFeature(
                 vi.modid.client.UbikCubeClient::startNow, vi.modid.client.UbikCubeClient::clear));
+        EFFIGIES = FeatureRegistry.register(new vi.modid.rift.EffigyFeature());
         SPLIT_OR_STEAL = FeatureRegistry.register(new vi.modid.rift.SplitOrStealFeature(vi.modid.client.SplitOrStealClient::reset));
 
         DIANA = FeatureRegistry.register(new DianaTrackerFeature());
@@ -261,6 +271,7 @@ public final class Features {
         WAYPOINTS = FeatureRegistry.register(new WaypointsFeature());
         CALENDAR = FeatureRegistry.register(new CalendarFeature());
         PRICE_TOOLTIP = FeatureRegistry.register(new PriceTooltipFeature());
+        LISTING_PRICE = FeatureRegistry.register(new vi.modid.auction.ListingPriceFeature());
         PET_DISPLAY = FeatureRegistry.register(new PetDisplayFeature());
         PET_WHEEL = FeatureRegistry.register(new vi.modid.pets.PetWheelFeature(() -> {
             var mc = net.minecraft.client.Minecraft.getInstance();

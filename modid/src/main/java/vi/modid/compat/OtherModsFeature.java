@@ -37,12 +37,14 @@ public class OtherModsFeature extends Feature {
                     "Fishing: turn off shortened / compact sea creature messages",
                     "Fishing, Mining, Slayer: hide its profit trackers where ours does the same (clutter)",
                     "Mining, Crystal Hollows: turn off Powder Chest Timer, Metal Detector Solver, Nucleus Tracker, Golden Goblin Highlight and Area Walls (we have them)",
+                    "Inventory, Auctions: turn off Copy Underbid Price if Auction Listing Price is on (both fill your clipboard)",
                     "Garden: Visitor and Pest panels overlap ours; keep only one"}),
             new Advice("skyblocker", "Skyblocker", "config/skyblocker.json", new String[]{
                     "Chat: turn off options that hide ability / cooldown messages or mana use (Ability Cooldowns reads them)",
                     "Item Tooltip: turn off Bazaar / Lowest BIN price lines if Price Tooltip is on (shown twice)",
                     "Mining, Crystal Hollows Waypoints: keep Enabled Waypoints and Find Waypoints In Chat ON. Our map and route use the places it finds and gets from other Skyblocker users",
                     "Mining: turn off the Crystal Hollows Map, Wishing Compass Solver, Treasure Chest Highlighter, Powder Mining Tracker and Metal Detector Helper (we have them)",
+                    "Helpers: turn off Copy Underbid Price if Auction Listing Price is on (both fill your clipboard)",
                     "Slayer, Dungeons, Fishing: hide panels that duplicate ours"}),
             new Advice("odin", "Odin", "config/odin/", new String[]{
                     "Chat Commands / party auto-replies: OFF (auto party chat is against your rules)",

@@ -1,5 +1,81 @@
 [
   {
+    "version": "0.45.3",
+    "title": "Boss alert on time",
+    "lines": [
+      "Fixed: when your next slayer boss spawned right after the last one, the \"spawned!\" alert came up to 10 seconds late, in the middle of the fight.",
+      "Fixed: the kill timer started late in those fights too, so some kill times and best times were too fast. Reset your best times once under Slayer Boss Timer if they look wrong."
+    ]
+  },
+  {
+    "version": "0.45.2",
+    "title": "Enderman beacon, second try",
+    "lines": [
+      "Fixed: the Slayer Boss Helper now finds the Enderman boss itself, so it can see it hold the beacon and start its beams.",
+      "The beacon is also marked when it lands even if the mod never saw the boss hold or throw it. Beacons of other players' bosses are left alone."
+    ]
+  },
+  {
+    "version": "0.45.1",
+    "title": "Slayer helpers know your boss now",
+    "lines": [
+      "Fixed: Slayer Boss Helper and Slayer Boss Highlight never saw that a boss was yours, so they showed nothing. The Enderman beacon, alerts and panel work off that. The Sven T5 Helper now also skips other players' bosses that stand close to you.",
+      "Fixed: another player's level up message no longer changes your level in the Slayer RNG Meter.",
+      "Slayer RNG Meter: the number of bosses to the next slayer level is counted more exactly."
+    ]
+  },
+  {
+    "version": "0.45.0",
+    "title": "Mini-bosses, RNG meter and effigies",
+    "lines": [
+      "New under Combat > Slayers: Mini-Boss Alerts. A big alert when a slayer mini-boss spawns, and an outline around the ones you can see. Gold means a stronger one.",
+      "New under Combat > Slayers: Slayer RNG Meter. How full your meter is, for which drop, about how many bosses are left, and your slayer level. Open the RNG meter menu of each slayer once so it knows how much XP the drop needs.",
+      "New under Rift: Blood Effigy Waypoints. Shows the effigies you still have to break at Stillgore Chateau.",
+      "Slayer Boss Helper: the Enderman glyph is now also marked while the boss holds it and while it is in the air, not only after it lands."
+    ]
+  },
+  {
+    "version": "0.44.0",
+    "title": "The right price when you list on the Auction House",
+    "lines": [
+      "New: Auction Listing Price (Items & Pets, on from the start). Put an item in the Create BIN Auction menu and it copies a price that beats the cheapest listing like yours. Paste it with Ctrl+V.",
+      "It compares enchants, stars, potato books, scrolls, skins, rarity and pet level, so an upgraded item is no longer priced like a plain one.",
+      "If the cheapest listing looks like a mistake it beats the next one instead. If nothing like yours is up, it shows a guess and does not copy it.",
+      "Turn off Copy Underbid Price in SkyHanni and Skyblocker. They copy their own price too."
+    ]
+  },
+  {
+    "version": "0.43.0",
+    "title": "Slayer Boss Helper for every slayer",
+    "lines": [
+      "New under Combat > Slayers: Slayer Boss Helper. A panel and big alerts tell you what your boss is doing and what to do about it. It is on from the start and every part has its own switch.",
+      "Zombie: tier 5 Boom countdown with a circle to get out of, a warning when TNT lands on you, and the enrage countdown on tiers 3 and 4.",
+      "Spider: when to break the egg sacs, how many are left, and the second boss on tier 5.",
+      "Enderman: hits left on the hit shield, where the glyph landed and how long you have, the floating heads, and the beams on tier 4.",
+      "Blaze: which dagger and mode to use on the boss and on both demons, plus the fire pillar and fire pits.",
+      "Vampire: when to use the Steak Stake, Twinclaws, whether you stand on green in Mania, what Impel wants, Killer Springs and Blood Ichor.",
+      "It has not been tried on Hypixel yet. If something stays quiet, turn on its log under Dev > Combat and send logs/latest.log."
+    ]
+  },
+  {
+    "version": "0.42.0",
+    "title": "Less smoke around blazes",
+    "lines": [
+      "Hide Particles (under Misc) now also hides the smoke and flames around blazes and in the Blaze slayer fight. It is on from the start and has its own switch.",
+      "Particles Hypixel sends, like the warning over the boss before a fire pillar, stay visible. So do fire, fire pits and fireballs."
+    ]
+  },
+  {
+    "version": "0.41.0",
+    "title": "Slayer panels follow the slayer you are doing",
+    "lines": [
+      "Slayer Loot and Slayer Boss Timer now keep separate numbers for each slayer, and swap by themselves when you start another one.",
+      "To look at another slayer on Slayer Loot, open your inventory and click its name at the top of the panel. All Slayers shows everything together.",
+      "Loot from before this update can't be split up, so you only see it under All Slayers.",
+      "Reset Session on the Slayer Loot panel only resets the slayer it shows."
+    ]
+  },
+  {
     "version": "0.40.0",
     "title": "Hide Particles and Bolts's updates together",
     "lines": [

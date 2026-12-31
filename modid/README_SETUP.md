@@ -94,6 +94,8 @@ death clouds, potion swirls, block breaking bits, fireworks, falling leaves with
 flames (off by default). Only what is drawn changes; sounds stay, and features that read particles keep working.
 Explosions, damage hearts and sword sweeps are always hidden. Of the other kinds, only the ones your own game makes are
 hidden, because the ones Hypixel sends can mean something (burrows, Wishing Compass, powder chests, boss warnings).
+"Smoke And Flames Around Blazes" (on by default) hides them within 10 blocks of a blaze or the Blaze slayer boss, also
+after it splits. "Log Particles Hypixel Sends Near Blazes" (Dev tab) writes what is left to the log as `[blaze particles]`.
 
 ## What's new in this version
 
@@ -446,13 +448,26 @@ Rift tab > Ubik's Cube Timer (toggle on, click the card for settings).
 - **Bait Warning** (Fishing): while your bobber has been out in the last 30 s, counts bait in your inventory
   (stacks, or "Bait Remaining: N" in the lore). Alerts once at "low" (slider) and once at "none". Small "Bait" panel too.
 - **Slayer Boss Timer** (Combat > Slayers): spawn-to-kill time, best per boss (saved in `config/skyhub_slayer.json`),
-  session average, kills and bosses/hour, failed quests, and a "boss spawned" alert. Reads "SLAYER QUEST STARTED!",
+  session average, kills and bosses/hour per slayer, failed quests, and a "boss spawned" alert. Reads "SLAYER QUEST STARTED!",
   "NICE! SLAYER BOSS SLAIN!" / "SLAYER QUEST COMPLETE!", "SLAYER QUEST FAILED!" and the sidebar's "Slayer Quest" /
   "Slay the boss!" lines. Debug: `[slayer timer]` logs both.
 - **Slayer Boss Highlight** (Combat > Slayers): outlines slayer bosses of every type. "Only Highlight My Bosses"
-  (on by default) only boxes bosses with your own "Spawned by: <you>" line under them; turn it off to also box other
+  (on by default) only boxes bosses with your own "<you>'s SLAYER BOSS" line over them; turn it off to also box other
   players' bosses in grey. The Tier V Sven is left to the Sven T5 Helper when that is on. Debug: `[slayer highlight]`
-  logs each boss and the "Spawned by" lines next to it.
+  logs each boss and the owner lines next to it.
+- **Slayer Boss Helper** (Combat > Slayers): one panel plus alerts and markers for the Zombie, Spider, Enderman, Blaze and
+  Vampire bosses (Tier V Sven has its own helper). It reads the floating texts around your own boss, its health, the
+  block a Voidgloom holds and the block under your feet. Each part has a switch in that slayer's dropdown. Markers never
+  show through walls and it never clicks or swaps anything for you. Health steps are from the SkyBlock wiki; the exact
+  texts are not confirmed. Debug: `[slayer helper]` logs every text within 16 blocks of the boss when it changes.
+- **Mini-Boss Alerts** (Combat > Slayers): alert from Hypixel's spawn line (any line with a known mini-boss name and
+  "spawned", or one starting with "MINIBOSS!" / "SLAYER MINI-BOSS") and an outline around mini-bosses of your slayer.
+  Never through walls. Debug: `[mini-boss]`.
+- **Slayer RNG Meter** (Combat > Slayers): reads "RNG Meter - N Stored XP" and "X Slayer LVL N - Next LVL in N XP!" after
+  a boss and the RNG meter menu (that is the only place with the needed XP). Saved per profile in
+  `skyhub_slayer_meter.json`. "About N bosses" uses the XP of your last boss. Debug: `[slayer meter]`.
+- **Blood Effigy Waypoints** (Rift): the six effigies at Stillgore Château. Near one, its block tells if it is broken
+  (redstone or bedrock), further away the colours on the sidebar's Effigies line do. Debug: `[effigies]`.
 - **Ability Cooldowns** (Combat): a timer for each item ability you use, with a panel (Edit HUD: "Ability Cooldowns"),
   an alert + ding when it is ready again (only for cooldowns of at least N seconds, default 3), and dungeon class
   abilities' "... is now available!" passed on as an alert. Cooldowns come from your hotbar items' lore
@@ -486,6 +501,13 @@ Rift tab > Ubik's Cube Timer (toggle on, click the card for settings).
   "?" means no price / no known XP cost. Collection XP discounts (-25% on some enchants) aren't applied.
   XP costs come from NEU-REPO's enchants_xp_cost (MIT, `assets/modbyvi/data/`). Debug toggle logs the hovered
   item's hidden data as `[price breakdown]`.
+- **Auction Listing Price** (Items & Pets, on by default): put an item in the Create BIN Auction menu. A panel shows the
+  cheapest listings that are at least as good as yours (enchants, stars, books, scrolls, gems, runes, skins, rarity, pet
+  level and candy), what it sold for in the last two days, and the price to list it for: one coin under the cheapest.
+  That price is copied, paste it with Ctrl+V. When nothing like yours is up it shows a guess in orange and copies nothing
+  until you click it. Prices come from SkyCofl (sky.coflnet.com, listings up to about 2 minutes old); only the item's id,
+  rarity, stars, pet level and best enchant are sent. Turn off Copy Underbid Price in SkyHanni and Skyblocker, they fill the same clipboard.
+  Debug: `[listing price]`.
 - **Commissions & Powder** (Mining): your commissions (DONE in green) and powder from the tab list, with powder gained
   this session and powder/hour (pauses when powder stops going up; spending powder never counts as negative).
   Needs the Commissions / Powders widgets on in Hypixel's /tab settings. Debug: `[mining info]`.
@@ -626,6 +648,8 @@ confirmed in `logs/latest.log`).
 - **Slayer Loot Tracker** (Combat > Slayers): drops from `RARE DROP!` style lines while a slayer quest is on the
   sidebar or for 30 s after the boss dies, Bazaar value, bosses/hour, coins/hour. Prices in
   `config/skyhub_slayer_prices.json`. Only chat drop lines count, so armour swaps and storage moves can't add loot.
+  Loot, bosses and time are separate per slayer. The panel follows the quest on the sidebar ("Auto: Voidgloom"); with your
+  inventory open, click that name to pick one slayer or All Slayers. Loot from before 0.41.0 is only in All Slayers.
   The timer behind the hourly numbers pauses when there is no kill, drop or boss fight for "Pause When Idle" minutes.
 - **Garden Visitors** (Farming): who is waiting (tab list "Visitors: (N)"), next visitor timer, alerts on a new visitor
   and a full queue.

@@ -15,6 +15,7 @@
 # 2. Never tried on Hypixel: items
 - Item Search (press O): open each storage once. Try tabs, sorting, prices and clicking an item to light it up.
 - Sack counts: mine or farm with Sack Notifications on, then check Item Search counts go up. [item search]
+- Auction Listing Price: put a plain item, an upgraded item, a pet and a stack in Create BIN Auction. Check the panel against the Auction House and that Ctrl+V pastes the green price. [listing price]
 - Shopping List: add an item, check the count beside your inventory and click a Bazaar item.
 
 # 3. Never tried on Hypixel: dungeons and Hollows
@@ -41,6 +42,10 @@
 - Ubik's Cube Timer: finish a Split or Steal match. [ubik cube]
 - Slayer Boss Timer, Loot and Highlight: do one boss. [slayer timer] [slayer loot] [slayer highlight]
 - Sven T5 Helper: do a Tier V Sven. [sven t5]
+- Slayer Boss Helper: do one boss of each slayer, the highest tier you can. Check the panel, alerts and markers. [slayer helper]
+- Mini-Boss Alerts: do a tier 3 or higher quest until a mini-boss spawns. Check the alert and the outline. [mini-boss]
+- Slayer RNG Meter: open the RNG meter menu of a slayer, then kill a boss. Check the drop, percent and level. [slayer meter]
+- Blood Effigy Waypoints: go to Stillgore Chateau, break one and check its marker goes away. [effigies]
 - Ability Cooldowns: use a few abilities. [ability cd]
 - Deployable Alerts: place each orb, flare, lantern, umberella, black hole or totem you have. Check the panel, time, ending soon, ran out and out of range. [deployable]
 - Glacite: check Cold and mineshaft alerts, and corpse loot. [glacite] [GlaciteCorpse] [MineshaftAdvisor]
@@ -75,3 +80,4 @@
 - F7: a section time ends when its gate breaks. [dungeon]
 - Fishing: the hook timer counts down, offline pests alert. [hook timer] [pest alert]
 - Open the Pets menu page with your Kuudra pet: chat says the saved bonus. [kuudra pet]
+- Smoke around blazes (Hide Particles): do a Blaze slayer boss. The smoke is gone, the fire pillar warning and Quazii's beam still show. [blaze particles]

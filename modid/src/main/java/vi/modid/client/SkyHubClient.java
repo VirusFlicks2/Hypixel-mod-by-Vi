@@ -38,6 +38,7 @@ public class SkyHubClient implements ClientModInitializer {
         Features.FISHING.init(configDir);
         Features.FORAGING.init(configDir);
         Features.SLAYER_TIMER.init();
+        Features.SLAYER_METER.init();
         Features.CHAT_CLEANUP.init(configDir);
         Features.WAYPOINTS.init(configDir);
         Features.DUNGEON_SPLITS.init();
@@ -66,6 +67,10 @@ public class SkyHubClient implements ClientModInitializer {
         ChocolateShopClient.register(Features.CHOCOLATE_SHOP);
         SvenT5Client.register(Features.SVEN_T5);
         SlayerHighlightClient.register(Features.SLAYER_HIGHLIGHT);
+        SlayerHelperClient.register(Features.SLAYER_HELPER);
+        MiniBossClient.register(Features.MINI_BOSS);
+        SlayerMeterClient.register(Features.SLAYER_METER);
+        EffigyClient.register(Features.EFFIGIES);
         registerSkyBlockData();
         FishingClient.register(Features.FISHING);
         HookTimerClient.register(Features.HOOK_TIMER);
@@ -87,9 +92,11 @@ public class SkyHubClient implements ClientModInitializer {
         WaypointsClient.register(Features.WAYPOINTS);
         RoutesClient.register(Features.MINING_ROUTES, Features.FORAGING_ROUTES);
         PriceTooltipClient.register(Features.PRICE_TOOLTIP);
+        ListingPriceClient.register(Features.LISTING_PRICE);
         MiningInfoClient.register(Features.MINING_INFO);
         PetDisplayClient.register(Features.PET_DISPLAY);
         PetXpClient.register();
+        BlazeParticlesClient.register(Features.HIDE_PARTICLES);
         BuffTimersClient.register(Features.BUFF_TIMERS, FabricLoader.getInstance().getConfigDir());
         ForgeTimersClient.register(Features.FORGE_TIMERS, configDir);
         BazaarAlertClient.register(Features.BAZAAR_ALERTS, configDir);
