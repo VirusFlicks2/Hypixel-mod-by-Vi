@@ -69,7 +69,10 @@ public final class SlayerHelperClient {
     private static final Map<String, Long> since = new HashMap<>(), lastOn = new HashMap<>();
 
     // Voidgloom
-    private static long carriedAt;
+    private static long carriedAt, comingAt;
+    private static int flyingId = -1;
+    private static BlockPos beaconsAt;            // where we looked for beacons the last time
+    private static List<Vec3> otherBosses = List.of();
     private static Set<BlockPos> oldBeacons = Set.of();
     private static final Map<BlockPos, Long> glyphs = new HashMap<>();
     private static final Set<Integer> knownHeads = new HashSet<>();
@@ -132,6 +135,8 @@ public final class SlayerHelperClient {
         }
         if (type == null) return;
         if (boss == null) body = null;
+        otherBosses = new ArrayList<>();
+        for (Sign s : bosses) if (Boolean.FALSE.equals(SlayerHighlightClient.mine(s.entity(), owners, myName))) otherBosses.add(s.entity().position().add(0, -2, 0));
 
         List<Sign> demons = type == SlayerType.INFERNO ? demons(signs) : List.of();
         if (!demons.isEmpty()) {
@@ -189,7 +194,7 @@ public final class SlayerHelperClient {
 
     private static void end() {
         if (type != null && feature.debug.get()) SkyHubClient.LOGGER.info("[slayer helper] fight ended");
-        type = null; tagId = -1; tier = 0; body = null; hp = maxHp = 0; conjoined = false; carriedAt = 0;
+        type = null; tagId = -1; tier = 0; body = null; hp = maxHp = 0; conjoined = false; carriedAt = comingAt = 0; flyingId = -1; beaconsAt = null; otherBosses = List.of();
         since.clear(); lastOn.clear(); glyphs.clear(); knownHeads.clear(); oldBeacons = Set.of();
         rows = new ArrayList<>(); marks = new ArrayList<>(); boomCircle = false; lastLog = "";
     }
@@ -342,27 +347,52 @@ public final class SlayerHelperClient {
         if (feature.heads.get() && tier >= 3) heads(mc, me);
     }
 
-    /** The beacon the boss holds, then throws somewhere near. You break it by standing on it within 5 seconds. */
+    /**
+     * The beacon the boss holds, then throws somewhere near. You break it by standing on it within 5 seconds. Each of
+     * the three signs (held, in the air, a beacon that wasn't there a moment ago) is enough by itself.
+     */
     private static void glyphs(Minecraft mc, long now) {
         boolean carrying = body instanceof Enderman man && man.getCarriedBlock() != null && man.getCarriedBlock().is(Blocks.BEACON);
-        if (starts("carry", carrying, now)) {
-            if (now - carriedAt > GLYPH_LOOK_MS) oldBeacons = beacons(mc);
-            alert("Glyph coming: watch where it lands", AQUA);
-        }
+        if (starts("carry", carrying, now)) coming(now, "held");
         if (carrying) {
             carriedAt = now;
             row("Holding a glyph", AQUA, "throws in " + secs(left("carry", 2_000, now)), GOLD);
             marks.add(new Mark(body.getBoundingBox().inflate(0.1), "Glyph", AQUA, false));
         } else if (glyphs.isEmpty()) flying(mc, now);
-        if (now - carriedAt < GLYPH_LOOK_MS && ticks % 2 == 0)
-            for (BlockPos p : beacons(mc))
-                if (!oldBeacons.contains(p) && glyphs.putIfAbsent(p, now) == null) alert("Glyph landed: stand on it!", RED);
+        if (ticks % 2 == 0) landed(mc, now);
         glyphs.entrySet().removeIf(g -> !mc.level.getBlockState(g.getKey()).is(Blocks.BEACON) || now - g.getValue() > GLYPH_MS + 1000);
         for (var g : glyphs.entrySet()) {
             String left = secs(Math.max(0, (GLYPH_MS - (now - g.getValue())) / 1000.0));
             row("Stand on the glyph", RED, left, GOLD);
             marks.add(new Mark(new AABB(g.getKey()), left, AQUA, true));
         }
+    }
+
+    private static void coming(long now, String how) {
+        if (now - comingAt > 4_000) alert("Glyph coming: watch where it lands", AQUA);
+        comingAt = now;
+        if (feature.debug.get()) SkyHubClient.LOGGER.info("[slayer helper] glyph {}", how);
+    }
+
+    /** Beacons that are there now but weren't at the last look, inside the part we looked at then. */
+    private static void landed(Minecraft mc, long now) {
+        BlockPos c = BlockPos.containing(at);
+        Set<BlockPos> all = beacons(mc);
+        if (beaconsAt != null) for (BlockPos p : all) {
+            if (oldBeacons.contains(p) || Math.abs(p.getX() - beaconsAt.getX()) > GLYPH_R || Math.abs(p.getZ() - beaconsAt.getZ()) > GLYPH_R
+                    || Math.abs(p.getY() - beaconsAt.getY()) > GLYPH_H) continue;
+            boolean mine = now - carriedAt < GLYPH_LOOK_MS || !theirs(Vec3.atCenterOf(p));
+            if (feature.debug.get()) SkyHubClient.LOGGER.info("[slayer helper] glyph landed at {} mine={}", p, mine);
+            if (mine && glyphs.putIfAbsent(p, now) == null) alert("Glyph landed: stand on it!", RED);
+        }
+        oldBeacons = all;
+        beaconsAt = c;
+    }
+
+    /** True if another player's boss is closer to this place than ours, so what is there is likely not for us. */
+    private static boolean theirs(Vec3 p) {
+        for (Vec3 o : otherBosses) if (o.distanceTo(p) < at.distanceTo(p)) return true;
+        return false;
     }
 
     /** The thrown beacon on its way down: a stand wearing it, or a falling block. */
@@ -373,9 +403,10 @@ public final class SlayerHelperClient {
             if (e instanceof ArmorStand stand && stand.getItemBySlot(EquipmentSlot.HEAD).is(Items.BEACON)) p = e.getEyePosition();
             else if (e instanceof FallingBlockEntity falling && falling.getBlockState().is(Blocks.BEACON)) p = e.getBoundingBox().getCenter();
             else continue;
-            if (now - carriedAt > GLYPH_LOOK_MS) { // we never saw the boss hold it
-                oldBeacons = beacons(mc);
-                alert("Glyph coming: watch where it lands", AQUA);
+            if (flyingId != e.getId()) { // where it was first seen says whose boss threw it
+                if (now - carriedAt > GLYPH_LOOK_MS && theirs(p)) continue;
+                flyingId = e.getId();
+                coming(now, "in the air");
             }
             carriedAt = now;
             row("Glyph in the air", AQUA);
@@ -613,7 +644,7 @@ public final class SlayerHelperClient {
         for (Sign s : all) if (s.entity().position().distanceTo(at) < SIGN_RANGE) b.append(" | ").append(s.text());
         boolean sits = body != null && body.isPassenger();
         String under = blockUnder(mc, me);
-        String held = body instanceof Enderman man ? String.valueOf(man.getCarriedBlock()) : "-";
+        String held = (body == null ? "no body" : body.getType().toShortString()) + "/" + (body instanceof Enderman man ? man.getCarriedBlock() : "-");
         String same = (b + " " + sits + held + under).replaceAll("\\d", "");
         if (same.equals(lastLog)) return;
         lastLog = same;

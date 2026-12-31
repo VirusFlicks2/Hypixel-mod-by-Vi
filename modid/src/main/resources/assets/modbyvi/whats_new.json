@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.45.2",
+    "title": "Enderman beacon, second try",
+    "lines": [
+      "Fixed: the Slayer Boss Helper now finds the Enderman boss itself, so it can see it hold the beacon and start its beams.",
+      "The beacon is also marked when it lands even if the mod never saw the boss hold or throw it. Beacons of other players' bosses are left alone."
+    ]
+  },
+  {
     "version": "0.45.1",
     "title": "Slayer helpers know your boss now",
     "lines": [

@@ -4,6 +4,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -123,6 +125,17 @@ public final class SlayerHighlightClient {
     static Entity bodyFor(Minecraft mc, Entity tag, boolean playerModel) {
         if (canBeBody(tag, playerModel)) return tag;
         Vec3 t = tag.position();
+        // Hypixel makes the tag right after its mob, so the mob has the entity id before it
+        Entity before = mc.level.getEntity(tag.getId() - 1);
+        if (before instanceof LivingEntity && !(before instanceof ArmorStand) && before instanceof Player == playerModel && under(t, before) < 3) return before;
+        String text = name(tag);
+        if (text != null && text.toLowerCase(Locale.ROOT).contains("voidgloom")) {
+            // it is tall and teleports, so the tag can be further off than the limits below, with other mobs closer
+            Entity man = null;
+            for (Entity e : mc.level.entitiesForRendering())
+                if (e instanceof Enderman && under(t, e) < (man == null ? 2.5 : under(t, man))) man = e;
+            if (man != null) return man;
+        }
         Entity best = null; double bestD = Double.MAX_VALUE;
         for (Entity e : mc.level.entitiesForRendering()) {
             if (e == tag || !canBeBody(e, playerModel)) continue;
@@ -135,6 +148,13 @@ public final class SlayerHighlightClient {
             if (d < bestD) { bestD = d; best = e; }
         }
         return best;
+    }
+
+    /** How far this mob is to the side of a nametag at t, or a huge number if it isn't below it. */
+    private static double under(Vec3 t, Entity mob) {
+        Vec3 p = mob.position();
+        double dy = t.y - p.y;
+        return dy < -1 || dy > 6 ? 1e9 : Math.hypot(p.x - t.x, p.z - t.z);
     }
 
     /**
