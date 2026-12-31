@@ -103,8 +103,9 @@ public class HelperShot implements FabricClientGameTest {
             want("spider", "tier=4", "Break the 3 egg sacs", "Egg sacs left"); shot("2-spider");
             boss("spider", "☠ Primordial Broodfather 10M❤"); name("boss", "☠ Conjoined Brood 20M❤"); want("conjoined", "TARANTULA", "Second boss", "maxHp=2.0E7");
             // Enderman
+            cmd.accept("setblock 5 -60 9 beacon");
             boss("enderman", "[Lv420]  ☠ Voidgloom Seraph 210M/210M❤"); name("boss", "[Lv420]  ☠ Voidgloom Seraph 100 Hits"); want("shield", "VOIDGLOOM", "tier=4", "100 hits");
-            name("boss", "[Lv420]  ☠ Voidgloom Seraph 130M/210M❤"); cmd.accept("setblock 5 -60 9 beacon"); c.waitTicks(5);
+            name("boss", "[Lv420]  ☠ Voidgloom Seraph 130M/210M❤");
             carry(w, net.minecraft.world.level.block.Blocks.BEACON.defaultBlockState()); c.waitTicks(10); want("carry", "Holding a glyph", "throws in", "text=Glyph", "!Stand on the glyph"); shot("8-carry");
             carry(w, null); cmd.accept("summon armor_stand 2 -59 6 {Tags:[\"all\",\"fly\"],Invisible:1b,NoGravity:1b,equipment:{head:{id:\"beacon\",count:1}}}"); c.waitTicks(8); want("flying", "Glyph in the air", "text=Glyph"); shot("9-flying"); cmd.accept("kill @e[tag=fly]"); cmd.accept("setblock 3 -60 5 beacon"); c.waitTicks(10); want("glyph", "Stand on the glyph", "Glyph landed"); shot("3-glyph");
             cmd.accept("setblock 3 -60 5 air"); c.waitTicks(5); want("glyph gone", "!Stand on the glyph");
