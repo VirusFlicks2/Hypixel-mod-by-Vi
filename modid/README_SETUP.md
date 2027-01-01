@@ -646,6 +646,16 @@ Draws the solution of the puzzle room you are in, hidden behind blocks, one swit
 - Teleport Maze only marks used pads. Quiz is not solved.
 - Debug: `[dungeon] puzzle` lines with the Dungeon Debug Log on say what each solver read.
 
+**Livid Finder (beta, Boss)** and **Blood Camp Timer (beta, Run)**
+
+Both off until you turn them on. They only draw, and their marks hide behind blocks.
+- Livid Finder (floor 5): the wool in the ceiling has the colour of the real Livid. It gets a box, and its name and colour show
+  on screen. Nothing is drawn while you are blinded. The timer runs from Livid's welcome line until it can be hurt (17 s).
+- Blood Camp Timer: counts from the Watcher's first line to when it moves ("Watcher Moves After", 20.5 s as in Odin). Each flying
+  head gets a box where it will turn into a mob, with a countdown.
+- Names, times, distances and head skins are from Odin (BSD 3-Clause, `assets/modbyvi/dungeons/ODIN_LICENSE.txt`).
+- Debug: `[dungeon] livid` and `[dungeon] blood` lines with the Dungeon Debug Log on.
+
 **Dungeon Map (beta, Map)**
 - Redraws the rooms from the dungeon map item in hotbar slot 9 (nothing else: no block or mob scanning, no secrets).
   Room colours: brown normal, green entrance, red blood, purple puzzle, orange trap, yellow miniboss, pink fairy,

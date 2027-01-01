@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.54.0",
+    "title": "Livid Finder and Blood Camp Timer",
+    "lines": [
+      "New: Livid Finder, under Dungeons > Boss. On floor 5 it puts a box around the real Livid, says its name and colour, and counts down until it can be hurt. Off until you turn it on.",
+      "New: Blood Camp Timer, under Dungeons > Run. It counts down to when the Watcher moves, and marks where each blood mob will appear and when. Off until you turn it on.",
+      "Both only draw, and their marks hide behind blocks.",
+      "If SkyHanni, Odin, Skyblocker or Devonian shows the same things, turn off one of the two, or you will see both."
+    ]
+  },
+  {
     "version": "0.53.0",
     "title": "Kuudra Etherwarp spots and Backbone alert",
     "lines": [
