@@ -16,6 +16,16 @@
     ]
   },
   {
+    "version": "0.54.0",
+    "title": "Livid Finder and Blood Camp Timer",
+    "lines": [
+      "New: Livid Finder, under Dungeons > Boss. On floor 5 it puts a box around the real Livid, says its name and colour, and counts down until it can be hurt. Off until you turn it on.",
+      "New: Blood Camp Timer, under Dungeons > Run. It counts down to when the Watcher moves, and marks where each blood mob will appear and when. Off until you turn it on.",
+      "Both only draw, and their marks hide behind blocks.",
+      "If SkyHanni, Odin, Skyblocker or Devonian shows the same things, turn off one of the two, or you will see both."
+    ]
+  },
+  {
     "version": "0.52.0",
     "title": "Kuudra fight helpers",
     "lines": [
@@ -289,17 +299,6 @@
   },
   {
     "version": "0.34.0",
-    "title": "Timers, deployable alerts and pet XP rate",
-    "lines": [
-      "Booster Cookie and God Potion time left, with warnings (Items & Pets, off until you turn it on).",
-      "Deployable Alerts: time left on your own power orb, flare, mining lantern and more, with warnings when it runs out or you walk away (under Combat).",
-      "Active Pet panel can show pet XP per hour and time to max level (off until you turn it on).",
-      "New Test Mode and Test Checklist on the Dev tab, under Mod Settings.",
-      "None of these have been tried on Hypixel yet."
-    ]
-  },
-  {
-    "version": "0.34.0",
     "title": "Bug fixes",
     "lines": [
       "Chest and reroll profit waits for prices instead of counting 0. Failed dungeon runs no longer count.",
@@ -438,25 +437,6 @@
       "The names on the Crystal Hollows run lines are bigger.",
       "When several run orders are equally short, Shortest Run now starts with the closest crystal.",
       "Item Search now uses the mod's own colours."
-    ]
-  },
-  {
-    "version": "0.24.0",
-    "title": "Crystal Hollows lines in run order",
-    "lines": [
-      "Numbered lines join the crystal places found in this lobby, in the order to do them, starting at the nucleus.",
-      "Blue lines are walked. Yellow lines start at the nucleus, because warping there first is shorter. The place before says 'then warp here'.",
-      "Run Order picks the shortest run, or the closest place every time. Compare Both Orders In Chat shows how long each one is.",
-      "King Yolkar always comes right before the Goblin Queen, so King's Scent does not run out.",
-      "Walking Line To Next Stop is now off unless you turn it on.",
-      "Find Places By Their Blocks and /lodestone scan are gone. Places come from chat, NPCs, the Wishing Compass and Skyblocker."
-    ]
-  },
-  {
-    "version": "0.24.0",
-    "title": "New Item Search look",
-    "lines": [
-      "Item Search is now an item grid like SkyOcean's, with tabs, sorting and prices. Click an item to light up every place it is in. Shift click adds it to your shopping list."
     ]
   },
   {

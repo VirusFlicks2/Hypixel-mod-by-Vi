@@ -277,7 +277,7 @@ public final class KuudraFight {
     }
 
     /** One line of big text, for a panel in the middle of the screen. */
-    static HudWidget.Content bigText(String text, int argb) {
+    public static HudWidget.Content bigText(String text, int argb) {
         Font font = Minecraft.getInstance().font;
         int w = font.width(text) + 4;
         return new HudWidget.Content() {

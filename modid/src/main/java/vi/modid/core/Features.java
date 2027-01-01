@@ -129,6 +129,8 @@ public final class Features {
     public static DungeonWaypointsFeature DUNGEON_WAYPOINTS;
     public static PuzzleSolversFeature PUZZLE_SOLVERS;
     public static DungeonAlertsFeature DUNGEON_ALERTS;
+    public static BloodCampFeature BLOOD_CAMP;
+    public static LividFinderFeature LIVID_FINDER;
     public static DeathSaveFeature DEATH_SAVE;
     public static DeathTrackerFeature DEATH_TRACKER;
     public static PartyFinderFeature PARTY_FINDER;
@@ -260,6 +262,8 @@ public final class Features {
         DUNGEON_WAYPOINTS = FeatureRegistry.register(new DungeonWaypointsFeature());
         PUZZLE_SOLVERS = FeatureRegistry.register(new PuzzleSolversFeature(vi.modid.client.puzzles.PuzzleSolversClient::reset));
         DUNGEON_ALERTS = FeatureRegistry.register(new DungeonAlertsFeature());
+        BLOOD_CAMP = FeatureRegistry.register(new BloodCampFeature());
+        LIVID_FINDER = FeatureRegistry.register(new LividFinderFeature());
         DEATH_TRACKER = FeatureRegistry.register(new DeathTrackerFeature());
         DEATH_SAVE = FeatureRegistry.register(new DeathSaveFeature());
         PARTY_FINDER = FeatureRegistry.register(new PartyFinderFeature());

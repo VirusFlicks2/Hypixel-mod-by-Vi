@@ -24,7 +24,7 @@ Where to look. Paths are under `src/main/java/vi/modid/`. Open the files named f
 | Folder | What is in it |
 |---|---|
 | `mining/`, `crystalhollows/` | mining profit, glacite, forge timers; hollows map, routes, chests |
-| `dungeons/`, `kuudra/` | map, splits, score, waypoints, chest value and profit; Kuudra run, profit, chests and fight helpers (`KuudraFight` reads the game, `*Logic` and `Pearl*` are plain Java) |
+| `dungeons/`, `kuudra/` | map, splits, score, waypoints, Livid finder, blood camp timer, chest value and profit; Kuudra run, profit, chests and fight helpers (`KuudraFight` reads the game, `*Logic` and `Pearl*` are plain Java) |
 | `diana/` | burrows, mobs, loot, past events |
 | `slayer/`, `combat/` | slayer timer, loot, highlights, Sven T5, boss helper, mini-bosses, RNG meter; deployables, cooldowns, quiver |
 | `fishing/`, `foraging/`, `hunting/`, `chocolate/` | those skills, shards and the planner |
