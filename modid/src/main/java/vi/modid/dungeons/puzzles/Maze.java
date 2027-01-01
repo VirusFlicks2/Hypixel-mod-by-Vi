@@ -40,7 +40,7 @@ public final class Maze {
      */
     public boolean moved(double fromX, double fromZ, double x, double z, float yaw) {
         int left = near(fromX, fromZ), here = near(x, z);
-        if (left < 0 || here < 0 || left == here) return false; // some other teleport, such as a pearl or a leap
+        if (left < 0 || here < 0 || left / ROOM == here / ROOM && here < end) return false; // not pad to pad: a pad never leads to its own room
         used.add(left);
         used.add(here);
         guess(here, x, z, yaw);
