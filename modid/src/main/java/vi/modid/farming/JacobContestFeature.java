@@ -19,7 +19,7 @@ public class JacobContestFeature extends Feature {
     private final Map<Crop, Setting.Bool> wanted = new EnumMap<>(Crop.class);
     private final Setting.Group layout = add(new Setting.Group("layout", "Panel Position & Size"));
     public final Setting.Slider x = in(layout, new Setting.Slider("x", "Panel X (%)", 2, 0, 100, 1));
-    public final Setting.Slider y = in(layout, new Setting.Slider("y", "Panel Y (%)", 12, 0, 100, 1));
+    public final Setting.Slider y = in(layout, new Setting.Slider("y", "Panel Y (%)", 2, 0, 100, 1));
     public final Setting.Slider scale = in(layout, new Setting.Slider("scale", "Panel Size", 1.0, 0.5, 3.0, 0.1));
     public final Setting.Bool debug = add(new Setting.Bool("debug", "Log Contest Lines (debug)", false));
 

@@ -352,7 +352,7 @@ public final class GardenClient {
     // ------------------------------------------------------------------ panels
 
     private static String names(JacobContests.Crops c) {
-        return c.crops.stream().map(x -> x.label + (x == c.boosted ? "★" : "")).collect(Collectors.joining(", "));
+        return c.crops.stream().map(x -> x.label + (x == c.boosted ? " ★" : "")).collect(Collectors.joining(", "));
     }
 
     private static HudWidget.Content contestPanel(boolean preview) {

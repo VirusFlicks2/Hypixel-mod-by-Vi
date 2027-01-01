@@ -68,10 +68,11 @@ public class GardenShot implements FabricClientGameTest {
             t.addAll(List.of(" ○ Carrot" + (on != 0 ? " ◆ Top 4.2%" : ""), " \uE051 Melon Slice", " ○ Wild Rose", "Crop Milestones:", " Carrot 45: 99.9%", "Composter:", " Organic Matter: 41.3k", " Fuel: 30k", " Time Left: 2m 10s", " Stored Compost: 1,204", "Pests:", " Alive: 0"));
             tab(t.toArray(String[]::new)); c.waitTicks(120);
             c.takeScreenshot("garden-1-first-look");
+            t.removeIf(l -> l.startsWith(" Carrot 45")); tab(t.toArray(String[]::new));
             want("island", c.computeOnClient(mc -> client("inGarden")), true);
             // the three menus
             var m = new HashMap<Integer, ItemStack>(); int i = 10;
-            Object[][] have = {{"Wheat", 41_400_296}, {"Carrot", 66_200_000}, {"Potato", 79_407_901}, {"Melon Slice", 136_289_227}, {"Cactus", 51_882_223}, {"Wild Rose", 86_390_195}, {"Pumpkin", 15_000_000}};
+            Object[][] have = {{"Wheat", 41_400_296}, {"Carrot", 66_100_000}, {"Potato", 79_407_901}, {"Melon Slice", 136_289_227}, {"Cactus", 51_882_223}, {"Wild Rose", 86_390_195}, {"Pumpkin", 15_000_000}};
             for (Object[] h : have) m.put(i++, item(Items.WHEAT, h[0] + " 46", "Harvest " + h[0] + " on your", "Garden to increase", "", String.format(Locale.ROOT, "Total: %,d", h[1])));
             open("Crop Milestones", m); c.takeScreenshot("garden-2-menu"); close();
             m.clear(); m.put(20, item(Items.PAPER, "Composter Speed VIII", "Current Tier: 8/25")); m.put(21, item(Items.PAPER, "Multi Drop XIII")); m.put(22, item(Items.PAPER, "Fuel Cap VIII")); m.put(23, item(Items.PAPER, "Organic Matter Cap VIII")); m.put(24, item(Items.PAPER, "Cost Reduction XIV"));
@@ -91,12 +92,12 @@ public class GardenShot implements FabricClientGameTest {
             // farm carrots
             cmd("fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 farmland"); tool(1000); c.waitTicks(20);
             for (int k = 1; k <= 25; k++) {
-                cmd("setblock ~1 ~ ~1 carrots[age=7]"); c.waitTicks(6);
-                c.runOnClient(mc -> mc.gameMode.destroyBlock(mc.player.blockPosition().offset(1, 0, 1)));
+                cmd("setblock ~1 ~0.5 ~1 carrots[age=7]"); c.waitTicks(6);
+                c.runOnClient(mc -> mc.gameMode.destroyBlock(net.minecraft.core.BlockPos.containing(mc.player.position().add(1, 0.5, 1))));
                 tool(1000 + k * 2400L); if (on != 0) cmd("team modify t2 prefix {text:\"SILVER with " + (1000 + k * 2400) + " \"}"); c.waitTicks(14);
             }
             long n = c.computeOnClient(mc -> ((CropMilestones) client("milestones")).count(Crop.CARROT));
-            want("carrots", n, 66_200_000L + 25 * 2400);
+            want("carrots", n, 66_100_000L + 25 * 2400);
             c.takeScreenshot("garden-3-farming");
             var comp = c.computeOnClient(mc -> ((Composter) client("composter")).output()); want("composts", comp, 18L);
             // leave the Garden and run dry

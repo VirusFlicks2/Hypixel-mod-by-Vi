@@ -12,8 +12,8 @@ public class ComposterFeature extends Feature {
     public final Setting.Bool alertEverywhere = add(new Setting.Bool("alert_everywhere", "Alert Outside The Garden Too", true));
     public final Setting.Bool sound = add(new Setting.Bool("sound", "Sound", true));
     private final Setting.Group layout = add(new Setting.Group("layout", "Panel Position & Size"));
-    public final Setting.Slider x = in(layout, new Setting.Slider("x", "Panel X (%)", 2, 0, 100, 1));
-    public final Setting.Slider y = in(layout, new Setting.Slider("y", "Panel Y (%)", 75, 0, 100, 1));
+    public final Setting.Slider x = in(layout, new Setting.Slider("x", "Panel X (%)", 62, 0, 100, 1));
+    public final Setting.Slider y = in(layout, new Setting.Slider("y", "Panel Y (%)", 8, 0, 100, 1));
     public final Setting.Slider scale = in(layout, new Setting.Slider("scale", "Panel Size", 1.0, 0.5, 3.0, 0.1));
     public final Setting.Bool debug = add(new Setting.Bool("debug", "Log Composter Lines (debug)", false));
 
