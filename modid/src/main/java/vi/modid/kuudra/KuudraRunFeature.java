@@ -25,6 +25,9 @@ public class KuudraRunFeature extends Feature {
     public final Setting.Bool chestReminder = add(new Setting.Bool("chest_reminder", "Remind Me To Open The Reward Chest", true));
     public final Setting.Bool hideAfter = add(new Setting.Bool("hide_after", "Hide Panel Outside Kuudra", true));
     public final Setting.Bool debug = add(new Setting.Bool("debug", "Log Kuudra Game Lines, Never Player Chat (debug)", false));
+    public final Setting.Bool pace = add(new Setting.Bool("pace", "Show Your Pace Against The Target Times", true));
+    private final Setting.Group targets = add(new Setting.Group("targets", "Target Times (seconds)"));
+    private final Setting.Number[] target = targets("22.5", "12.5", "4.4", "0", "3.5", "4.6", "2");
     public final Setting.Action history = add(new Setting.Action("history", "Run History", "Open", this::openHistory));
     public final Setting.Action reset = add(new Setting.Action("reset", "Best Times & Run History (every tier)", "Reset", this::resetAll).askFirst());
     private final Setting.Group layout = add(new Setting.Group("layout", "Panel Position & Size"));
@@ -45,6 +48,17 @@ public class KuudraRunFeature extends Feature {
     private <S extends Setting<?>> S inLayout(S s) {
         s.setGroup(layout);
         return add(s);
+    }
+
+    private Setting.Number[] targets(String... seconds) {
+        Setting.Number[] out = new Setting.Number[KuudraLogic.PHASES.length];
+        for (int i = 0; i < out.length; i++) {
+            String name = KuudraLogic.PHASES[i];
+            out[i] = new Setting.Number("target_" + name.toLowerCase(java.util.Locale.ROOT), name, Double.parseDouble(seconds[i]), 0, 600);
+            out[i].setGroup(targets);
+            add(out[i]);
+        }
+        return out;
     }
 
     public void init() {
@@ -114,6 +128,7 @@ public class KuudraRunFeature extends Feature {
             p.line("Stun", LABEL, "0:02.2", GOLD, "0:03.0", GRAY);
             p.divider();
             p.line("Runs", LABEL, "14", WHITE, "avg 1:52.0", GRAY);
+            p.line("Pace", LABEL, "0:55.4", GOLD, "target 0:49.5", GRAY);
             return p.build();
         }
         long now = System.currentTimeMillis();
@@ -150,6 +165,13 @@ public class KuudraRunFeature extends Feature {
             p.divider();
             p.line("Runs", LABEL, String.valueOf(t.done), WHITE, t.timed > 0 ? "avg " + KuudraLogic.time(t.average()) : "", GRAY);
             if (t.bestMs > 0) p.line("Best run", LABEL, "", WHITE, KuudraLogic.time(t.bestMs), GREEN);
+        }
+        if (pace.get() && shown && run.active() && run.startSeen()) {
+            long[] goal = new long[target.length];
+            long all = 0;
+            for (int i = 0; i < goal.length; i++) all += goal[i] = Math.round(target[i].get() * 1000);
+            long end = run.pace(goal, now);
+            p.line("Pace", LABEL, KuudraLogic.time(end), end <= all + 50 ? GREEN : end <= all + 5_000 ? GOLD : RED, "target " + KuudraLogic.time(all), GRAY);
         }
         if (!shown && !old) p.note("Waiting for the run to start...", GRAY);
         return p.build();

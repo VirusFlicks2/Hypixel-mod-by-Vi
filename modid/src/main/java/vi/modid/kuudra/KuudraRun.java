@@ -50,10 +50,13 @@ public final class KuudraRun {
 
     public static void register() {
         ChatFeed.register((message, overlay) -> {
-            if (!overlay) chat(ICONS.matcher(Text.strip(message.getString())).replaceAll("").trim());
+            if (!overlay) chat(plain(message.getString()));
         });
         ClientTickEvents.END_CLIENT_TICK.register(KuudraRun::tick);
     }
+
+    /** One line without colour codes and Hypixel's icons. */
+    static String plain(String line) { return ICONS.matcher(Text.strip(line)).replaceAll("").trim(); }
 
     private static void ended(KuudraLogic.Result r) {
         for (Consumer<KuudraLogic.Result> l : RESULTS) {

@@ -251,6 +251,17 @@ public final class KuudraLogic {
         return Math.max(1, to - start[i]);
     }
 
+    /** How long the run will take if every part still to come takes its target time. */
+    public long pace(long[] target, long now) {
+        long sum = 0;
+        for (int i = 0; i < PHASES.length; i++) {
+            long took = phaseMs(i, now);
+            // a part that is over counts as it was, the one going on is at least its target
+            sum += i < phase ? took : Math.max(took, target[i]);
+        }
+        return sum;
+    }
+
     /** "1:05.3" */
     public static String time(long ms) {
         long tenths = Math.max(0, ms) / 100;

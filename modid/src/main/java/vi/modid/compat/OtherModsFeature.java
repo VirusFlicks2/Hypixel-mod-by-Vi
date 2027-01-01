@@ -64,7 +64,9 @@ public class OtherModsFeature extends Feature {
             new Advice("feesh", "Feesh", "config/feesh/", new String[]{
                     "Compact catch messages: OFF (our fishing tracker reads the catch lines)"}),
             new Advice("iq", "IQ Addons", "config/", new String[]{
-                    "Kuudra tools: our run and profit panels overlap, turn one set off. Its Custom Supply Message can hide our supply count"}),
+                    "Kuudra: if our helpers are on, turn off the same ones there (pearl, supply, pile, etherwarp, build, stun and DPS waypoints, eaten timer, health, distance, Rend, Backbone Alert, chest counter, fresh and team highlights)",
+                    "Kuudra: its Custom Supply Message can hide our supply count",
+                    "Wardrobe and loadout keys, arrow tracker: turn one set off"}),
             new Advice("hypixel", "Hypixel Mod API", "", new String[]{
                     "Keep it: Party Glow uses it"}));
 
