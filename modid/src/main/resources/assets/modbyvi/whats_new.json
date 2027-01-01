@@ -4,6 +4,7 @@
     "title": "A dungeon route is built in",
     "lines": [
       "Dungeon Waypoints now comes with a route for 126 rooms, so you don't have to import one. Turn it on under Dungeons > Map > Dungeon Waypoints.",
+      "The route is by 3ppopka, improved by swavy, inspired by flameofwar.",
       "If you already imported your own waypoints, they stay. Importing still replaces the built-in route.",
       "To go back to it, press Use next to 'Use The Built-In Route Again'."
     ]

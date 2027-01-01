@@ -623,7 +623,8 @@ list, sidebar and menus, and only draw panels, tooltips and alerts. Nothing clic
 
 **Dungeon Waypoints (beta, Map)**
 
-Comes with a route for 126 rooms (`assets/modbyvi/dungeons/default_route.txt`), used until you import your own. **Use The
+Comes with a route for 126 rooms (`assets/modbyvi/dungeons/default_route.txt`), used until you import your own. The route is by 3ppopka,
+improved by swavy, inspired by flameofwar (see `DEFAULT_ROUTE_CREDITS.txt`). **Use The
 Built-In Route Again** goes back to it and keeps your list as the `.previous.json` file below.
 
 Imports the text Odin's `/dwp export` makes (Base64 or plain JSON): copy it, then press Import or use `/vidwp import`.
