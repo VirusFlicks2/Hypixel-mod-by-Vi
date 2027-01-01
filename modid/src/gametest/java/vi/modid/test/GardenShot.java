@@ -86,14 +86,14 @@ public class GardenShot implements FabricClientGameTest {
             chat("[NPC] Jacob: You placed in the SILVER bracket in the Carrot Contest!"); chat("[NPC] Jacob: You collected 383,676 items!");
             if (on != 0) {
                 cmd("scoreboard objectives add k dummy {text:\"SKYBLOCK\"}"); cmd("scoreboard objectives setdisplay sidebar k");
-                String[] s = {"Jacob's Contest", "○ Carrot 12m3s", "Collected 1,000"}; for (int k = 0; k < 3; k++) { cmd("scoreboard players set l" + k + " k " + (9 - k)); cmd("team add t" + k); cmd("team join t" + k + " l" + k); }
-                for (int k = 0; k < 3; k++) { cmd("scoreboard players display name l" + k + " k {text:\"\"}"); cmd("team modify t" + k + " prefix {text:\"" + s[k] + " \"}"); }
+                String[] s = {"Jacob's Contest", "○ Carrot 12m3s", "Collected 1,000"}; for (int k = 0; k < 3; k++) { cmd("scoreboard players set §" + k + " k " + (9 - k)); cmd("team add t" + k); cmd("team join t" + k + " §" + k); }
+                for (int k = 0; k < 3; k++) { cmd("scoreboard players display name §" + k + " k {text:\"\"}"); cmd("team modify t" + k + " prefix {text:\"" + s[k] + " \"}"); }
             }
             // farm carrots
             cmd("fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 farmland"); tool(1000); c.waitTicks(20);
             for (int k = 1; k <= 25; k++) {
                 cmd("setblock ~1 ~0.5 ~1 carrots[age=7]"); c.waitTicks(6);
-                c.runOnClient(mc -> mc.gameMode.destroyBlock(net.minecraft.core.BlockPos.containing(mc.player.position().add(1, 0.5, 1))));
+                c.runOnClient(mc -> mc.gameMode.startDestroyBlock(net.minecraft.core.BlockPos.containing(mc.player.position().add(1, 0.5, 1)), net.minecraft.core.Direction.UP));
                 tool(1000 + k * 2400L); if (on != 0) cmd("team modify t2 prefix {text:\"SILVER with " + (1000 + k * 2400) + " \"}"); c.waitTicks(14);
             }
             long n = c.computeOnClient(mc -> ((CropMilestones) client("milestones")).count(Crop.CARROT));
