@@ -80,7 +80,7 @@ public class MenuShot implements FabricClientGameTest {
             w.getServer().runCommand("tellraw @a \"Party Finder > Somebody joined the dungeon group! (Healer Level 20)\""); c.waitTicks(5); is("other joins", "Mage|OTHER|Mage is taken, but you can play Tank");
             w.getServer().runCommand("tellraw @a \"Party Finder > " + me + " joined the dungeon group! (Berserk Level 32)\""); c.waitTicks(5); is("I join", "Berserk|OTHER|Berserk is taken, but you can play Tank");
             c.runOnClient(mc -> Features.PARTY_FINDER.myClass.set("Healer")); is("by hand", "Healer|MINE|Healer is free");
-            c.runOnClient(mc -> { try { var m = vi.modid.dungeons.PartyFinderFeature.class.getDeclaredMethod("loadClass"); m.setAccessible(true); Features.PARTY_FINDER.myClass.set("Selected"); m.invoke(Features.PARTY_FINDER); } catch (Exception e) { throw new RuntimeException(e); } });
+            c.runOnClient(mc -> { try { var m = vi.modid.dungeons.PartyFinderFeature.class.getDeclaredMethod("loadClass"); m.setAccessible(true); Features.PARTY_FINDER.myClass.set("Selected"); m.invoke(Features.PARTY_FINDER); } catch (Exception ex) { throw new RuntimeException(ex); } });
             is("saved", "Berserk|OTHER|Berserk is taken, but you can play Tank");
             if (!bad.isEmpty()) throw new AssertionError(bad);
         }
