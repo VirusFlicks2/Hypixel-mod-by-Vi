@@ -44,6 +44,18 @@ final class EtherSpots {
         return null;
     }
 
+    /**
+     * Back to the throw: your game moved the pearl this many ticks, falling first and moving after. Hypixel moves first and
+     * lets it fall after, so the way from there has to start at the throw. {x, y, z, vx, vy, vz}
+     */
+    static double[] thrown(double x, double y, double z, double vx, double vy, double vz, int ticks) {
+        for (int t = 0; t < ticks; t++) {
+            x -= vx; y -= vy; z -= vz;
+            vx /= DRAG; vy = vy / DRAG + GRAVITY; vz /= DRAG;
+        }
+        return new double[]{x, y, z, vx, vy, vz};
+    }
+
     /** Where a pearl with this place and speed puts you, or null if it hits nothing. */
     static double[] landing(World world, double x, double y, double z, double vx, double vy, double vz) {
         if (vx * vx + vy * vy + vz * vz < 1e-10) return null;

@@ -61,10 +61,13 @@ public class KuudraShot implements FabricClientGameTest {
         float[] in = c.computeOnClient(mc -> { try { var m = mark(target); if (m == null) return null; var d = m.subtract(mc.player.getEyePosition()); look(d.x, d.y, d.z); return new float[]{mc.player.getYRot(), mc.player.getXRot()}; } catch (Exception e) { throw new RuntimeException(e); } });
         if (in == null) { bad.append("\nno marks " + name); return; }
         c.waitTicks(3); c.takeScreenshot("kuudra-ether-" + name + "-1-flying"); c.waitTicks(24); c.takeScreenshot("kuudra-ether-" + name + "-2-landed");
+        double[] l = c.computeOnClient(mc -> { try { var v = (net.minecraft.world.phys.Vec3) get(Features.KUUDRA_ETHERWARP, "landing"); return new double[]{v.x, v.y, v.z, mc.player.getX(), mc.player.getZ()}; } catch (Exception e) { throw new RuntimeException(e); } });
+        System.out.println("KUUDRACHECK " + name + " expected and real " + Arrays.toString(l)); if (Math.hypot(l[0] - l[3], l[2] - l[4]) > 2.3) bad.append("\n" + name + Arrays.toString(l));
+        cmd(String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f", l[0], l[1], l[2])); c.waitTicks(4); // where Hypixel would put you
         c.getInput().holdKey(o -> o.keyShift); c.waitTicks(6); c.takeScreenshot("kuudra-ether-" + name + "-3-sneaking");
         double off = c.computeOnClient(mc -> { try { var d = mark(target).subtract(mc.player.getEyePosition()).normalize(); return Math.toDegrees(Math.acos(Math.min(1, d.dot(mc.player.getViewVector(1))))); } catch (Exception e) { throw new RuntimeException(e); } });
         c.getInput().releaseKey(o -> o.keyShift);
-        System.out.println("KUUDRACHECK " + name + " aimed in flight, off after landing by " + off + " degrees"); if (off > 2) bad.append("\n" + name + " off " + off);
+        System.out.println("KUUDRACHECK " + name + " aimed in flight, off after landing by " + off + " degrees"); if (off > 0.3) bad.append("\n" + name + " off " + off);
         c.waitTicks(5);
     }
     void stand(String tag, double x, double y, double z, String name) {
@@ -101,6 +104,7 @@ public class KuudraShot implements FabricClientGameTest {
             cmd("give @a ender_pearl 16");
             // from Triangle and from X: throw along the low ring, look at a mark in flight, and compare after landing
             ether("tri", -67.5, 78, -122.5, -94, 80, -106, 1);
+            chat("Party > [MVP+] Someone: missing shop");
             ether("x", -134.5, 78, -138.5, -106, 80, -113, 0);
             cmd("kill @e[type=giant]");
             chat("[NPC] Elle: OMG! Great work collecting my supplies!");
