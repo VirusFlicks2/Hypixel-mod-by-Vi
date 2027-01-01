@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.46.2",
+    "title": "Dungeon Map has a background",
+    "lines": [
+      "The Dungeon Map now has a dark background, so rooms and text are easier to see. Background Darkness in its settings changes how dark it is, and 0 turns it off.",
+      "Wither doors on the map have light edges, so they stand out from the background."
+    ]
+  },
+  {
     "version": "0.46.1",
     "title": "Stonks reminder waits for your fights",
     "lines": [

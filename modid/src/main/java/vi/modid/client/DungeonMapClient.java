@@ -41,7 +41,11 @@ import static vi.modid.hud.Panel.*;
  */
 public final class DungeonMapClient {
     private static final int CELL = 18, GAP = 4, STRIDE = CELL + GAP, PAD = 5, LINE_H = 10;
-    private static final int BG = 0x00000000, STRIPE = 0xFF2A2A2A, OUTLINE_DARK = 0xFF000000;
+    /** Background colour without its alpha: how solid it is comes from the Background Darkness setting. */
+    private static final int BG_RGB = 0x0E0E10;
+    /** Edges of wither doors, which are black and would vanish on the dark background. */
+    private static final int WITHER_DOOR_EDGE = 0xFFB0B0B0;
+    private static final int STRIPE = 0xFF2A2A2A, OUTLINE_DARK = 0xFF000000;
 
     private static DungeonMapFeature feature;
     private static int ticks;
@@ -246,9 +250,9 @@ public final class DungeonMapClient {
             Room a = lay.roomAt(c, r);
             if (a == null) continue;
             if (lay.doorRight[c][r] != 0 && lay.roomAt(c + 1, r) != null && lay.roomAt(c + 1, r) != a)
-                rect(img, c * STRIDE + CELL, r * STRIDE + CELL / 2 - 2, GAP, 4, doorColor(lay.doorRight[c][r]));
+                door(img, c * STRIDE + CELL, r * STRIDE + CELL / 2 - 2, true, lay.doorRight[c][r]);
             if (lay.doorDown[c][r] != 0 && lay.roomAt(c, r + 1) != null && lay.roomAt(c, r + 1) != a)
-                rect(img, c * STRIDE + CELL / 2 - 2, r * STRIDE + CELL, 4, GAP, doorColor(lay.doorDown[c][r]));
+                door(img, c * STRIDE + CELL / 2 - 2, r * STRIDE + CELL, false, lay.doorDown[c][r]);
         }
         // outlines: two pixels along the inside edge of each owned room
         for (int y = 0; y < imgH; y++) for (int x = 0; x < imgW; x++) {
@@ -268,6 +272,19 @@ public final class DungeonMapClient {
             if (x < 0 || y < 0 || x >= imgW || y >= imgH) continue;
             img[x + y * imgW] = stripes && ((x + y) / 2) % 2 == 0 ? STRIPE : color;
             roomAt[x + y * imgW] = id;
+        }
+    }
+
+    /** A door filling the gap between two rooms. Wither doors get a light line along both sides. */
+    private static void door(int[] img, int x, int y, boolean sideways, int mapColor) {
+        rect(img, x, y, GAP, GAP, doorColor(mapColor));
+        if (mapColor != DungeonMapScanner.C_WITHER_DOOR) return;
+        if (sideways) {
+            rect(img, x, y, GAP, 1, WITHER_DOOR_EDGE);
+            rect(img, x, y + GAP - 1, GAP, 1, WITHER_DOOR_EDGE);
+        } else {
+            rect(img, x, y, 1, GAP, WITHER_DOOR_EDGE);
+            rect(img, x + GAP - 1, y, 1, GAP, WITHER_DOOR_EDGE);
         }
     }
 
@@ -321,7 +338,7 @@ public final class DungeonMapClient {
             public int width() { return w; }
             public int height() { return h; }
             public void draw(GuiGraphicsExtractor g) {
-                g.fill(0, 0, w, h, BG);
+                drawBackground(g, w, h);
                 // picture: one fill per run of equal pixels
                 for (int y = 0; y < ih; y++) {
                     int x = 0;
@@ -371,6 +388,11 @@ public final class DungeonMapClient {
                 }
             }
         };
+    }
+
+    private static void drawBackground(GuiGraphicsExtractor g, int w, int h) {
+        int alpha = (int) Math.round(feature.background.get() * 255 / 100.0);
+        if (alpha > 0) g.fill(0, 0, w, h, alpha << 24 | BG_RGB);
     }
 
     /** The cell nearest the middle of a room (where its label goes). */
@@ -448,7 +470,7 @@ public final class DungeonMapClient {
             public int width() { return w; }
             public int height() { return h; }
             public void draw(GuiGraphicsExtractor g) {
-                g.fill(0, 0, w, h, BG);
+                drawBackground(g, w, h);
                 for (int c = 0; c < cells; c++) for (int r = 0; r < cells; r++) {
                     int x = PAD + c * STRIDE, y = PAD + r * STRIDE;
                     boolean ent = c == 1 && r == 3;

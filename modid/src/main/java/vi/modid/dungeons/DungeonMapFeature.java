@@ -16,6 +16,7 @@ public class DungeonMapFeature extends DungeonFeature {
     public final Setting.Bool planner = add(new Setting.Bool("planner", "S+ Planner (rooms needed, rooms you can skip)", true));
     public final Setting.Bool assumeSecrets = add(new Setting.Bool("assume_secrets",
             "S+ Planner: Assume Secrets Will Reach the Needed %", true));
+    public final Setting.Slider background = add(new Setting.Slider("background", "Background Darkness (%, 0 = none)", 80, 0, 100, 5));
     public final Setting.Bool hideInBoss = add(new Setting.Bool("hide_boss", "Hide in the Boss Room", true));
     public final Setting.Slider x = inLayout(new Setting.Slider("x", "Panel X (%)", 100, 0, 100, 1));
     public final Setting.Slider y = inLayout(new Setting.Slider("y", "Panel Y (%)", 0, 0, 100, 1));
