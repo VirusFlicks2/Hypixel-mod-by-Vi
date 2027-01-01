@@ -106,6 +106,7 @@ public final class Features {
     public static BaitWarningFeature BAIT_WARNING;
     public static SlayerTimerFeature SLAYER_TIMER;
     public static CalendarFeature CALENDAR;
+    public static vi.modid.stonks.StonksReminderFeature STONKS_REMINDER;
     public static ChatCleanupFeature CHAT_CLEANUP;
     public static WaypointsFeature WAYPOINTS;
     public static RoutesFeature MINING_ROUTES;
@@ -270,6 +271,7 @@ public final class Features {
         CHAT_CLEANUP = FeatureRegistry.register(new ChatCleanupFeature());
         WAYPOINTS = FeatureRegistry.register(new WaypointsFeature());
         CALENDAR = FeatureRegistry.register(new CalendarFeature());
+        STONKS_REMINDER = FeatureRegistry.register(new vi.modid.stonks.StonksReminderFeature(vi.modid.client.StonksReminderClient::preview));
         PRICE_TOOLTIP = FeatureRegistry.register(new PriceTooltipFeature());
         LISTING_PRICE = FeatureRegistry.register(new vi.modid.auction.ListingPriceFeature());
         PET_DISPLAY = FeatureRegistry.register(new PetDisplayFeature());

@@ -80,4 +80,5 @@
 - F7: a section time ends when its gate breaks. [dungeon]
 - Fishing: the hook timer counts down, offline pests alert. [hook timer] [pest alert]
 - Open the Pets menu page with your Kuudra pet: chat says the saved bonus. [kuudra pet]
+- Stonks Auction Reminder (Diaz's Stock Exchange): open the auction menu, bid, check the 1 hour and the 30 minute reminder. With no bid it flashes and rings, but not in a dungeon, in Kuudra or while your slayer boss is alive. [stonks]
 - Smoke around blazes (Hide Particles): do a Blaze slayer boss. The smoke is gone, the fire pillar warning and Quazii's beam still show. [blaze particles]

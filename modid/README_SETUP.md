@@ -437,6 +437,19 @@ Rift tab > Ubik's Cube Timer (toggle on, click the card for settings).
 - A cake you have not eaten again for 7 days is forgotten. "Forget This Profile's Cakes" clears them all.
 - Cakes are remembered while the feature is off too. Debug: `[century cakes]` lines ("Log Century Cakes" on the Dev tab).
 ---
+# Stonks Auction Reminder (Events > Calendar > Stonks Auction Reminder)
+
+- While the mayor or minister has the Stock Exchange perk (Hypixel's public election page, looked up every 20 minutes),
+  it reminds you 60 and 30 minutes before the auction ends. Both can be changed; 0 turns one off.
+- Not bid yet: the alert flashes and rings for 6 seconds, and for 12 seconds at the second reminder. Bidding stops it.
+  Bid: one calm alert with your bid.
+- In Dungeons, in Kuudra and while your slayer boss is alive, neither shows or rings. They come when you are done. With no
+  bid you get one silent chat line in the meantime, as the auction could end before that. Can be turned off.
+- Your bid comes from chat ("Successfully placed your Stonk bid of ...") and from the Stonks Auction menu. Saved per
+  SkyBlock profile in `config/skyhub_stonks.json`.
+- Auctions end with each SkyBlock month (10h 20m), the last one with the mayor's term. Once the menu was opened, its own
+  time is used. Debug: `[stonks]` lines ("Log Stonks Auction" on the Dev tab).
+---
 # New in this batch (settings search, alerts, slayer timer, calendar, chat cleanup, waypoints, prices)
 
 - **Search bar** (top-right of the menu): click it or just start typing. Shows matching features from every tab,

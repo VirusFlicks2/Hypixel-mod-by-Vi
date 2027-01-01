@@ -172,6 +172,9 @@ public final class SlayerTimerClient {
         return false;
     }
 
+    /** Your slayer boss is out, as far as this timer has seen. Always false while the timer is off. */
+    static boolean bossAlive() { return feature != null && feature.isEnabled() && bossSpawn > 0; }
+
     private static String secs(long ms) { return String.format(Locale.ROOT, "%.1fs", ms / 1000.0); }
 
     private static HudWidget.Content panel(boolean preview) {

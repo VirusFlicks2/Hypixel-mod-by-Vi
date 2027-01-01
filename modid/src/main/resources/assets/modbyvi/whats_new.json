@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.46.1",
+    "title": "Stonks reminder waits for your fights",
+    "lines": [
+      "The Stonks Auction reminder no longer flashes or rings in dungeons, in Kuudra or while your slayer boss is alive. It comes when you are done, if the auction is still running.",
+      "If you have not bid, you get one silent chat line while it waits."
+    ]
+  },
+  {
+    "version": "0.46.0",
+    "title": "Stonks Auction reminder",
+    "lines": [
+      "New: Stonks Auction Reminder, under Events > Calendar. While Diaz's Stock Exchange perk is active, you get two reminders for each auction: one at 1 hour left and one at 30 minutes left. You can change both times.",
+      "If you have not bid, the alert flashes red and yellow and keeps ringing until you bid or it has run its time. If you have bid, you get one calm reminder with your bid.",
+      "The chat line has a button that warps you to the Stonks Auction.",
+      "It is on from the start. If you bid before installing this version, open the Stonks Auction menu once so it knows."
+    ]
+  },
+  {
     "version": "0.45.3",
     "title": "Boss alert on time",
     "lines": [
