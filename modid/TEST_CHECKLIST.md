@@ -9,6 +9,14 @@
 - Kuudra Profit: do a run, open the chest, buy it, reroll if you can. Check loot, key cost and faction. [kuudra chest]
 - Kuudra Profit: set your faction and Key Discount, then check the key cost against the in game shop. [kuudra chest]
 - Kuudra Run: check run time, each phase, supplies, the summary and the chest reminder. [kuudra]
+- Kuudra Pearl Helper: stand on a safe spot, pull up a crate, throw when it says THROW at the ring. Check that you land on the pile as the crate is done. If it is early or late, say by how much. [kuudra fight]
+- Kuudra Supplies: crates and empty piles are marked, and with a missing crate the right one is called. [kuudra supplies]
+- Kuudra Build: progress, helpers, your Fresh timer, pile colours, teammates outlined only when in sight. [kuudra build] [kuudra fight]
+- Kuudra Stun: take the cannon, check the eaten timer, the pod and the DPS blocks. [kuudra fight]
+- Kuudra Boss: health, side, Rend damage in chat, and JUMP! only when a tentacle is about to hit you. [kuudra boss] [kuudra fight]
+- Kuudra Chests: open Vesuvius (every page), then do a run and open its chests. The count should follow. Check the chest value. [kuudra count]
+- Loadout Keys: in the Loadouts and Armor Sets menus press 1 to 9 and the arrow keys. [loadout keys]
+- Quiver Warning: hold a bow and compare the arrow count with the item in slot 9. [quiver]
 - Profit Summary (Misc Settings): check the numbers match the single trackers and the 14 day chart.
 - Separate profiles: switch SkyBlock profile, check the Minion Fuel list and trackers change, switch back and check they return. [profiles]
 

@@ -722,6 +722,24 @@ confirmed in `logs/latest.log`).
 come from IQ Addons (github.com/pehenrii/IQ), Apache License 2.0, see `assets/modbyvi/kuudra/IQ_ADDONS_LICENSE.txt`.
 Key costs are estimates. Not yet tested in real runs: turn on both Kuudra debug toggles for your first run.
 
+## Kuudra fight helpers (0.52.0)
+
+Positions, timings and wording come from IQ Addons (github.com/pehenrii/IQ), Apache License 2.0, same licence file. Everything
+only draws or warns: no clicks, no party messages. Each is its own switch under Combat > Kuudra, off by default.
+
+- **Kuudra Pearl Helper**: an aim ring for every pearl you can throw from your area. Blue is a pile, pink is the pearl to your next
+  crate, orange means a giant is in the way. During a pick up it counts down to the throw; that needs your Kuudra talisman and ping.
+  The safe spot blocks are the 10 blocks IQ marks as good places to stand while throwing.
+- **Kuudra Supplies**: crates, piles without a crate, and the next crate. The missing crate is found when none comes up at your
+  spot, when the other six are all in view, or when someone writes "no tri" or "missing xc" in party chat.
+- **Kuudra Build**: progress, Fresh Tools timers (your own line, others by "FRESH" in party chat), pile colours, teammate outlines
+  (only while in your line of sight).
+- **Kuudra Stun & DPS Spots**, **Kuudra Boss**, **Kuudra Chests**: see the settings. The chest count is saved per profile in
+  `skyhub_kuudra_chests.json` and is set right when you open every page of Vesuvius or Croesus.
+- Kuudra Run has a Pace line. Loadout Keys (Combat) makes one click per key press. Quiver Warning has an arrow count.
+- Debug: `[kuudra fight]`, `[kuudra supplies]`, `[kuudra build]`, `[kuudra boss]`, `[kuudra count]`, `[loadout keys]`, `[quiver]`.
+  Not yet tested in real runs.
+
 
 # Deployable Alerts (Combat > Deployable Alerts)
 

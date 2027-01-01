@@ -134,7 +134,7 @@ public class KuudraShot implements FabricClientGameTest {
             open("Vesuvius", runs); c.takeScreenshot("kuudra-12-vesuvius"); close();
             var sets = new HashMap<Integer, ItemStack>(); for (int i : new int[]{14, 15, 16, 23}) sets.put(i, item(Items.LEATHER_CHESTPLATE, "Loadout")); sets.put(44, item(Items.ARROW, "Next Page"));
             open("(1/3) Loadouts", sets); key("loadout 1", InputConstants.KEY_1, 14); key("loadout 4", InputConstants.KEY_4, 23); key("next page", InputConstants.KEY_RIGHT, 44); key("no previous page", InputConstants.KEY_LEFT);
-            close(); var armour = new HashMap<Integer, ItemStack>(); armour.put(38, item(Items.PINK_DYE, "Slot 3: Ready")); open("Armor Sets", armour); key("wardrobe 3", InputConstants.KEY_3, 38); close();
+            close(); var armour = new HashMap<Integer, ItemStack>(); armour.put(38, item(Items.EMERALD, "Slot 3: Ready")); open("Armor Sets", armour); key("wardrobe 3", InputConstants.KEY_3, 38); close();
             w.getServer().runOnServer(s -> s.getPlayerList().getPlayers().get(0).getInventory().setItem(8, item(Items.FEATHER, "Flint Arrow", "", "Arrows Remaining: 1,284"))); c.waitTicks(20);
             c.takeScreenshot("kuudra-13-arrows");
             if (!bad.isEmpty()) throw new AssertionError(bad);

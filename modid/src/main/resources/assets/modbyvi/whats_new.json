@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.52.0",
+    "title": "Kuudra fight helpers",
+    "lines": [
+      "New under Combat > Kuudra, all off until you turn them on: Pearl Helper, Supplies, Build, Stun & DPS Spots, Boss and Chests.",
+      "Kuudra Pearl Helper: rings show where to aim your pearls from where you stand, with a countdown to the throw while you pull up a crate. The safe spot blocks are outlined and turn green when you stand on one. Set your Kuudra talisman and your ping there.",
+      "Kuudra Supplies: marks the crates and the piles that still need one, and says which crate to get next when one is missing.",
+      "Kuudra Build: Ballista progress, Fresh Tools timers, pile markers, and teammates highlighted while you can see them.",
+      "Kuudra Stun & DPS Spots: a timer until Kuudra eats you, the pod to break, and the DPS blocks.",
+      "Kuudra Boss: its real health, the side it comes up on, how hard each Rend hit, and a warning when the floor under you changes colour.",
+      "Kuudra Chests: counts your unopened chests toward the limit of 60, and shows what the open chest is worth. Open Vesuvius or Croesus once to set the count.",
+      "Kuudra Run shows your pace against target times you can change.",
+      "Loadout Keys (Combat): your hotbar keys pick a set while the Loadouts or Armor Sets menu is open. Off until you turn it on.",
+      "Quiver Warning shows how many arrows you have left while you hold a bow.",
+      "If IQ Addons shows the same things, turn off one of the two, or you will see both."
+    ]
+  },
+  {
     "version": "0.51.0",
     "title": "Dungeon puzzle solvers",
     "lines": [
