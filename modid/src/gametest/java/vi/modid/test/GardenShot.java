@@ -25,7 +25,7 @@ public class GardenShot implements FabricClientGameTest {
     void open(String title, Map<Integer, ItemStack> items) {
         w.getServer().runOnServer(s -> {
             var box = new SimpleContainer(54);
-            for (int i = 0; i < 54; i++) box.setItem(i, items.getOrDefault(i, item(Items.BLACK_STAINED_GLASS_PANE, " ")));
+            for (int i = 0; i < 54; i++) box.setItem(i, items.getOrDefault(i, item(Items.PAPER, " ")));
             s.getPlayerList().getPlayers().get(0).openMenu(new SimpleMenuProvider((id, inv, p) -> new ChestMenu(MenuType.GENERIC_9x6, id, inv, box, 6), Component.literal(title)));
         });
         c.waitTicks(25);
