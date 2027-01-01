@@ -39,7 +39,7 @@ public class OtherModsFeature extends Feature {
                     "Mining, Crystal Hollows: turn off Powder Chest Timer, Metal Detector Solver, Nucleus Tracker, Golden Goblin Highlight and Area Walls (we have them)",
                     "Inventory, Auctions: turn off Copy Underbid Price if Auction Listing Price is on (both fill your clipboard)",
                     "Dungeons: turn off Livid Finder and Blood Camp Timer if ours are on",
-                    "Garden: Visitor and Pest panels overlap ours; keep only one"}),
+                    "Garden: Visitor and Pest panels, Crop Milestones, Next Jacob's Contest and the Composter display overlap ours; keep only one"}),
             new Advice("skyblocker", "Skyblocker", "config/skyblocker.json", new String[]{
                     "Chat: turn off options that hide ability / cooldown messages or mana use (Ability Cooldowns reads them)",
                     "Item Tooltip: turn off Bazaar / Lowest BIN price lines if Price Tooltip is on (shown twice)",
@@ -68,8 +68,8 @@ public class OtherModsFeature extends Feature {
             new Advice("feesh", "Feesh", "config/feesh/", new String[]{
                     "Compact catch messages: OFF (our fishing tracker reads the catch lines)"}),
             new Advice("iq", "IQ Addons", "config/", new String[]{
-                    "Kuudra: if our helpers are on, turn off the same ones there (pearl, supply, pile, build, stun and DPS waypoints, eaten timer, health, distance, Rend, chest counter, fresh and team highlights)",
-                    "Kuudra: keep its Etherwarp Waypoints and Backbone Alert on if you use them, ours has neither. Its Custom Supply Message can hide our supply count",
+                    "Kuudra: if our helpers are on, turn off the same ones there (pearl, supply, pile, etherwarp, build, stun and DPS waypoints, eaten timer, health, distance, Rend, Backbone Alert, chest counter, fresh and team highlights)",
+                    "Kuudra: its Custom Supply Message can hide our supply count",
                     "Wardrobe and loadout keys, arrow tracker: turn one set off"}),
             new Advice("hypixel", "Hypixel Mod API", "", new String[]{
                     "Keep it: Party Glow uses it"}));

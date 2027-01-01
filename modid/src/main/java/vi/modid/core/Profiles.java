@@ -66,7 +66,8 @@ public final class Profiles {
             "skyhub_pet_wheel.json",
             "skyhub_shopping_list.json",
             "skyhub_profit_days.json",
-            "skyhub_greenhouse.json");
+            "skyhub_greenhouse.json",
+            "skyhub_garden.json");
 
     private static final Logger LOGGER = LoggerFactory.getLogger("skyhub");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();

@@ -118,13 +118,16 @@ public class SkyHubClient implements ClientModInitializer {
         vi.modid.kuudra.KuudraFight.register(); // after KuudraRun, before the helpers that read it
         Features.KUUDRA_PEARLS.install();
         Features.KUUDRA_SUPPLIES.install();
+        Features.KUUDRA_ETHERWARP.install();
         Features.KUUDRA_BUILD.install();
         Features.KUUDRA_STUN.install();
         Features.KUUDRA_BOSS.install();
+        Features.KUUDRA_BACKBONE.install();
         Features.KUUDRA_CHESTS.install();
         Features.LOADOUT_KEYS.install();
         Features.VISITORS.install();
         Features.CROP_FEVER.install();
+        GardenClient.register(Features.JACOB_CONTEST, Features.CROP_MILESTONES, Features.COMPOSTER, configDir);
         GreenhouseClient.register(Features.GREENHOUSE, Features.GREENHOUSE_PANEL);
         Features.GLACITE.install();
         Features.SACK_LOG.install();
