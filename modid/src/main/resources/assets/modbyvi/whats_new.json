@@ -26,6 +26,15 @@
     ]
   },
   {
+    "version": "0.53.0",
+    "title": "Kuudra Etherwarp spots and Backbone alert",
+    "lines": [
+      "New under Combat > Kuudra, both off until you turn them on.",
+      "Kuudra Etherwarp Spots: while your pearl flies to the pile, marks show where to look to Etherwarp to the next crate, so you can aim before you land. Your next crate is green.",
+      "Kuudra Backbone Alert: a bar fills after you throw your Bonemerang, then it says REND NOW! when it hits Kuudra's back. You can make it earlier or later."
+    ]
+  },
+  {
     "version": "0.52.0",
     "title": "Kuudra fight helpers",
     "lines": [

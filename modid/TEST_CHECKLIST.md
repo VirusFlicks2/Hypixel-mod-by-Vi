@@ -14,6 +14,8 @@
 - Kuudra Build: progress, helpers, your Fresh timer, pile colours, teammates outlined only when in sight. [kuudra build] [kuudra fight]
 - Kuudra Stun: take the cannon, check the eaten timer, the pod and the DPS blocks. [kuudra fight]
 - Kuudra Boss: health, side, Rend damage in chat, and JUMP! only when a tentacle is about to hit you. [kuudra boss] [kuudra fight]
+- Kuudra Etherwarp Spots: throw your pearl to the pile, aim at a mark while it flies, Etherwarp as soon as you land. Check that you end up on the right block. [kuudra ether]
+- Kuudra Backbone Alert: throw the Bonemerang at the boss. Is REND NOW! early or late? [kuudra backbone]
 - Kuudra Chests: open Vesuvius (every page), then do a run and open its chests. The count should follow. Check the chest value. [kuudra count]
 - Loadout Keys: in the Loadouts and Armor Sets menus press 1 to 9 and the arrow keys. [loadout keys]
 - Quiver Warning: hold a bow and compare the arrow count with the item in slot 9. [quiver]
