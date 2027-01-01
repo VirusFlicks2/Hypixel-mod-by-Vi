@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.51.1",
+    "title": "Teleport Maze guesses the next pad",
+    "lines": [
+      "Puzzle Solvers: in Teleport Maze a line now goes to the best guess for the next pad, worked out from the way each teleport turns you.",
+      "The guess is yellow. It turns green once it is the only pad left that can lead to the chest. Used pads stay red.",
+      "It is a guess, so the first ones can be wrong. You can turn the line off with Teleport Maze: Line To The Best Guess."
+    ]
+  },
+  {
+    "version": "0.51.0",
+    "title": "Dungeon puzzle solvers",
+    "lines": [
+      "New: Puzzle Solvers, under Dungeons > Map. It is off until you turn it on, and each puzzle has its own switch.",
+      "It shows the solution for Three Weirdos, Tic Tac Toe, Creeper Beams, Water Board, Higher or Lower, Boulder, Ice Path and Ice Fill.",
+      "In Teleport Maze it marks the pads you have used in red. It does not find the right one.",
+      "Quiz is left to your other mods.",
+      "It only draws. You do every click, shot and step yourself.",
+      "If Odin or Skyblocker also solves puzzles, turn off one of the two, or you will see both."
+    ]
+  },
+  {
     "version": "0.50.0",
     "title": "A dungeon route is built in",
     "lines": [

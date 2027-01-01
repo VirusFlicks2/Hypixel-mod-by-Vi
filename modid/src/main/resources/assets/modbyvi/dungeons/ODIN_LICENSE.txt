@@ -1,5 +1,7 @@
 rooms.json (dungeon room names, shapes and fingerprints) comes from Odin, https://github.com/odtheking/Odin,
-cut down to the fields Mod by Vi uses. DungeonRooms.java works out fingerprints and corners the way Odin does so they match. Odin's licence:
+cut down to the fields Mod by Vi uses. DungeonRooms.java works out fingerprints and corners the way Odin does so they match.
+puzzles/water-solutions.json, puzzles/boulder-solutions.json and puzzles/creeper-beams-solutions.json are Odin's, unchanged. The puzzle solvers
+(client/puzzles, dungeons/puzzles) also use the block positions, room patterns and Three Weirdos sentences from Odin's solvers. Odin's licence:
 
 BSD 3-Clause License
 

@@ -635,6 +635,18 @@ found and `[dungeon] unknown room` lines which ones it doesn't know. A waypoint 
 the run when you click its chest, lever or skull, its chest is open, its item is picked up near you or a bat dies there;
 `[dungeon] secret` lines say which one and why. Lists imported before 0.32.0 must be imported again for this.
 
+**Puzzle Solvers (beta, Map)**
+
+Draws the solution of the puzzle room you are in, hidden behind blocks, one switch per puzzle. It never clicks, shoots or moves.
+- Three Weirdos: right chest green, wrong ones red. Tic Tac Toe: the square to click. Creeper Beams: lanterns that belong together
+  share a colour. Higher or Lower: blaze to shoot now green, the next yellow. Boulder: numbered buttons. Ice Path and Ice Fill: the
+  way to go, next part green.
+- Water Board: each lever says when to pull it, counted from letting the water in. Walk in before anyone pulls a lever, or it can't
+  tell the board. "Start over" forgets this run's puzzles and reads them again.
+- Teleport Maze: used pads are red and a line goes to the best guess. Each teleport turns you towards the pad that leads to the
+  chest, so the guess is the pad in your room that lies that way: yellow, or green once no other pad is left. Quiz is not solved.
+- Debug: `[dungeon] puzzle` lines with the Dungeon Debug Log on say what each solver read.
+
 **Dungeon Map (beta, Map)**
 - Redraws the rooms from the dungeon map item in hotbar slot 9 (nothing else: no block or mob scanning, no secrets).
   Room colours: brown normal, green entrance, red blood, purple puzzle, orange trap, yellow miniboss, pink fairy,

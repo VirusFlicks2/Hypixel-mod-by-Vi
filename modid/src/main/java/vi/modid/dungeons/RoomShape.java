@@ -16,11 +16,23 @@ public final class RoomShape {
         Turn(int dx, int dz) { this.dx = dx; this.dz = dz; }
 
         double x(double x, double z) { return switch (this) { case SOUTH -> x; case WEST -> -z; case NORTH -> -x; case EAST -> z; }; }
+        Turn back() { return switch (this) { case WEST -> EAST; case EAST -> WEST; default -> this; }; }
         double z(double x, double z) { return switch (this) { case SOUTH -> z; case WEST -> x; case NORTH -> -z; case EAST -> -x; }; }
     }
 
     /** A room's corner block in the world and its turn. */
     public record Placement(Turn turn, int cornerX, int cornerZ) {
+        /** World x and z of a block given by its place in the room, measured from the room's corner. */
+        public int worldX(int x, int z) { return cornerX + (int) turn.x(x, z); }
+        public int worldZ(int x, int z) { return cornerZ + (int) turn.z(x, z); }
+
+        /** The other way round: the place in the room of a world block. */
+        public int roomX(int x, int z) { return (int) turn.back().x(x - cornerX, z - cornerZ); }
+        public int roomZ(int x, int z) { return (int) turn.back().z(x - cornerX, z - cornerZ); }
+
+        /** The same one cell room, turned another way. */
+        public Placement turned(Turn t) { return new Placement(t, cornerX - turn.dx + t.dx, cornerZ - turn.dz + t.dz); }
+
         public int blockX(OdinWaypoint w) { return cornerX + (int) turn.x(w.x(), w.z()); }
         public int blockZ(OdinWaypoint w) { return cornerZ + (int) turn.z(w.x(), w.z()); }
 
