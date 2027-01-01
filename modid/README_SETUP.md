@@ -643,7 +643,8 @@ Draws the solution of the puzzle room you are in, hidden behind blocks, one swit
   way to go, next part green.
 - Water Board: each lever says when to pull it, counted from letting the water in. Walk in before anyone pulls a lever, or it can't
   tell the board. "Start over" forgets this run's puzzles and reads them again.
-- Teleport Maze only marks used pads. Quiz is not solved.
+- Teleport Maze: used pads are red and a line goes to the best guess. Each teleport turns you towards the pad that leads to the
+  chest, so the guess is the pad in your room that lies that way: yellow, or green once no other pad is left. Quiz is not solved.
 - Debug: `[dungeon] puzzle` lines with the Dungeon Debug Log on say what each solver read.
 
 **Dungeon Map (beta, Map)**

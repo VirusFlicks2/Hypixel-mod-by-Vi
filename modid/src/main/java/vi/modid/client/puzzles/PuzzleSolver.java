@@ -18,6 +18,9 @@ abstract class PuzzleSolver {
     /** A chat line without colours. */
     void chat(Minecraft mc, PuzzleRoom room, String line) {}
 
+    /** The server just moved you. */
+    void teleported(Minecraft mc, PuzzleRoom room) {}
+
     /** You right-clicked a block. */
     void clicked(PuzzleRoom room, BlockPos pos) {}
 

@@ -19,7 +19,8 @@
     "PetWheelHideMenuMixin",
     "PlayerTabOverlayAccessor",
     "ServerParticleMixin",
-    "ServerPingMixin"
+    "ServerPingMixin",
+    "TeleportMixin"
   ],
   "injectors": {
     "defaultRequire": 1
