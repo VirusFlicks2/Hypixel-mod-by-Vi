@@ -19,6 +19,7 @@
 - Shopping List: add an item, check the count beside your inventory and click a Bazaar item.
 
 # 3. Never tried on Hypixel: dungeons and Hollows
+- Dungeon Map: teammates far away stay on the map in the right place and class colour. [dungeon] map people
 - Dungeon panels: check they show on every floor, and check the score estimate. [dungeon]
 - Reward Chest Value: open chests with books, shards and essence. [dungeon] reward chest
 - RNG Meter: open its menu, finish a run, check the last floor shows. [DungeonsRngMeter]
