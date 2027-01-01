@@ -1,0 +1,3 @@
+default_route.txt is a dungeon route made by other players, not by Mod by Vi. The route itself names them:
+"Routes by 3ppopka", '"improved" by swavy', "Inspiration: flameofwar".
+It came without a licence. If you made it and want it removed, open an issue on the Mod by Vi GitHub page.
