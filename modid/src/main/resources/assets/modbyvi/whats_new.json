@@ -1,6 +1,6 @@
 [
   {
-    "version": "0.47.0",
+    "version": "0.48.0",
     "title": "Fancy Spirit Leap and Party Finder menus",
     "lines": [
       "The Spirit Leap and Infinileap menu has a new look: a big card for each teammate with their head, class and level in their class colour. Dead teammates are greyed out.",
@@ -8,6 +8,15 @@
       "The Party Finder menu has the same style. Groups have a green edge when your class is free, orange when it is taken and grey when you can't join. Red means someone on your avoid list is in it.",
       "Point at a group to see its members, missing classes and notes on a card beside the menu. Set My Class in Party Finder Helper to get the right colours.",
       "Both are under Dungeons > Party, and you can turn each one off to get the normal menu back."
+    ]
+  },
+  {
+    "version": "0.47.0",
+    "title": "Best chest at Croesus",
+    "lines": [
+      "When you open a run at Croesus, the most profitable chest now has a green box around it. Opening costs and the Dungeon Chest Key are counted, and chests you already opened are skipped.",
+      "No chest is marked if they would all lose coins.",
+      "Hover a chest to see its profit. It is part of Reward Chest Value, under Dungeons > Loot, where you can turn the box off."
     ]
   },
   {

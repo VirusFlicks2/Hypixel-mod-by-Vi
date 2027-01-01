@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import vi.modid.dungeons.ChestValueFeature;
+import vi.modid.dungeons.CroesusLore;
 import vi.modid.dungeons.DungeonProfitLogic;
 import vi.modid.dungeons.DungeonRun;
 import vi.modid.dungeons.KismetLog;
@@ -48,6 +49,9 @@ public final class ChestValueClient {
     private static final Pattern CHEST_TITLE = Pattern.compile("^(?:Wood|Gold|Diamond|Emerald|Obsidian|Bedrock)( Chest)?$");
     private static final Pattern ESSENCE = Pattern.compile("^(\\w+) Essence(?: x(\\d+))?$");
     private static final Pattern SHARD = Pattern.compile("^(.+?) Shard(?: x(\\d+))?$");
+    private static final Pattern PET = Pattern.compile("^\\[Lvl \\d+] (.+)$");
+    private static final Pattern NUMBERED_BOOK = Pattern.compile("^Enchanted Book \\((.+) (\\d+)\\)$");
+    private static final List<String> ROMAN = List.of("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X");
     private static final Pattern COINS = Pattern.compile("^([\\d,]+) Coins$");
 
     private static ChestValueFeature feature;
@@ -93,12 +97,15 @@ public final class ChestValueClient {
             if (v <= 0) unpriced++;
         }
         if (needsKey) {
-            double key = ItemPricer.bazaar().price("DUNGEON_CHEST_KEY", false); // bought, so no Bazaar tax
+            double key = keyPrice();
             if (key > 0) cost += key; else unpriced++;
         }
         return new DungeonProfitLogic.Chest(type, total, unpriced, cost, seen,
                 () -> chest(type, stacks, needsKey, coins, seen));
     }
+
+    /** Dungeon Chest Key price, 0 if not known. Bought, so no Bazaar tax. */
+    static double keyPrice() { return ItemPricer.bazaar().price("DUNGEON_CHEST_KEY", false); }
 
     /** Kismet Feather price, 0 if not known. */
     public static double featherPrice() {
@@ -120,6 +127,7 @@ public final class ChestValueClient {
                 if (feature.lowestBin.get()) LowestBinPrices.SHARED.tick();
             }
         });
+        CroesusBestChest.register(f);
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> onTooltip(stack, lines));
         HudManager.register(new HudWidget("Reward Chest Value", f.x, f.y, f.scale,
                 () -> f.isEnabled() && chestMenu() != null, ChestValueClient::panel)
@@ -185,18 +193,8 @@ public final class ChestValueClient {
     private static double value(ItemStack st) {
         String name = name(st);
         int count = Math.max(1, st.getCount());
-        Matcher e = ESSENCE.matcher(name);
-        if (e.matches()) {
-            String id = "ESSENCE_" + e.group(1).toUpperCase(Locale.ROOT);
-            return bazaar(id) * (e.group(2) != null ? Double.parseDouble(e.group(2).replace(",", "")) : count);
-        }
-        Matcher sh = SHARD.matcher(name);
-        if (sh.matches()) {
-            ShardData.Shard shard = ShardData.get().byName(sh.group(1));
-            String id = shard != null ? shard.bazaarId : "SHARD_" + sh.group(1).toUpperCase(Locale.ROOT).replace(' ', '_');
-            double each = bazaar(id);
-            if (each > 0) return each * (sh.group(2) != null ? Integer.parseInt(sh.group(2)) : count);
-        }
+        double counted = essenceOrShard(name, count);
+        if (counted >= 0) return counted;
         String id = Text.skyblockId(st);
         if (st.is(Items.ENCHANTED_BOOK) || id.equals("ENCHANTED_BOOK") || name.startsWith("Enchanted Book")) {
             CustomData data = st.get(DataComponents.CUSTOM_DATA);
@@ -226,6 +224,50 @@ public final class ChestValueClient {
         double each = bazaar(id);
         if (each <= 0 && feature.lowestBin.get()) each = LowestBinPrices.SHARED.price(id);
         return each * count;
+    }
+
+    /** Value of an essence or shard line such as "Wither Essence x20", -1 if it is neither (or an unpriced shard). */
+    private static double essenceOrShard(String name, int count) {
+        Matcher e = ESSENCE.matcher(name);
+        if (e.matches()) {
+            String id = "ESSENCE_" + e.group(1).toUpperCase(Locale.ROOT);
+            return bazaar(id) * (e.group(2) != null ? Double.parseDouble(e.group(2).replace(",", "")) : count);
+        }
+        Matcher sh = SHARD.matcher(name);
+        if (sh.matches()) {
+            ShardData.Shard shard = ShardData.get().byName(sh.group(1));
+            String id = shard != null ? shard.bazaarId : "SHARD_" + sh.group(1).toUpperCase(Locale.ROOT).replace(' ', '_');
+            double each = bazaar(id);
+            if (each > 0) return each * (sh.group(2) != null ? Integer.parseInt(sh.group(2)) : count);
+        }
+        return -1;
+    }
+
+    /** Value of an item that is only named in a Croesus chest's lore, 0 if unknown. */
+    static double value(CroesusLore.Item item) {
+        String name = item.name();
+        double counted = essenceOrShard(name, 1);
+        if (counted >= 0) return counted;
+        Matcher pet = PET.matcher(name);
+        if (pet.matches()) {
+            int rarity = CroesusLore.rarity(item.color());
+            return rarity < 0 || !feature.lowestBin.get() ? 0
+                    : LowestBinPrices.SHARED.price(pet.group(1).toUpperCase(Locale.ROOT).replace(' ', '_') + ";" + rarity);
+        }
+        Matcher book = NUMBERED_BOOK.matcher(name);
+        if (book.matches()) {
+            int level = Integer.parseInt(book.group(2));
+            if (level >= 1 && level <= ROMAN.size()) name = "Enchanted Book (" + book.group(1) + " " + ROMAN.get(level - 1) + ")";
+        }
+        double v = named(name);
+        return v > 0 || !name.startsWith("Shiny ") ? v : named(name.substring(6)); // a shiny sells for at least the plain one
+    }
+
+    private static double named(String name) {
+        String id = ItemPricer.idFor(name);
+        if (id.startsWith("STARRED_")) id = id.substring(8); // the upgraded version has the same name, chests drop the plain one
+        double each = bazaar(id);
+        return each <= 0 && feature.lowestBin.get() ? LowestBinPrices.SHARED.price(id) : each;
     }
 
     /** What selling one on the Bazaar brings in, after tax. */
@@ -269,6 +311,7 @@ public final class ChestValueClient {
 
     private static void onTooltip(ItemStack stack, List<Component> lines) {
         if (feature == null || !feature.isEnabled() || !feature.tooltip.get() || stack.isEmpty() || isFiller(stack)) return;
+        CroesusBestChest.onTooltip(stack, lines);
         if (chestMenu() == null) return;
         double v = value(stack);
         lines.add(Component.literal("Worth: ").withStyle(ChatFormatting.GRAY)

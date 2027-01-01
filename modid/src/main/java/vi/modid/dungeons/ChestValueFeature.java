@@ -7,6 +7,7 @@ public class ChestValueFeature extends DungeonFeature {
     public final Setting.Bool lowestBin = add(new Setting.Bool("lowest_bin", "Use Auction Lowest BIN For Non-Bazaar Items", true));
     public final Setting.Bool sellOffer = add(new Setting.Bool("sell_offer", "Bazaar: Use Sell Offer Price (else Instant Sell)", false));
     public final Setting.Bool tooltip = add(new Setting.Bool("tooltip", "Price On Each Reward Item's Tooltip", true));
+    public final Setting.Bool bestChest = add(new Setting.Bool("best_chest", "Highlight Most Profitable Chest At Croesus", true));
     public final Setting.Bool debug = add(new Setting.Bool("debug", "Log Reward Chest Items (debug)", false));
     public final Setting.Bool kismet = add(new Setting.Bool("kismet", "Count Rerolls & Kismet Feathers On The Panel", false));
     public final KismetLog kismetLog = new KismetLog();
@@ -18,6 +19,7 @@ public class ChestValueFeature extends DungeonFeature {
     public ChestValueFeature() {
         super("chest_value", "Reward Chest Value (beta)",
                 "When you open a dungeon reward chest (Wood to Bedrock, also from Croesus): each item's price, the "
-                        + "chest's total, the opening cost and the profit. Bazaar prices, plus auction lowest BIN.", "Loot");
+                        + "chest's total, the opening cost and the profit. In a Croesus run, the most profitable chest gets a "
+                        + "green box. Bazaar prices, plus auction lowest BIN.", "Loot");
     }
 }
