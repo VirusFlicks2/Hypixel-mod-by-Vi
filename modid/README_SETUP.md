@@ -608,7 +608,9 @@ list, sidebar and menus, and only draw panels, tooltips and alerts. Nothing clic
   sorted by class next to the menu.
 - **F7 / M7 Terminals** (Boss): progress of each Goldor section, time per section, and terminals per teammate.
 - **Reward Chest Value** (Loot): in Wood to Bedrock reward chests (also from Croesus): each item's price, total, cost
-  and profit. Bazaar first, then auction lowest BIN (from moulberry.codes, refreshed every 5 minutes).
+  and profit. Bazaar first, then auction lowest BIN (refreshed every 5 minutes).
+  In a Croesus run menu the most profitable unopened chest gets a green box, and each chest's tooltip shows its profit
+  (setting "Highlight Most Profitable Chest At Croesus"). Nothing is marked when every chest would lose coins.
 - **Dungeon Profit** (Loot): runs, chests opened, loot, chest and Kismet Feather cost, profit per hour and per floor.
   A chest counts when the "CHEST REWARDS" chat line appears. Saved in `config/skyhub_dungeon_profit.json`; turn on
   "Log Dungeon Profit" if a chest is not counted.
