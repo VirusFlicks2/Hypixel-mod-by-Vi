@@ -656,6 +656,13 @@ Both off until you turn them on. They only draw, and their marks hide behind blo
 - Names, times, distances and head skins are from Odin (BSD 3-Clause, `assets/modbyvi/dungeons/ODIN_LICENSE.txt`).
 - Debug: `[dungeon] livid` and `[dungeon] blood` lines with the Dungeon Debug Log on.
 
+**Door Highlight (beta, Run)**
+
+Off until you turn it on. Boxes every locked Wither door and the Blood door, hidden behind blocks: red while your party has no
+key for it, green once it has one. The box goes when the door opens.
+- Doors are read from their blocks in the world, keys from the chat lines, so a key picked up before you joined isn't counted.
+- Debug: `[dungeon] locked doors` and `[dungeon] door keys` lines with the Dungeon Debug Log on.
+
 **Dungeon Map (beta, Map)**
 - Redraws the rooms from the dungeon map item in hotbar slot 9 (nothing else: no block or mob scanning, no secrets).
   Room colours: brown normal, green entrance, red blood, purple puzzle, orange trap, yellow miniboss, pink fairy,

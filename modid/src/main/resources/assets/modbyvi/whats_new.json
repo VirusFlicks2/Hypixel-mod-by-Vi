@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.57.0",
+    "title": "Door Highlight for dungeons",
+    "lines": [
+      "New: Door Highlight, under Dungeons > Run. Locked Wither doors and the Blood door get a box: red while your party has no key, green once it can be opened. Off until you turn it on.",
+      "The box goes away when the door opens, and it hides behind blocks.",
+      "Odin, Skyblocker, Devonian and Stella can highlight doors too. Use only one, or you will see both."
+    ]
+  },
+  {
     "version": "0.56.0",
     "title": "Bazaar order alerts",
     "lines": [
