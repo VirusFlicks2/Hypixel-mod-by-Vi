@@ -68,6 +68,11 @@ public final class LeapHelperClient {
         return false;
     }
 
+    static boolean offline(ItemStack head) {
+        for (String l : Text.lore(head)) if (l.toLowerCase(Locale.ROOT).matches(".*\\boffline\\b.*")) return true;
+        return false;
+    }
+
     static DungeonRun.Member member(String headName) {
         String n = DungeonRun.clean(Text.strip(headName));
         int sp = n.lastIndexOf(' ');

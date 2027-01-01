@@ -46,6 +46,8 @@ public abstract class FancyMenu {
     protected abstract int edge(ItemStack stack);
     /** Everything besides the panel, title and items. hovered may be null. */
     protected abstract void extras(GuiGraphicsExtractor g, Screen screen, List<Slot> shown, Slot hovered, int mx, int my);
+    /** True for an item we draw in another way, so it is left out of its usual place. */
+    protected boolean replaced(ItemStack stack) { return false; }
     /** Drawn over one item. */
     protected void badge(GuiGraphicsExtractor g, ItemStack stack, int x, int y) {}
     /** True if this item's details are already on screen, so it needs no tooltip. */
@@ -84,9 +86,10 @@ public abstract class FancyMenu {
         }
     }
 
-    private static boolean shown(Slot s) {
+    private boolean shown(Slot s) {
         // the blank glass has no name
-        return !(s.container instanceof Inventory) && !s.getItem().isEmpty() && !Text.name(s.getItem()).isBlank();
+        return !(s.container instanceof Inventory) && !s.getItem().isEmpty() && !Text.name(s.getItem()).isBlank()
+                && !replaced(s.getItem());
     }
 
     /** The same area the game itself counts as being on a slot. */
@@ -100,7 +103,7 @@ public abstract class FancyMenu {
         left = box.modbyvi$getLeftPos();
         top = box.modbyvi$getTopPos();
         menuW = box.modbyvi$getImageWidth();
-        int bottom = top + 36;
+        int bottom = top + 18;
         for (Slot s : menu.getMenu().slots) if (shown(s)) bottom = Math.max(bottom, top + s.y + 18);
         layout(menu, bottom);
     }

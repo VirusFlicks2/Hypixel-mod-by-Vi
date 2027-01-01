@@ -609,8 +609,8 @@ list, sidebar and menus, and only draw panels, tooltips and alerts. Nothing clic
   Your class is the one selected on Hypixel, read from "You have selected the Mage Dungeon Class!" and your own Party
   Finder join line, and saved per profile in `skyhub_dungeon_class.json`. **My Class** sets it by hand instead.
 - **Spirit Leap Helper** (Party): **Fancy Leap Menu** redraws the Spirit Leap / Infinileap menu with a card per
-  teammate in their class colour. The heads at the top are the real menu, so you click those. "Click The Big Cards To
-  Leap" (off, your own risk) passes one click on a card on as one click on that head. With the fancy menu off you get
+  teammate in their class colour. One click on a card is sent as one left click on that teammate's head, the same way
+  Odin and Skyblocker do it. With "Click The Big Cards To Leap" off, the real heads are shown and you click those. With the fancy menu off you get
   class and DEAD on each head's tooltip and a party list next to the menu.
 - **F7 / M7 Terminals** (Boss): progress of each Goldor section, time per section, and terminals per teammate.
 - **Reward Chest Value** (Loot): in Wood to Bedrock reward chests (also from Croesus): each item's price, total, cost

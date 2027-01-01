@@ -5,7 +5,7 @@ import vi.modid.core.Setting;
 /** Spirit Leap / Infinileap menu helper: the fancy menu, or with that off class and alive/dead on each head, plus a party list beside the menu. */
 public class LeapHelperFeature extends DungeonFeature {
     public final Setting.Bool fancy = add(new Setting.Bool("fancy", "Fancy Leap Menu", true));
-    public final Setting.Bool clickCards = add(new Setting.Bool("click_cards", "Click The Big Cards To Leap (your own risk)", false));
+    public final Setting.Bool clickCards = add(new Setting.Bool("leap_by_card", "Click The Big Cards To Leap", true));
     public final Setting.Bool tooltip = add(new Setting.Bool("tooltip", "Class On Each Head's Tooltip", true));
     public final Setting.Bool panel = add(new Setting.Bool("panel", "Party List Next To The Normal Leap Menu", true));
     public final Setting.Slider x = inLayout(new Setting.Slider("x", "Panel X (%)", 80, 0, 100, 1));

@@ -19,7 +19,10 @@ import vi.modid.skyblock.Text;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The fancy Spirit Leap menu: the real heads on top, and a big card per teammate under them. */
+/**
+ * The fancy Spirit Leap menu: a big card per teammate. With Click The Big Cards on, the cards stand in for the real
+ * heads; with it off the real heads are drawn above them and only those can be clicked.
+ */
 final class LeapMenu extends FancyMenu {
     private static final int GAP = 6, FOOT = 14;
     private static final long CLICK_WAIT_MS = 500;
@@ -71,6 +74,9 @@ final class LeapMenu extends FancyMenu {
         return LeapHelperClient.dead(stack, m) ? 0xFF803030 : color(m);
     }
 
+    @Override
+    protected boolean replaced(ItemStack stack) { return feature.clickCards.get() && stack.is(Items.PLAYER_HEAD); }
+
     private int color(DungeonRun.Member m) {
         return m == null || m.cls.isEmpty() ? accent() : DungeonInfoClient.classColor(m.cls);
     }
@@ -83,7 +89,7 @@ final class LeapMenu extends FancyMenu {
             String raw = Text.name(head);
             DungeonRun.Member m = LeapHelperClient.member(raw);
             LeapHelperClient.log(raw, m);
-            boolean dead = LeapHelperClient.dead(head, m);
+            boolean offline = LeapHelperClient.offline(head), dead = offline || LeapHelperClient.dead(head, m);
             int color = dead ? 0xFF803030 : color(m);
             boolean on = c.slot == hovered || clickable && !dead && c.has(mx, my);
             float lit = glow(100 + cards.indexOf(c), on);
@@ -99,7 +105,7 @@ final class LeapMenu extends FancyMenu {
             int tx = c.x + 14 + side, icon = c.h >= 30 ? 20 : 0, room = c.x + c.w - 6 - icon - tx;
             int ty = c.y + (c.h - 20) / 2;
             ui.whole(g, m == null ? raw : m.name, tx, ty, room, dead ? Ui.GRAY : Ui.WHITE);
-            String cls = dead ? "DEAD" : m == null || m.cls.isEmpty() ? "Class unknown" : m.level.isEmpty() ? m.cls : m.cls + " " + m.level;
+            String cls = offline ? "OFFLINE" : dead ? "DEAD" : m == null || m.cls.isEmpty() ? "Class unknown" : m.level.isEmpty() ? m.cls : m.cls + " " + m.level;
             ui.whole(g, cls, tx, ty + 12, room, dead ? Ui.RED : m == null || m.cls.isEmpty() ? Ui.GRAY : color);
             if (icon > 0 && m != null && !m.cls.isEmpty()) g.item(classIcon(m.cls), c.x + c.w - 22, c.y + (c.h - 16) / 2);
             if (dead) {
@@ -108,7 +114,7 @@ final class LeapMenu extends FancyMenu {
             }
         }
         String foot = cards.isEmpty() ? "No teammates here yet"
-                : clickable ? "Click a card or a head to leap" : "Click a head at the top to leap";
+                : clickable ? "Click a card to leap" : "Click a head at the top to leap";
         ui.text(g, foot, px + (pw - ui.width(foot)) / 2, py + ph - FOOT + 2, Ui.GRAY);
     }
 
@@ -134,7 +140,7 @@ final class LeapMenu extends FancyMenu {
     @Override
     protected boolean explained(Screen screen, ItemStack stack) { return stack.is(Items.PLAYER_HEAD); }
 
-    /** Off unless chosen: one click of yours on a card is passed on as one click on that teammate's head. */
+    /** One click of yours on a card is one left click on that teammate's head, sent the way Odin and Skyblocker do. */
     @Override
     protected void clicked(AbstractContainerScreen<?> menu, MouseButtonEvent event) {
         Minecraft mc = Minecraft.getInstance();
@@ -143,7 +149,8 @@ final class LeapMenu extends FancyMenu {
                 || mc.gameMode == null || now - lastClick < CLICK_WAIT_MS || !menu.getMenu().getCarried().isEmpty()) return;
         for (Card c : cards) {
             ItemStack head = c.slot.getItem();
-            if (!c.has(event.x(), event.y()) || LeapHelperClient.dead(head, LeapHelperClient.member(Text.name(head)))) continue;
+            if (!c.has(event.x(), event.y()) || LeapHelperClient.offline(head)
+                    || LeapHelperClient.dead(head, LeapHelperClient.member(Text.name(head)))) continue;
             lastClick = now;
             // 0 is the server's number for a left click, whatever the mouse's own number is
             mc.gameMode.handleContainerInput(menu.getMenu().containerId, c.slot.index, 0, ContainerInput.PICKUP, mc.player);
