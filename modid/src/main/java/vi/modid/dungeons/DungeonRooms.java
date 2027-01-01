@@ -49,6 +49,12 @@ public final class DungeonRooms {
     /** The room you are in, or null outside dungeons, in the boss room and while the room isn't known yet. */
     public static Current current() { return current; }
 
+    /** True if these two map cells are known to be parts of one room, so no door can be between them. */
+    public static boolean sameRoom(int cx, int cz, int cx2, int cz2) {
+        Info a = cells[cz * GRID + cx];
+        return a != null && a == cells[cz2 * GRID + cx2];
+    }
+
     /** Every room name we can recognise. */
     public static boolean known(String name) {
         for (Info i : byCore.values()) if (i.name().equals(name)) return true;

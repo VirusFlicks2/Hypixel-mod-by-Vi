@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.58.0",
+    "title": "Teleport Maze guesses the next pad",
+    "lines": [
+      "Puzzle Solvers: in Teleport Maze a line now goes to the best guess for the next pad, worked out from the way each teleport turns you.",
+      "The guess is yellow. It turns green once it is the only pad left that can lead to the chest. Used pads stay red.",
+      "It is a guess, so the first ones can be wrong. You can turn the line off with Teleport Maze: Line To The Best Guess."
+    ]
+  },
+  {
+    "version": "0.57.0",
+    "title": "Door Highlight for dungeons",
+    "lines": [
+      "New: Door Highlight, under Dungeons > Run. Locked Wither doors and the Blood door get a box: red while your party has no key, green once it can be opened. Off until you turn it on.",
+      "The box goes away when the door opens, and it hides behind blocks.",
+      "Odin, Skyblocker, Devonian and Stella can highlight doors too. Use only one, or you will see both."
+    ]
+  },
+  {
     "version": "0.56.0",
     "title": "Bazaar order alerts",
     "lines": [

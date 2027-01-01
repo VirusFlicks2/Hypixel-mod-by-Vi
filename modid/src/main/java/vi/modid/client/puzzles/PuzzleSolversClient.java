@@ -39,7 +39,7 @@ public final class PuzzleSolversClient {
         SOLVERS.put("Boulder", new Entry(f.boulder, new BoulderSolver()));
         SOLVERS.put("Ice Path", new Entry(f.icePath, new IcePathSolver()));
         SOLVERS.put("Ice Fill", new Entry(f.iceFill, new IceFillSolver()));
-        SOLVERS.put("Teleport Maze", new Entry(f.maze, new MazeSolver()));
+        SOLVERS.put("Teleport Maze", new Entry(f.maze, new MazeSolver(f.mazeLine)));
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             ServerTicks.clientTick();
@@ -73,6 +73,17 @@ public final class PuzzleSolversClient {
     public static void clicked(BlockPos pos, DungeonRooms.Current where) {
         PuzzleSolver s = solver(where);
         if (s != null) s.clicked(room(where), pos);
+    }
+
+    /** From TeleportMixin. */
+    public static void teleported() {
+        if (feature != null && feature.isEnabled()) teleported(DungeonRooms.current());
+    }
+
+    public static void teleported(DungeonRooms.Current where) {
+        PuzzleSolver s = solver(where);
+        Minecraft mc = Minecraft.getInstance();
+        if (s != null && mc.player != null) s.teleported(mc, room(where));
     }
 
     public static void draw(WorldRender.Frame frame, DungeonRooms.Current where) {

@@ -38,7 +38,7 @@
 - Run Splits: check times. Join one run late and check no best time is saved. [dungeon]
 - Party Finder Helper and Spirit Leap Helper: point at groups and open the leap menu, and check names, classes, floors and edge colours in the fancy menus. Select another class and check the Party Finder colours follow it. [dungeon]
 - Secret Chime (off by default) and the reroll and Kismet counter on the chest panel. [dungeon]
-- Puzzle Solvers (off by default, turn off Odin's and Skyblocker's first): in each puzzle room, check the marks are on the right blocks and the solution works. [dungeon] puzzle
+- Puzzle Solvers (off by default, turn off Odin's and Skyblocker's first): in each puzzle room, check the marks are on the right blocks and the solution works. In Teleport Maze, check the line goes to a pad that helps. [dungeon] puzzle
 - Livid Finder (off by default, turn off the other mods' first): on F5 or M5, check the boxed Livid is the one that takes damage, and that the timer ends when it can be hurt. [dungeon] livid
 - Blood Camp Timer (off by default, turn off the other mods' first): check the Watcher moves when the timer ends, and that mobs appear in the boxes when their countdown ends. [dungeon] blood
 - Death-Save Timers: get saved by a mask or Phoenix. [dungeon]
@@ -101,3 +101,4 @@
 - Open the Pets menu page with your Kuudra pet: chat says the saved bonus. [kuudra pet]
 - Stonks Auction Reminder (Diaz's Stock Exchange): open the auction menu, bid, check the 1 hour and the 30 minute reminder. With no bid it flashes and rings, but not in a dungeon, in Kuudra or while your slayer boss is alive. [stonks]
 - Smoke around blazes (Hide Particles): do a Blaze slayer boss. The smoke is gone, the fire pillar warning and Quazii's beam still show. [blaze particles]
+- Door Highlight (Dungeons > Run): a locked Wither door has a red box, green once someone has the key, gone when it opens. Same for the Blood door. [dungeon]
