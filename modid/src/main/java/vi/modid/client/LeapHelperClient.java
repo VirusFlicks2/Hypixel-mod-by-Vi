@@ -20,8 +20,10 @@ import vi.modid.skyblock.Text;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 import static vi.modid.hud.Panel.*;
 
@@ -32,34 +34,41 @@ import static vi.modid.hud.Panel.*;
 public final class LeapHelperClient {
     private static LeapHelperFeature feature;
     private static ItemStack icon;
-    private static String lastLogged = "";
+    private static final Set<String> logged = new HashSet<>();
 
     private LeapHelperClient() {}
 
     public static void register(LeapHelperFeature f) {
         feature = f;
+        FancyMenu.register(new LeapMenu(f));
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> onTooltip(stack, lines));
         HudManager.register(new HudWidget("Spirit Leap Party List", f.x, f.y, f.scale,
-                () -> f.isEnabled() && f.panel.get() && leapMenu() != null, LeapHelperClient::panel)
+                () -> f.isEnabled() && f.panel.get() && !f.fancy.get() && leapMenu() != null, LeapHelperClient::panel)
                 .interactive().where(HudWidget.Where.DUNGEONS).when(HudWidget.When.DUNGEON));
     }
 
     /** The open leap menu, or null. */
     private static AbstractContainerScreen<?> leapMenu() {
         Screen s = Minecraft.getInstance().gui.screen();
-        if (!(s instanceof AbstractContainerScreen<?> cs)) return null;
-        String t = Text.strip(cs.getTitle().getString()).toLowerCase(Locale.ROOT);
-        return t.contains("spirit leap") || t.contains("infinileap") || t.contains("teleport to player") ? cs : null;
+        return s instanceof AbstractContainerScreen<?> cs && isLeapMenu(cs) ? cs : null;
     }
 
+    static boolean isLeapMenu(AbstractContainerScreen<?> cs) {
+        String t = Text.strip(cs.getTitle().getString()).toLowerCase(Locale.ROOT);
+        return t.contains("spirit leap") || t.contains("infinileap") || t.contains("teleport to player");
+    }
+
+    /** A teammate's head in the menu, not one in your own inventory. */
+    static boolean isHead(Slot s) { return !(s.container instanceof Inventory) && s.getItem().is(Items.PLAYER_HEAD); }
+
     /** Dead if the tab list says so or the head's own lore does. */
-    private static boolean dead(ItemStack head, DungeonRun.Member m) {
+    static boolean dead(ItemStack head, DungeonRun.Member m) {
         if (m != null && m.dead) return true;
         for (String l : Text.lore(head)) if (l.toLowerCase(Locale.ROOT).matches(".*\\bdead\\b.*")) return true;
         return false;
     }
 
-    private static DungeonRun.Member member(String headName) {
+    static DungeonRun.Member member(String headName) {
         String n = DungeonRun.clean(Text.strip(headName));
         int sp = n.lastIndexOf(' ');
         String last = sp >= 0 ? n.substring(sp + 1) : n; // heads may carry a rank prefix
@@ -72,14 +81,18 @@ public final class LeapHelperClient {
         if (feature == null || !feature.isEnabled() || !feature.tooltip.get() || stack.isEmpty()) return;
         if (!stack.is(Items.PLAYER_HEAD) || leapMenu() == null) return;
         DungeonRun.Member m = member(Text.name(stack));
-        if (Features.DUNGEON_DEBUG != null && Features.DUNGEON_DEBUG.debug.get()) {
-            String log = Text.name(stack) + " -> " + (m == null ? "no tab match" : m.cls);
-            if (!log.equals(lastLogged)) { lastLogged = log; SkyHubClient.LOGGER.info("[dungeon] leap head {}", log); }
-        }
+        log(Text.name(stack), m);
         if (m == null || m.cls.isEmpty()) return;
         lines.add(Component.literal("Class: ").withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(m.cls + (m.level.isEmpty() ? "" : " " + m.level)).withStyle(classStyle(m.cls))));
         if (dead(stack, m)) lines.add(Component.literal("DEAD").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+    }
+
+    /** Each name is written once per game start. */
+    static void log(String name, DungeonRun.Member m) {
+        if (Features.DUNGEON_DEBUG == null || !Features.DUNGEON_DEBUG.debug.get()) return;
+        String log = name + " -> " + (m == null ? "no tab match" : m.cls);
+        if (logged.add(log)) SkyHubClient.LOGGER.info("[dungeon] leap head {}", log);
     }
 
     private static ChatFormatting classStyle(String cls) {
@@ -107,9 +120,8 @@ public final class LeapHelperClient {
         List<Row> rows = new ArrayList<>();
         int pos = 0;
         for (Slot s : cs.getMenu().slots) {
-            if (s.container instanceof Inventory) continue;
+            if (!isHead(s)) continue;
             ItemStack st = s.getItem();
-            if (!st.is(Items.PLAYER_HEAD)) continue;
             pos++;
             DungeonRun.Member m = member(Text.name(st));
             rows.add(new Row(m == null || m.cls.isEmpty() ? "?" : m.cls, Text.name(st), pos, dead(st, m)));

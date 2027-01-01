@@ -604,8 +604,12 @@ list, sidebar and menus, and only draw panels, tooltips and alerts. Nothing clic
   Finder menu; a chat line with everyone's class when someone joins; alerts for your class taken, a class level
   below your minimum, or a player on your avoid list. Avoid list: `/viavoid add <name> [note]`,
   `/viavoid remove <name>`, `/viavoid list` (saved in `config/skyhub_pf_avoid.txt`).
-- **Spirit Leap Helper** (Party): class and DEAD on each head in the Spirit Leap / Infinileap menu, plus a party list
-  sorted by class next to the menu.
+  **Fancy Party Finder Menu** redraws the menu: group edges are green (your class is free), orange (taken), grey (can't
+  join) or red (avoid list), and the group you point at gets a card beside the menu.
+- **Spirit Leap Helper** (Party): **Fancy Leap Menu** redraws the Spirit Leap / Infinileap menu with a card per
+  teammate in their class colour. The heads at the top are the real menu, so you click those. "Click The Big Cards To
+  Leap" (off, your own risk) passes one click on a card on as one click on that head. With the fancy menu off you get
+  class and DEAD on each head's tooltip and a party list next to the menu.
 - **F7 / M7 Terminals** (Boss): progress of each Goldor section, time per section, and terminals per teammate.
 - **Reward Chest Value** (Loot): in Wood to Bedrock reward chests (also from Croesus): each item's price, total, cost
   and profit. Bazaar first, then auction lowest BIN (from moulberry.codes, refreshed every 5 minutes).

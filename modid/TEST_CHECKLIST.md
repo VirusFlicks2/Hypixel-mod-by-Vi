@@ -24,7 +24,7 @@
 - Reward Chest Value: open chests with books, shards and essence. [dungeon] reward chest
 - RNG Meter: open its menu, finish a run, check the last floor shows. [DungeonsRngMeter]
 - Run Splits: check times. Join one run late and check no best time is saved. [dungeon]
-- Party Finder Helper and Spirit Leap Helper: hover groups and open the leap menu. [dungeon]
+- Party Finder Helper and Spirit Leap Helper: point at groups and open the leap menu, and check names, classes, floors and edge colours in the fancy menus. [dungeon]
 - Secret Chime (off by default) and the reroll and Kismet counter on the chest panel. [dungeon]
 - Death-Save Timers: get saved by a mask or Phoenix. [dungeon]
 - Crystal Path Lines and Jungle Crystal Cheese: route, warp hint and waypoints. [crystal route] [crystal hollows] [jungle cheese]

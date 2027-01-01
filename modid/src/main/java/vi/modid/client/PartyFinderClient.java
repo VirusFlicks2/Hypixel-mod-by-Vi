@@ -17,10 +17,12 @@ import vi.modid.dungeons.PartyFinderFeature;
 import vi.modid.skyblock.Text;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -47,6 +49,7 @@ public final class PartyFinderClient {
 
     public static void register(PartyFinderFeature f) {
         feature = f;
+        FancyMenu.register(new PartyFinderMenu(f));
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> onTooltip(stack, lines));
         vi.modid.skyblock.ChatFeed.register((message, overlay) -> {
             if (!overlay && feature.isEnabled()) onChat(DungeonRun.clean(Text.strip(message.getString())));
@@ -91,42 +94,63 @@ public final class PartyFinderClient {
 
     private static boolean inPartyFinderMenu() {
         Screen s = Minecraft.getInstance().gui.screen();
-        if (!(s instanceof AbstractContainerScreen<?> cs)) return false;
+        return s instanceof AbstractContainerScreen<?> cs && isPartyFinder(cs);
+    }
+
+    static boolean isPartyFinder(AbstractContainerScreen<?> cs) {
         return Text.strip(cs.getTitle().getString()).toLowerCase(Locale.ROOT).contains("party finder");
+    }
+
+    record Member(String name, String cls, String level) {}
+
+    /** One listed group. info is every line of its lore that is not about a member. */
+    record Group(List<Member> members, List<String> info) {
+        boolean has(String cls) { return members.stream().anyMatch(m -> m.cls.equals(cls)); }
+        List<String> missing() { return PartyFinderFeature.CLASSES.stream().filter(c -> !has(c)).toList(); }
+        boolean locked() { return info.stream().anyMatch(l -> l.startsWith("Requires")); }
+    }
+
+    private static final Set<String> logged = new HashSet<>();
+
+    /** The group this item stands for, or null if it is one of the menu's buttons. */
+    static Group group(ItemStack stack) {
+        List<Member> members = new ArrayList<>();
+        List<String> info = new ArrayList<>();
+        for (String raw : Text.lore(stack)) {
+            String l = DungeonRun.clean(raw);
+            Matcher m = MEMBER.matcher(l);
+            if (m.matches()) members.add(new Member(m.group(1), m.group(2), m.group(3)));
+            else if (!l.isBlank() && !l.equals("Empty") && !l.equals("Members:")) info.add(l);
+        }
+        if (members.isEmpty()) return null;
+        if (Features.DUNGEON_DEBUG != null && Features.DUNGEON_DEBUG.debug.get()) {
+            String log = Text.name(stack) + " | " + String.join(" | ", Text.lore(stack));
+            if (logged.add(log)) SkyHubClient.LOGGER.info("[dungeon] party finder group lore: {}", log);
+        }
+        return new Group(members, info);
     }
 
     private static void onTooltip(ItemStack stack, List<Component> lines) {
         if (feature == null || !feature.isEnabled() || !feature.tooltip.get() || stack.isEmpty()) return;
         if (!inPartyFinderMenu()) return;
-        List<String> lore = Text.lore(stack);
-        List<String> classes = new ArrayList<>();
-        List<String> avoided = new ArrayList<>();
-        int members = 0;
-        for (String l : lore) {
-            Matcher m = MEMBER.matcher(DungeonRun.clean(l));
-            if (!m.matches()) continue;
-            members++;
-            classes.add(m.group(2));
-            String note = feature.avoidNote(m.group(1));
-            if (note != null) avoided.add(m.group(1) + (note.isEmpty() ? "" : " (" + note + ")"));
-        }
-        if (members == 0) return;
-        if (Features.DUNGEON_DEBUG != null && Features.DUNGEON_DEBUG.debug.get())
-            SkyHubClient.LOGGER.info("[dungeon] party finder group lore: {}", String.join(" | ", lore));
-        List<String> missing = new ArrayList<>();
-        for (String c : PartyFinderFeature.CLASSES) if (!classes.contains(c)) missing.add(c);
+        Group group = group(stack);
+        if (group == null) return;
+        List<String> missing = group.missing();
         lines.add(Component.empty());
         lines.add(Component.literal("Missing: ").withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(missing.isEmpty() ? "none (all classes taken)" : String.join(", ", missing))
                         .withStyle(missing.isEmpty() ? ChatFormatting.DARK_GRAY : ChatFormatting.GREEN)));
         String mine = feature.myClass.get();
         if (!mine.equals("Any")) {
-            boolean taken = classes.contains(mine);
+            boolean taken = group.has(mine);
             lines.add(Component.literal(taken ? "Your class (" + mine + ") is taken" : "Your class (" + mine + ") is free")
                     .withStyle(taken ? ChatFormatting.RED : ChatFormatting.GREEN));
         }
-        for (String a : avoided)
-            lines.add(Component.literal("⚠ On your avoid list: " + a).withStyle(ChatFormatting.RED));
+        for (Member m : group.members()) {
+            String note = feature.avoidNote(m.name());
+            if (note != null) lines.add(Component.literal("⚠ On your avoid list: " + m.name()
+                    + (note.isEmpty() ? "" : " (" + note + ")")).withStyle(ChatFormatting.RED));
+        }
     }
 
     private static void onChat(String s) {

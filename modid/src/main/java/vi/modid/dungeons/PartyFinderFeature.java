@@ -24,6 +24,7 @@ public class PartyFinderFeature extends DungeonFeature {
 
     public final Setting.Choice myClass = add(new Setting.Choice("my_class", "My Class",
             List.of("Any", "Archer", "Berserk", "Healer", "Mage", "Tank"), "Any"));
+    public final Setting.Bool fancy = add(new Setting.Bool("fancy", "Fancy Party Finder Menu", true));
     public final Setting.Bool tooltip = add(new Setting.Bool("tooltip", "Missing Classes On Group Tooltips", true));
     public final Setting.Bool joinChat = add(new Setting.Bool("join_chat", "Chat Line With Party Classes When Someone Joins", true));
     public final Setting.Bool dupeAlert = add(new Setting.Bool("dupe_alert", "Alert When Someone Joins As My Class", true));
@@ -36,7 +37,7 @@ public class PartyFinderFeature extends DungeonFeature {
 
     public PartyFinderFeature() {
         super("party_finder", "Party Finder Helper (beta)",
-                "Shows missing classes on Party Finder groups, a party summary when someone joins, and warns about "
+                "A new look for the Party Finder menu, missing classes on each group, a party summary when someone joins, and warns about "
                         + "duplicate classes, low class levels and players on your avoid list (/viavoid add <name> [note]).",
                 "Party");
     }
