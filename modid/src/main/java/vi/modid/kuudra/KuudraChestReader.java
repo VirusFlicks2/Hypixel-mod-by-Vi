@@ -32,6 +32,10 @@ final class KuudraChestReader {
 
     final KuudraChestLogic.State state = new KuudraChestLogic.State();
     private String lastLogged = "";
+    private KuudraChestLogic.Chest open;
+
+    /** The chest in the menu that is open right now, after tick said true. */
+    KuudraChestLogic.Chest open() { return open; }
 
     /** Call every tick, true while a Kuudra chest menu is open. onReroll gets each reroll just made (the chest as type and tier, true = chest reroll). */
     boolean tick(Minecraft mc, boolean debug, BiConsumer<KuudraChestLogic.Chest, Boolean> onReroll) {
@@ -54,6 +58,7 @@ final class KuudraChestReader {
         }
         String tier = KuudraChestLogic.tierOf(Text.lore(slots.get(INFO).getItem()));
         KuudraChestLogic.Chest chest = new KuudraChestLogic.Chest(type, tier, loot(slots), now);
+        open = chest;
         for (boolean kismet : state.menu(type, used(slots.get(REROLL).getItem(), "rerolled this chest", "already rerolled a chest"),
                 used(slots.get(SHARD_REROLL).getItem(), "rerolled this shard"))) {
             onReroll.accept(chest, kismet);

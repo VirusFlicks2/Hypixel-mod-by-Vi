@@ -46,6 +46,7 @@ public final class Profiles {
             "skyhub_kuudra.json",
             "skyhub_kuudra_profit.json",
             "skyhub_kuudra_pet.json",
+            "skyhub_kuudra_chests.json",
             "skyhub_dungeons.json",
             "skyhub_dungeon_class.json",
             "skyhub_dungeon_profit.json",

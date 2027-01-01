@@ -173,13 +173,21 @@ public class KuudraProfitFeature extends Feature {
         pricing.run(ItemPricer.pricesLoaded(), LowestBinPrices.SHARED.isLoaded() && ItemPricer.items().loaded(), now);
     }
 
-    private void book(KuudraChestLogic.Chest chest) {
-        KuudraChestLogic.Type type = chest.type();
-        KuudraChestLogic.Value value = KuudraChestLogic.value(named(chest.items()), KuudraProfitFeature::sell,
-                petFromMenu.get() && petSeen > 0 ? petSeen : petBonus.get());
-        KuudraChestLogic.Value key = type == KuudraChestLogic.Type.FREE ? null
+    /** What these items bring in, with your Kuudra pet's essence bonus. Also used by Kuudra Chests. */
+    KuudraChestLogic.Value worth(List<KuudraChestLogic.Item> items) {
+        return KuudraChestLogic.value(named(items), KuudraProfitFeature::sell, petFromMenu.get() && petSeen > 0 ? petSeen : petBonus.get());
+    }
+
+    /** What the key for this chest cost, null for a free chest. */
+    KuudraChestLogic.Value key(KuudraChestLogic.Chest chest) {
+        return chest.type() == KuudraChestLogic.Type.FREE ? null
                 : KuudraChestLogic.keyCost(chest.tier(), faction.get().equals("Mage") ? "ENCHANTED_MYCELIUM" : "ENCHANTED_RED_SAND", discount.get(),
                         KuudraProfitFeature::price);
+    }
+
+    private void book(KuudraChestLogic.Chest chest) {
+        KuudraChestLogic.Type type = chest.type();
+        KuudraChestLogic.Value value = worth(chest.items()), key = key(chest);
         log.add(p -> p.addChest(type, chest.tier(), value, key == null ? -1 : key.coins(), key == null ? 0 : key.unpriced()));
         if (debug.get()) {
             LOGGER.info("[kuudra chest] booked {} {}: value {} ({} not priced), key {}, items {}", type, chest.tier(),

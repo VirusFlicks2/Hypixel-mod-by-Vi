@@ -7,9 +7,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vi.modid.client.DianaHighlightClient;
 import vi.modid.core.Features;
+import vi.modid.kuudra.KuudraFight;
 import vi.modid.party.PartyGlowClient;
 
-/** Party Glow, Diana Mob Highlight and Golden Goblin Highlight: the outline colour comes from getTeamColor(). */
+/** Party Glow, Diana Mob Highlight, Kuudra teammates and Golden Goblin Highlight: the outline colour comes from getTeamColor(). */
 @Mixin(Entity.class)
 public abstract class EntityTeamColorMixin {
     @Inject(method = "getTeamColor", at = @At("HEAD"), cancellable = true)
@@ -17,8 +18,10 @@ public abstract class EntityTeamColorMixin {
         Entity self = (Entity) (Object) this;
         Integer diana = DianaHighlightClient.glowColour(self);
         Integer goblin = Features.GOLDEN_GOBLIN == null ? null : Features.GOLDEN_GOBLIN.glowColour(self);
+        Integer kuudra = KuudraFight.glowColour(self);
         if (diana != null) cir.setReturnValue(diana);
         else if (goblin != null) cir.setReturnValue(goblin);
+        else if (kuudra != null) cir.setReturnValue(kuudra);
         else if (PartyGlowClient.shouldGlow(self)) cir.setReturnValue(PartyGlowClient.colour());
     }
 }
