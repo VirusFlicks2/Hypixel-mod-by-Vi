@@ -54,7 +54,8 @@ final class CroesusBestChest {
         ClientTickEvents.END_CLIENT_TICK.register(CroesusBestChest::tick);
         ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
             if (screen instanceof AbstractContainerScreen<?> cs)
-                ScreenEvents.afterExtract(screen).register((s, g, mx, my, delta) -> draw(cs, g));
+                // above the items, but below the tooltip of the chest you hover
+                ScreenEvents.afterForeground(screen).register((s, g, mx, my, delta) -> draw(cs, g));
         });
     }
 
