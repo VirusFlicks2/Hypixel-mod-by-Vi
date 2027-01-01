@@ -88,6 +88,7 @@ public class SkyHubClient implements ClientModInitializer {
         BaitWarningClient.register(Features.BAIT_WARNING);
         SlayerTimerClient.register(Features.SLAYER_TIMER);
         CalendarClient.register(Features.CALENDAR);
+        StonksReminderClient.register(Features.STONKS_REMINDER, configDir);
         ChatCleanupClient.register(Features.CHAT_CLEANUP);
         WaypointsClient.register(Features.WAYPOINTS);
         RoutesClient.register(Features.MINING_ROUTES, Features.FORAGING_ROUTES);
