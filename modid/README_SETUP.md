@@ -604,8 +604,10 @@ list, sidebar and menus, and only draw panels, tooltips and alerts. Nothing clic
   Finder menu; a chat line with everyone's class when someone joins; alerts for your class taken, a class level
   below your minimum, or a player on your avoid list. Avoid list: `/viavoid add <name> [note]`,
   `/viavoid remove <name>`, `/viavoid list` (saved in `config/skyhub_pf_avoid.txt`).
-  **Fancy Party Finder Menu** redraws the menu: group edges are green (your class is free), orange (taken), grey (can't
-  join) or red (avoid list), and the group you point at gets a card beside the menu.
+  **Fancy Party Finder Menu** redraws the menu: group edges are green (your class is free), blue (taken, but
+  another class you checked is free), orange (all taken), grey (can't join) or red (avoid list), and the group you point at gets a card beside the menu.
+  Your class is the one selected on Hypixel, read from "You have selected the Mage Dungeon Class!" and your own Party
+  Finder join line, and saved per profile in `skyhub_dungeon_class.json`. **My Class** sets it by hand instead.
 - **Spirit Leap Helper** (Party): **Fancy Leap Menu** redraws the Spirit Leap / Infinileap menu with a card per
   teammate in their class colour. The heads at the top are the real menu, so you click those. "Click The Big Cards To
   Leap" (off, your own risk) passes one click on a card on as one click on that head. With the fancy menu off you get

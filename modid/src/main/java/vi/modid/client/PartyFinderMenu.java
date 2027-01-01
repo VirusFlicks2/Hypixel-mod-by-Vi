@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
 
 /** The fancy Party Finder: groups edged by whether your class is free, and a card beside them for the one you point at. */
 final class PartyFinderMenu extends FancyMenu {
-    private static final int FREE = Ui.GREEN, TAKEN = 0xFFE0A030, LOCKED = 0xFF606070, AVOID = 0xFFFF4040;
+    private static final int FREE = Ui.GREEN, OTHER = Ui.ACCENT, TAKEN = 0xFFE0A030, LOCKED = 0xFF606070, AVOID = 0xFFFF4040;
     private static final int MIN_CARD = 100;
     private static final Pattern FLOOR = Pattern.compile("^Floor: (?:Floor )?(Entrance|[IVX]+|\\d+)$");
 
@@ -41,7 +41,7 @@ final class PartyFinderMenu extends FancyMenu {
         px = left - 4;
         pw = menuW + 8;
         py = top - 4;
-        ph = bottom + 18 - py;
+        ph = bottom + (feature.others().isEmpty() ? 18 : 29) - py;
     }
 
     /** Room for the card at the right of the menu. */
@@ -61,7 +61,15 @@ final class PartyFinderMenu extends FancyMenu {
     private int color(Group group) {
         if (group.members().stream().anyMatch(m -> feature.avoidNote(m.name()) != null)) return AVOID;
         if (group.locked()) return LOCKED;
-        return group.has(feature.myClass.get()) ? TAKEN : FREE;
+        return fitColor(group);
+    }
+
+    private int fitColor(Group group) {
+        return switch (feature.fit(group.classes())) {
+            case MINE -> FREE;
+            case OTHER -> OTHER;
+            case NONE -> TAKEN;
+        };
     }
 
     /** The floor in the corner and how many are in the group. */
@@ -97,11 +105,16 @@ final class PartyFinderMenu extends FancyMenu {
 
     @Override
     protected void extras(GuiGraphicsExtractor g, Screen screen, List<Slot> shown, Slot hovered, int mx, int my) {
-        String mine = feature.myClass.get();
-        boolean any = mine.equals("Any");
+        String mine = feature.mine();
+        boolean others = !feature.others().isEmpty();
         int y = py + ph - 12, x = px + 8;
-        x = key(g, x, y, any ? "Open" : mine + " free", FREE);
-        if (!any) x = key(g, x, y, "Taken", TAKEN);
+        if (others) {
+            int after = mine.isEmpty() ? x : key(g, x, y - 11, mine + " free", FREE);
+            key(g, after, y - 11, mine.isEmpty() ? "A class you'd play is free" : "Other class free", OTHER);
+        } else {
+            x = key(g, x, y, mine.isEmpty() ? "Open" : mine + " free", FREE);
+        }
+        if (others || !mine.isEmpty()) x = key(g, x, y, "Taken", TAKEN);
         key(g, x, y, "Can't join", LOCKED);
 
         int w = cardWidth(screen);
@@ -128,9 +141,9 @@ final class PartyFinderMenu extends FancyMenu {
         }
         rows.add(null);
         List<String> missing = group.missing();
-        wrap(rows, missing.isEmpty() ? "All classes taken" : "Missing: " + String.join(", ", missing), missing.isEmpty() ? Ui.GRAY : Ui.GREEN, inner);
-        String mine = feature.myClass.get();
-        if (!mine.equals("Any")) wrap(rows, mine + (group.has(mine) ? " is taken" : " is free"), group.has(mine) ? TAKEN : Ui.GREEN, inner);
+        wrap(rows, missing.isEmpty() ? "All classes taken" : "Missing: " + String.join(", ", missing), missing.isEmpty() ? Ui.GRAY : Ui.LIGHT, inner);
+        String fits = feature.fitText(group.classes());
+        if (!fits.isEmpty()) wrap(rows, fits, fitColor(group), inner);
         rows.add(null);
         // every other line of Hypixel's own text, so nothing is lost
         for (String l : group.info()) {

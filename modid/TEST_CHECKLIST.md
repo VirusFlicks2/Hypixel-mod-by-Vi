@@ -25,7 +25,7 @@
 - Croesus: open a run, check the green box is on the chest with the most profit, before and after opening one. [dungeon] croesus chests
 - RNG Meter: open its menu, finish a run, check the last floor shows. [DungeonsRngMeter]
 - Run Splits: check times. Join one run late and check no best time is saved. [dungeon]
-- Party Finder Helper and Spirit Leap Helper: point at groups and open the leap menu, and check names, classes, floors and edge colours in the fancy menus. [dungeon]
+- Party Finder Helper and Spirit Leap Helper: point at groups and open the leap menu, and check names, classes, floors and edge colours in the fancy menus. Select another class and check the Party Finder colours follow it. [dungeon]
 - Secret Chime (off by default) and the reroll and Kismet counter on the chest panel. [dungeon]
 - Death-Save Timers: get saved by a mask or Phoenix. [dungeon]
 - Crystal Path Lines and Jungle Crystal Cheese: route, warp hint and waypoints. [crystal route] [crystal hollows] [jungle cheese]

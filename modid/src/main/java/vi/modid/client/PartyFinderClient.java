@@ -37,6 +37,7 @@ import static vi.modid.hud.Panel.*;
 public final class PartyFinderClient {
     private static final Pattern MEMBER = Pattern.compile("^(\\w{1,16}): (Archer|Berserk|Healer|Mage|Tank) \\((\\d+)\\)$");
     private static final Pattern JOIN = Pattern.compile("^Party Finder > (\\w{1,16}) joined the dungeon group! \\((\\w+) Level (\\d+)\\)$");
+    private static final Pattern SELECTED = Pattern.compile("^You have selected the (\\w+) Dungeon Class!$");
     private static final Pattern LEFT = Pattern.compile("^(?:\\[[^]]+] )?(\\w{1,16}) (?:has left the party|has been removed from the party|was removed from your party).*$");
     private static final Pattern KICKED_OFFLINE = Pattern.compile("^Kicked (?:\\[[^]]+] )?(\\w{1,16}) because they were offline\\.?$");
     private static final Pattern DISBAND = Pattern.compile("^(?:You left the party\\.?|The party was disbanded.*|.*has disbanded the party!?|You have been kicked from the party.*|You have joined .*'s? party!)$");
@@ -52,7 +53,10 @@ public final class PartyFinderClient {
         FancyMenu.register(new PartyFinderMenu(f));
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> onTooltip(stack, lines));
         vi.modid.skyblock.ChatFeed.register((message, overlay) -> {
-            if (!overlay && feature.isEnabled()) onChat(DungeonRun.clean(Text.strip(message.getString())));
+            if (overlay) return;
+            String line = DungeonRun.clean(Text.strip(message.getString()));
+            readClass(line);
+            if (feature.isEnabled()) onChat(line);
         });
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
                 ClientCommands.literal("viavoid")
@@ -73,6 +77,20 @@ public final class PartyFinderClient {
                                             return 1;
                                         })))
                         .then(ClientCommands.literal("list").executes(ctx -> { list(); return 1; }))));
+    }
+
+    /** Your own class: when you select one, and when you join or open a group through the Party Finder. */
+    private static void readClass(String line) {
+        Matcher m = SELECTED.matcher(line);
+        String cls = null;
+        if (m.matches()) cls = m.group(1);
+        else if ((m = JOIN.matcher(line)).matches()) {
+            if (m.group(1).equals(myName())) cls = m.group(2);
+        }
+        if (cls == null) return;
+        feature.setSelected(Text.titleCase(cls));
+        if (Features.DUNGEON_DEBUG != null && Features.DUNGEON_DEBUG.debug.get())
+            SkyHubClient.LOGGER.info("[dungeon] selected class {} from '{}'", cls, line);
     }
 
     private static void help() {
@@ -105,8 +123,8 @@ public final class PartyFinderClient {
 
     /** One listed group. info is every line of its lore that is not about a member. */
     record Group(List<Member> members, List<String> info) {
-        boolean has(String cls) { return members.stream().anyMatch(m -> m.cls.equals(cls)); }
-        List<String> missing() { return PartyFinderFeature.CLASSES.stream().filter(c -> !has(c)).toList(); }
+        List<String> classes() { return members.stream().map(Member::cls).toList(); }
+        List<String> missing() { return PartyFinderFeature.CLASSES.stream().filter(c -> !classes().contains(c)).toList(); }
         boolean locked() { return info.stream().anyMatch(l -> l.startsWith("Requires")); }
     }
 
@@ -140,17 +158,22 @@ public final class PartyFinderClient {
         lines.add(Component.literal("Missing: ").withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(missing.isEmpty() ? "none (all classes taken)" : String.join(", ", missing))
                         .withStyle(missing.isEmpty() ? ChatFormatting.DARK_GRAY : ChatFormatting.GREEN)));
-        String mine = feature.myClass.get();
-        if (!mine.equals("Any")) {
-            boolean taken = group.has(mine);
-            lines.add(Component.literal(taken ? "Your class (" + mine + ") is taken" : "Your class (" + mine + ") is free")
-                    .withStyle(taken ? ChatFormatting.RED : ChatFormatting.GREEN));
-        }
+        String fits = feature.fitText(group.classes());
+        if (!fits.isEmpty()) lines.add(Component.literal(fits).withStyle(switch (feature.fit(group.classes())) {
+            case MINE -> ChatFormatting.GREEN;
+            case OTHER -> ChatFormatting.AQUA;
+            case NONE -> ChatFormatting.RED;
+        }));
         for (Member m : group.members()) {
             String note = feature.avoidNote(m.name());
             if (note != null) lines.add(Component.literal("⚠ On your avoid list: " + m.name()
                     + (note.isEmpty() ? "" : " (" + note + ")")).withStyle(ChatFormatting.RED));
         }
+    }
+
+    private static String myName() {
+        var me = Minecraft.getInstance().player;
+        return me == null ? "" : me.getName().getString();
     }
 
     private static void onChat(String s) {
@@ -162,7 +185,7 @@ public final class PartyFinderClient {
             String note = feature.avoidNote(name);
             if (note != null && feature.avoidAlert.get())
                 Alerts.show(name + " is on your avoid list!", RED, true);
-            else if (feature.dupeAlert.get() && cls.equalsIgnoreCase(feature.myClass.get()))
+            else if (feature.dupeAlert.get() && !name.equals(myName()) && cls.equalsIgnoreCase(feature.mine()))
                 Alerts.show(name + " joined as " + cls + " (your class)", GOLD, true);
             else if (feature.minLevel.get() > 0 && lvl < feature.minLevel.get())
                 Alerts.show(name + ": " + cls + " " + lvl + " (below " + Math.round(feature.minLevel.get()) + ")", GOLD, true);
@@ -175,9 +198,8 @@ public final class PartyFinderClient {
                     have.add(e.getValue()[0]);
                 }
                 // you are in the party too, even though no join line was seen for you
-                var me = Minecraft.getInstance().player;
-                String mine = feature.myClass.get();
-                if (!mine.equals("Any") && me != null && !joined.containsKey(me.getName().getString())) have.add(mine);
+                String mine = feature.mine();
+                if (!mine.isEmpty() && !joined.containsKey(myName())) have.add(mine);
                 List<String> missing = new ArrayList<>();
                 for (String c : PartyFinderFeature.CLASSES) if (!have.contains(c)) missing.add(c);
                 if (!missing.isEmpty()) b.append(" §8| missing ").append(String.join(", ", missing));
