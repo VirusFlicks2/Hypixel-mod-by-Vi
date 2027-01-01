@@ -154,6 +154,9 @@ public final class Features {
     public static vi.modid.combat.LoadoutKeysFeature LOADOUT_KEYS;
     public static vi.modid.farming.VisitorsFeature VISITORS;
     public static vi.modid.farming.CropFeverFeature CROP_FEVER;
+    public static vi.modid.farming.JacobContestFeature JACOB_CONTEST;
+    public static vi.modid.farming.CropMilestonesFeature CROP_MILESTONES;
+    public static vi.modid.farming.ComposterFeature COMPOSTER;
     public static vi.modid.greenhouse.GreenhouseFeature GREENHOUSE;
     public static vi.modid.greenhouse.GreenhousePanelFeature GREENHOUSE_PANEL;
     public static vi.modid.mining.GlaciteFeature GLACITE;
@@ -178,9 +181,9 @@ public final class Features {
         OTHER_MODS = FeatureRegistry.register(new vi.modid.compat.OtherModsFeature());
         OTHER_MODS.settingsOnly();
 
-        FeatureRegistry.register(new Feature("crop_milestone_hud", "Crop Milestone HUD",
-                "(placeholder) Shows progress to your next crop milestone.", Category.FARMING))
-                .add(new Setting.Slider("scale", "HUD Scale", 1.0, 0.5, 2.0, 0.1));
+        JACOB_CONTEST = FeatureRegistry.register(new vi.modid.farming.JacobContestFeature());
+        CROP_MILESTONES = FeatureRegistry.register(new vi.modid.farming.CropMilestonesFeature());
+        COMPOSTER = FeatureRegistry.register(new vi.modid.farming.ComposterFeature());
 
         PEST_ALERT = FeatureRegistry.register(new PestAlertFeature());
         PEST_SWAP = FeatureRegistry.register(new PestSwapFeature());

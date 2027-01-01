@@ -45,6 +45,9 @@
 - Greenhouse Panel: right-click plants with the Plant Diagnostics Tool, again after the next growth. Check the times, water and alerts. [greenhouse]
 
 # 4. Wording not confirmed yet
+- Jacob's Contest: be in the Garden before and during a contest. Check the crops, the ★ crop, your count, pace and medal. Open the Calendar and click a month, then check later contests show. [jacob]
+- Crop Milestones: type /cropmilestones, compare a few crops with the menu, farm a minute, then compare again. [crop milestones]
+- Composter: open Composter Upgrades, then compare the panel with the tab list. Check the time it is empty, and that the alert shows outside the Garden. [composter]
 - Shard Planner: open /huntingbox and /am, syphon a shard, catch one. [shard menu] [shard syphon] [shard chat]
 - Chocolate Shop Shards: hover and buy a rabbit shard. [chocolate shop]
 - Hook & Bobber Timer: cast a few times and watch the countdown. [hook timer]

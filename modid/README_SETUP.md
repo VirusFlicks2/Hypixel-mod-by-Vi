@@ -722,6 +722,21 @@ confirmed in `logs/latest.log`).
 come from IQ Addons (github.com/pehenrii/IQ), Apache License 2.0, see `assets/modbyvi/kuudra/IQ_ADDONS_LICENSE.txt`.
 Key costs are estimates. Not yet tested in real runs: turn on both Kuudra debug toggles for your first run.
 
+## Garden: Jacob's Contest, Crop Milestones and Composter (Farming, 0.55.0)
+
+All off by default, display and alerts only. They read the tab list widgets with the same names, so turn those on in `/widget`
+while you are in the Garden.
+- **Jacob's Contest**: a contest starts every hour at a quarter past and lasts 20 minutes. The tab list gives the crops of the
+  next one, the Calendar menu gives the rest of the year (click through the months). ★ is the crop your Anita accessory boosts.
+  In a contest the count and medal come from the sidebar. "At this pace" uses the last two minutes. Your best per crop comes
+  from Jacob's result lines, so it only knows contests since you turned this on.
+- **Crop Milestones**: `/cropmilestones` gives the exact numbers. Between visits it adds what the crop counter on your tool
+  gains (the Cultivating enchant), and the tab list puts it right if it drifts. Past 46 it goes on in steps of the last size.
+- **Composter**: the end is worked out from the amounts, your upgrades and the time left on the current compost. It cannot see a
+  co-op member filling it while you are away from the Garden.
+- Debug: `[jacob]`, `[crop milestones]`, `[composter]`. Saved per profile in `skyhub_garden.json`, the contest schedule is shared
+  in `skyhub_contests.json`. Nothing is counted while you visit someone else's Garden.
+
 ## Kuudra fight helpers (0.52.0)
 
 Positions, timings and wording come from IQ Addons (github.com/pehenrii/IQ), Apache License 2.0, same licence file. Everything

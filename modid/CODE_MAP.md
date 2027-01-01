@@ -28,7 +28,7 @@ Where to look. Paths are under `src/main/java/vi/modid/`. Open the files named f
 | `diana/` | burrows, mobs, loot, past events |
 | `slayer/`, `combat/` | slayer timer, loot, highlights, Sven T5, boss helper, mini-bosses, RNG meter; deployables, cooldowns, quiver |
 | `fishing/`, `foraging/`, `hunting/`, `chocolate/` | those skills, shards and the planner |
-| `farming/`, `greenhouse/`, `minions/` | pests and visitors; greenhouse planner; minion fuel and profit |
+| `farming/`, `greenhouse/`, `minions/` | pests, visitors, contests, crop milestones and composter (`client/GardenClient` reads the game, `Crop`, `CropMilestones`, `JacobContests` and `Composter` are plain Java); greenhouse planner; minion fuel and profit |
 | `items/`, `itemsearch/`, `bazaar/` | price breakdown and tooltips; item search, shopping list; price alerts |
 | `pets/`, `misc/`, `party/`, `rift/`, `cakes/`, `calendar/`, `stonks/` | pet display and wheel; buffs and rare drops; party glow; rift and Split or Steal; Stonks Auction reminder |
 | `whatsnew/`, `compat/` | patch notes screen; other mod checks |

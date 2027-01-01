@@ -125,6 +125,7 @@ public class SkyHubClient implements ClientModInitializer {
         Features.LOADOUT_KEYS.install();
         Features.VISITORS.install();
         Features.CROP_FEVER.install();
+        GardenClient.register(Features.JACOB_CONTEST, Features.CROP_MILESTONES, Features.COMPOSTER, configDir);
         GreenhouseClient.register(Features.GREENHOUSE, Features.GREENHOUSE_PANEL);
         Features.GLACITE.install();
         Features.SACK_LOG.install();
