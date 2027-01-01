@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.46.1",
+    "title": "Stonks reminder waits for your fights",
+    "lines": [
+      "The Stonks Auction reminder no longer flashes or rings in dungeons, in Kuudra or while your slayer boss is alive. It comes when you are done, if the auction is still running.",
+      "If you have not bid, you get one silent chat line while it waits."
+    ]
+  },
+  {
     "version": "0.46.0",
     "title": "Stonks Auction reminder",
     "lines": [

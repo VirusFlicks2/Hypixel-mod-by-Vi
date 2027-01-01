@@ -15,7 +15,7 @@ public class StonksReminderFeature extends Feature {
     public final Setting.Bool screen = add(new Setting.Bool("screen", "Big On-Screen Alert", true));
     public final Setting.Bool chat = add(new Setting.Bool("chat", "Chat Message", true));
     public final Setting.Bool sound = add(new Setting.Bool("sound", "Sound", true));
-    public final Setting.Bool holdInRuns = add(new Setting.Bool("hold_in_runs", "Have Bid: Wait Until Dungeon / Kuudra Ends", true));
+    public final Setting.Bool holdInRuns = add(new Setting.Bool("hold_in_runs", "Wait For Dungeons, Kuudra And Slayer Bosses", true));
     public final Setting.Action preview;
     public final Setting.Bool debug = add(new Setting.Bool("debug", "Log Stonks Auction (debug)", false));
 

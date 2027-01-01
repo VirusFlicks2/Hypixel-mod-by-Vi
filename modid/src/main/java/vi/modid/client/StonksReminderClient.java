@@ -14,6 +14,7 @@ import vi.modid.core.SafeFiles;
 import vi.modid.diana.HubWarp;
 import vi.modid.diana.SkyBlockTime;
 import vi.modid.skyblock.ChatFeed;
+import vi.modid.skyblock.Sidebar;
 import vi.modid.skyblock.SkyBlockLocation;
 import vi.modid.skyblock.Text;
 import vi.modid.stonks.StonksPerk;
@@ -33,6 +34,7 @@ import static vi.modid.hud.Panel.*;
 /**
  * Reads your Stonk bids from chat and the Stonks Auction menu, keeps them per SkyBlock profile in
  * config/skyhub_stonks.json, and gives the reminders. Not having bid makes the alert flash and ring for several seconds.
+ * In a dungeon, in Kuudra and while your slayer boss is alive nothing shows or rings; the reminder comes after that.
  */
 public final class StonksReminderClient {
     private static final Pattern PROFILE = Pattern.compile("^Profile ID: ([0-9a-fA-F-]{32,36})$");
@@ -46,9 +48,15 @@ public final class StonksReminderClient {
     private static StonksReminderFeature feature;
     private static Path file;
     private static StonksRound.Saved saved = new StonksRound.Saved();
-    private static int ticks, urgentLeft;
+    private static int ticks, urgentLeft, urgentTotal, urgentStage;
     private static String urgentText = "";
     private static boolean previewing;
+    /** A run or boss fight only counts as over after this long, as the sidebar can blink. */
+    private static final long FREE_MS = 5_000;
+    private static long busyAt;
+    /** The auction and reminder the quiet chat line was last given for. */
+    private static long heldRound;
+    private static int heldStage;
     private static long arrivedAt, chatBidAt;
     private static String lastLog = "";
     /** Added to the clock. Only the test build changes it. */
@@ -113,12 +121,20 @@ public final class StonksReminderClient {
         if (!feature.isEnabled()) return;
 
         StonksPerk.tick(now, active -> mc.execute(() -> perk(active)));
+        if (inRun(island) || bossAlive(mc)) {
+            busyAt = now;
+            if (feature.holdInRuns.get()) interrupt(now);
+        }
+        boolean busy = feature.holdInRuns.get() && now - busyAt < FREE_MS;
         if (now - arrivedAt < SETTLE_MS || !StonksRound.running(saved, now)) return;
         StonksRound.Bid bid = StonksRound.bid(saved, saved.lastProfile, now);
         int stage = StonksRound.due(bid, now, (long) (feature.first.get() * 60_000), (long) (feature.second.get() * 60_000));
         if (stage == 0) return;
         boolean hasBid = bid.coins > 0;
-        if (hasBid && feature.afterBid.get() && feature.holdInRuns.get() && inRun(island)) return;
+        if (busy) {
+            if (!hasBid) held(bid, stage, now);
+            return;
+        }
         bid.reminded = stage;
         save();
         if (!hasBid || feature.afterBid.get()) remind(bid, stage, now);
@@ -136,6 +152,36 @@ public final class StonksReminderClient {
     private static boolean inRun(String island) {
         String i = island.toLowerCase(Locale.ROOT);
         return i.contains("catacombs") || i.contains("kuudra");
+    }
+
+    /** Your own boss: the sidebar's slayer quest says so, also when the Slayer Boss Timer is off. */
+    private static boolean bossAlive(Minecraft mc) {
+        if (SlayerTimerClient.bossAlive()) return true;
+        List<String> lines = Sidebar.lines(mc);
+        for (int i = 0; i + 2 < lines.size(); i++) if (lines.get(i).equalsIgnoreCase("Slayer Quest"))
+            return lines.get(i + 2).toLowerCase(Locale.ROOT).contains("slay the boss");
+        return false;
+    }
+
+    /** A boss or run began while the alert was going: stop it, and give it again later if little of it was shown. */
+    private static void interrupt(long now) {
+        if (urgentLeft <= 0 || previewing) return;
+        if (urgentLeft > urgentTotal / 2) {
+            StonksRound.Bid bid = StonksRound.bid(saved, saved.lastProfile, now);
+            bid.reminded = Math.min(bid.reminded, urgentStage - 1);
+            save();
+        }
+        urgentLeft = 0;
+        if (feature.debug.get()) SkyHubClient.LOGGER.info("[stonks] alert stopped: busy");
+    }
+
+    /** One silent chat line, as the auction could be over before you are free. */
+    private static void held(StonksRound.Bid bid, int stage, long now) {
+        if (heldStage == stage && Math.abs(heldRound - bid.round) < 300_000) return;
+        heldRound = bid.round;
+        heldStage = stage;
+        if (feature.debug.get()) SkyHubClient.LOGGER.info("[stonks] reminder {} waits: busy", stage);
+        if (feature.chat.get()) Chat.say("§7No Stonks bid yet. The auction ends in " + StonksRound.left(bid.round - now) + ".");
     }
 
     private static void readMenu(AbstractContainerScreen<?> menu, long now) {
@@ -167,7 +213,8 @@ public final class StonksReminderClient {
     private static void urgent(String left, int stage, boolean preview) {
         previewing = preview;
         urgentText = "NO STONKS BID! Ends in " + left;
-        urgentLeft = stage == 2 ? LAST_URGENT_TICKS : URGENT_TICKS;
+        urgentStage = stage;
+        urgentTotal = urgentLeft = stage == 2 ? LAST_URGENT_TICKS : URGENT_TICKS;
         if (feature.chat.get()) Chat.say(Component.literal("§c§lYou have not bid in the Stonks Auction! §cIt ends in " + left + ". ").append(warp()));
     }
 

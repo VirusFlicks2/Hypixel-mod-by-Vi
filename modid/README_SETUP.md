@@ -442,7 +442,9 @@ Rift tab > Ubik's Cube Timer (toggle on, click the card for settings).
 - While the mayor or minister has the Stock Exchange perk (Hypixel's public election page, looked up every 20 minutes),
   it reminds you 60 and 30 minutes before the auction ends. Both can be changed; 0 turns one off.
 - Not bid yet: the alert flashes and rings for 6 seconds, and for 12 seconds at the second reminder. Bidding stops it.
-  Bid: one calm alert with your bid, which waits until you leave Dungeons / Kuudra.
+  Bid: one calm alert with your bid.
+- In Dungeons, in Kuudra and while your slayer boss is alive, neither shows or rings. They come when you are done. With no
+  bid you get one silent chat line in the meantime, as the auction could end before that. Can be turned off.
 - Your bid comes from chat ("Successfully placed your Stonk bid of ...") and from the Stonks Auction menu. Saved per
   SkyBlock profile in `config/skyhub_stonks.json`.
 - Auctions end with each SkyBlock month (10h 20m), the last one with the mayor's term. Once the menu was opened, its own
