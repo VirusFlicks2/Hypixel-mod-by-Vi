@@ -138,9 +138,9 @@ public final class BazaarPrices {
     }
 
     private static String text(HttpResponse<byte[]> resp) throws IOException {
-        InputStream in = new ByteArrayInputStream(resp.body());
-        if (resp.headers().firstValue("Content-Encoding").orElse("").equalsIgnoreCase("gzip")) in = new GZIPInputStream(in);
-        try (in) { return new String(in.readAllBytes(), StandardCharsets.UTF_8); }
+        InputStream raw = new ByteArrayInputStream(resp.body());
+        boolean zipped = resp.headers().firstValue("Content-Encoding").orElse("").equalsIgnoreCase("gzip");
+        try (InputStream in = zipped ? new GZIPInputStream(raw) : raw) { return new String(in.readAllBytes(), StandardCharsets.UTF_8); }
     }
 
     /** How old the data is. Both times are from Hypixel's side, so a wrong clock on this computer doesn't matter. */
