@@ -95,6 +95,8 @@ final class KuudraChestReader {
             return s != null ? s.bazaarId
                     : "SHARD_" + name.substring(0, name.length() - 6).toUpperCase(Locale.ROOT).replace(' ', '_');
         }
+        if (name.endsWith(" Essence")) // sold on the Bazaar as ESSENCE_CRIMSON, not under its shown name
+            return "ESSENCE_" + name.substring(0, name.length() - 8).toUpperCase(Locale.ROOT);
         String id = Text.skyblockId(stack);
         if (id.equals("ENCHANTED_BOOK")) {
             CustomData data = stack.get(DataComponents.CUSTOM_DATA);

@@ -10,6 +10,7 @@
       "Kuudra Stun & DPS Spots: a timer until Kuudra eats you, the pod to break, and the DPS blocks.",
       "Kuudra Boss: its real health, the side it comes up on, how hard each Rend hit, and a warning when the floor under you changes colour.",
       "Kuudra Chests: counts your unopened chests toward the limit of 60, and shows what the open chest is worth. Open Vesuvius or Croesus once to set the count.",
+      "Fixed: Kuudra Profit could leave out the Crimson Essence in a chest.",
       "Kuudra Run shows your pace against target times you can change.",
       "Loadout Keys (Combat): your hotbar keys pick a set while the Loadouts or Armor Sets menu is open. Off until you turn it on.",
       "Quiver Warning shows how many arrows you have left while you hold a bow.",

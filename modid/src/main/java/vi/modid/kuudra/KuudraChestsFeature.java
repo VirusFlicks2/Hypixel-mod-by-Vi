@@ -41,10 +41,10 @@ public class KuudraChestsFeature extends Feature {
     public final Setting.Bool value = add(new Setting.Bool("value", "Value Of The Chest You Have Open", true));
     private final Setting.Group layout = add(new Setting.Group("layout", "Counter Position & Size"));
     public final Setting.Slider x = in(layout, new Setting.Slider("x", "Counter X (%)", 0, 0, 100, 1));
-    public final Setting.Slider y = in(layout, new Setting.Slider("y", "Counter Y (%)", 22, 0, 100, 1));
+    public final Setting.Slider y = in(layout, new Setting.Slider("y", "Counter Y (%)", 10, 0, 100, 1));
     public final Setting.Slider scale = in(layout, new Setting.Slider("scale", "Counter Size", 1.0, 0.5, 3.0, 0.1));
     private final Setting.Group valueLayout = add(new Setting.Group("value_layout", "Chest Value Position & Size"));
-    public final Setting.Slider vx = in(valueLayout, new Setting.Slider("value_x", "Chest Value X (%)", 70, 0, 100, 1));
+    public final Setting.Slider vx = in(valueLayout, new Setting.Slider("value_x", "Chest Value X (%)", 90, 0, 100, 1));
     public final Setting.Slider vy = in(valueLayout, new Setting.Slider("value_y", "Chest Value Y (%)", 30, 0, 100, 1));
     public final Setting.Slider vscale = in(valueLayout, new Setting.Slider("value_scale", "Chest Value Size", 1.0, 0.5, 3.0, 0.1));
     public final Setting.Bool debug = add(new Setting.Bool("debug", "Log Kuudra Chest Count (debug)", false));
@@ -163,6 +163,7 @@ public class KuudraChestsFeature extends Feature {
             p.line("Key (est.)", LABEL, key.unpriced() > 0 ? "no price" : Text.coins(-key.coins()), RED, "", GRAY);
             total -= key.coins();
         }
+        else if (c.type() == KuudraChestLogic.Type.PAID) p.note("Key cost not known", GRAY);
         p.line(key == null ? "Worth" : "Profit", LABEL, Text.coins(total), total < 0 ? RED : GREEN, "", GRAY);
         if (!ItemPricer.pricesLoaded()) p.note(ItemPricer.priceStatus(), GRAY);
         return p.build();

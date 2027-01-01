@@ -34,7 +34,7 @@ public class KuudraPearlFeature extends Feature {
     public final Setting.Choice talisman = add(new Setting.Choice("talisman", "Your Kuudra Talisman (for the countdown)",
             List.of("None", "Tier 1", "Tier 2", "Tier 3"), "Tier 3"));
     public final Setting.Slider ping = add(new Setting.Slider("ping", "Your Ping (ms, throws this much earlier)", 100, 0, 400, 5));
-    public final Setting.Slider size = add(new Setting.Slider("size", "Ring Size", 1, 0.5, 2, 0.1));
+    public final Setting.Slider size = add(new Setting.Slider("size", "Ring Size", 1.3, 0.5, 2, 0.1));
     public final Setting.Bool debug = add(new Setting.Bool("debug", "Log Kuudra Pearls (debug)", false));
 
     private record Shot(PearlSpots.Throw to, PearlAim.Aim aim, boolean blocked) {}
@@ -55,6 +55,9 @@ public class KuudraPearlFeature extends Feature {
     }
 
     int talisman() { return List.of("None", "Tier 1", "Tier 2", "Tier 3").indexOf(talisman.get()); }
+
+    /** True while rings are on screen. */
+    boolean aiming() { return !shots.isEmpty(); }
 
     void reset() {
         area = null;
@@ -124,8 +127,8 @@ public class KuudraPearlFeature extends Feature {
             ring(f, at, side, up, RING * size.get(), color);
             f.solidBox(AABB.ofSize(at, 0.04, 0.04, 0.04), color);
             double off = RING * size.get();
-            if (!time.isEmpty()) f.label(time, at.add(up.scale(off + 0.34)), 1.2f, color);
-            if (names.get()) f.label(s.blocked ? s.to.label() + " (giant in the way)" : s.to.label(), at.add(up.scale(-off - 0.06)), 0.8f, color);
+            if (!time.isEmpty()) f.label(time, at.add(up.scale(off + 0.5)), 2f, color);
+            if (names.get()) f.label(s.blocked ? s.to.label() + " (giant in the way)" : s.to.label(), at.add(up.scale(-off - 0.06)), 1.2f, color);
         }
     }
 

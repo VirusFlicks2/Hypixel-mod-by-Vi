@@ -52,12 +52,14 @@ public class KuudraSuppliesFeature extends Feature {
             KuudraFight.label(f, (mine ? "NEXT: " : "") + (spot == null ? "Crate" : spot.label), middle.add(0, 2.5, 0), color);
         }
         if (!piles.get()) return;
+        boolean aiming = vi.modid.core.Features.KUUDRA_PEARLS.aiming();
         for (SupplyLogic.Spot s : SupplyLogic.Spot.values()) {
             if (!s.hasPile() || KuudraFight.SUPPLIES.isFull(s)) continue;
             int color = s == missing ? RED : WHITE;
             Vec3 middle = new Vec3(s.pileX, SupplyLogic.PILE_Y, s.pileZ);
             f.box(AABB.ofSize(middle.add(0, 0.5, 0), 1, 1, 1), color, 3);
-            f.line(middle.add(0, 1, 0), middle.add(0, 25, 0), color, 2);
+            // the aim rings float right over the piles, a beam would run through them
+            if (!aiming) f.line(middle.add(0, 1, 0), middle.add(0, 25, 0), color, 2);
             KuudraFight.label(f, s.label + (s == missing ? " (no crate)" : ""), middle.add(0, 2.5, 0), color);
             if (!circle.get()) continue;
             boolean in = Math.hypot(mc.player.getX() - s.pileX, mc.player.getZ() - s.pileZ) <= SupplyLogic.PLACE_RADIUS;

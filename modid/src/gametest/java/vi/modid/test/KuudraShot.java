@@ -43,6 +43,7 @@ public class KuudraShot implements FabricClientGameTest {
     }
     void at(double x, double y, double z, double tx, double ty, double tz) {
         double dx = tx - x, dz = tz - z, dy = ty - y - 1.62; double yaw = Math.toDegrees(Math.atan2(-dx, dz)), pitch = -Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz)));
+        cmd(String.format(Locale.ROOT, "fill %d %d %d %d %d %d glass keep", (int) Math.floor(x) - 1, (int) y - 1, (int) Math.floor(z) - 1, (int) Math.floor(x) + 1, (int) y - 1, (int) Math.floor(z) + 1));
         cmd(String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f %.2f %.2f", x, y, z, yaw, pitch)); c.waitTicks(30);
     }
     void stand(String tag, double x, double y, double z, String name) {
@@ -110,7 +111,7 @@ public class KuudraShot implements FabricClientGameTest {
             chat("[NPC] Elle: Phew! The Ballista is finally ready! It should be strong enough to tank Kuudra's blows now!");
             at(-100, 84, -90, -112, 78, -71); title("subtitle", "2"); title("title", " "); c.waitTicks(10); c.takeScreenshot("kuudra-7-eaten");
             // ---- stun
-            chat("Someone has been eaten by Kuudra!"); cmd("fill -170 20 -185 -150 20 -165 netherrack"); at(-161, 25, -186, -155, 27, -172); c.takeScreenshot("kuudra-8-stun");
+            chat("Someone has been eaten by Kuudra!"); cmd("fill -170 20 -185 -150 24 -165 netherrack"); cmd("fill -157 20 -176 -149 26 -169 netherrack"); at(-161, 25, -183, -155, 27, -172); c.takeScreenshot("kuudra-8-stun");
             // ---- dps, skip, boss
             at(-102, 84, -106, -145, 84, -106);
             chat("Someone destroyed one of Kuudra's pods!");
@@ -128,7 +129,7 @@ public class KuudraShot implements FabricClientGameTest {
             // ---- chests, loadouts, arrows
             var chest = new HashMap<Integer, ItemStack>();
             chest.put(11, item(Items.DIAMOND_CHESTPLATE, "Aurora Chestplate")); chest.put(12, item(Items.PLAYER_HEAD, "Crimson Essence x1650")); chest.put(13, item(Items.PLAYER_HEAD, "Kuudra Teeth x3"));
-            chest.put(31, item(Items.CHEST, "Open Reward Chest", "Contents", "Cost", "Infernal Kuudra Key")); chest.put(49, item(Items.PAPER, "Info", "Kuudra's Hollow", "Tier: Infernal"));
+            chest.put(31, item(Items.CHEST, "Open Reward Chest", "Contents", "Cost", "Infernal Kuudra Key")); chest.put(49, item(Items.PAPER, "Info", "Tier: Infernal Kuudra"));
             open("Paid Chest", chest); c.takeScreenshot("kuudra-11-chest"); close();
             var runs = new HashMap<Integer, ItemStack>(); for (int i : new int[]{10, 11, 12, 19, 20}) runs.put(i, item(Items.PLAYER_HEAD, "Kuudra's Hollow", "Tier: Infernal", i == 20 ? "No more chests to open!" : "Chests expire in 1d 3h"));
             open("Vesuvius", runs); c.takeScreenshot("kuudra-12-vesuvius"); close();

@@ -32,7 +32,7 @@ public class KuudraStunFeature extends Feature {
     public final Setting.Bool dps = add(new Setting.Bool("dps", "Mark The DPS Spots", true));
     private final Setting.Group layout = add(new Setting.Group("layout", "Timer Position & Size"));
     public final Setting.Slider x = inLayout(new Setting.Slider("x", "Timer X (%)", 50, 0, 100, 1));
-    public final Setting.Slider y = inLayout(new Setting.Slider("y", "Timer Y (%)", 58, 0, 100, 1));
+    public final Setting.Slider y = inLayout(new Setting.Slider("y", "Timer Y (%)", 68, 0, 100, 1));
     public final Setting.Slider scale = inLayout(new Setting.Slider("scale", "Timer Size", 2.0, 0.5, 4.0, 0.1));
     public final Setting.Bool debug = add(new Setting.Bool("debug", "Log Kuudra Stun (debug)", false));
 
