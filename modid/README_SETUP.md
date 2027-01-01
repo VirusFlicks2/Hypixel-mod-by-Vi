@@ -623,6 +623,9 @@ list, sidebar and menus, and only draw panels, tooltips and alerts. Nothing clic
 
 **Dungeon Waypoints (beta, Map)**
 
+Comes with a route for 126 rooms (`assets/modbyvi/dungeons/default_route.txt`), used until you import your own. **Use The
+Built-In Route Again** goes back to it and keeps your list as the `.previous.json` file below.
+
 Imports the text Odin's `/dwp export` makes (Base64 or plain JSON): copy it, then press Import or use `/vidwp import`.
 Importing again replaces the list, and the old one is kept as `config/skyhub_dungeon_waypoints.previous.json`. Unlike
 Odin, walls hide the waypoints, and links are not loaded. Rooms are recognised with Odin's room list (BSD 3-Clause, see

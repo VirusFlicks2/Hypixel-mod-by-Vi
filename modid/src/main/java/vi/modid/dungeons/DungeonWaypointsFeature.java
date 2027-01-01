@@ -43,8 +43,8 @@ public class DungeonWaypointsFeature extends DungeonFeature {
 
     public DungeonWaypointsFeature() {
         super("dungeon_waypoints", "Dungeon Waypoints (beta)",
-                "Shows your imported waypoints in the dungeon room you are in. Open your Odin waypoint text, select all, copy, "
-                        + "then press Import. Walls hide them, so you see a waypoint once it is in view. Importing "
+                "Shows a route's waypoints in the dungeon room you are in. One route is built in. To use your own, open your "
+                        + "Odin waypoint text, select all, copy, then press Import. Walls hide them, so you see a waypoint once it is in view. Importing "
                         + "again replaces the list. /vidwp import does the same.", "Map");
         Map<String, List<OdinWaypoint>> saved = SafeFiles.readJson(file, GSON, new TypeToken<Map<String, List<OdinWaypoint>>>() {}.getType(), LOGGER);
         if (saved != null) {

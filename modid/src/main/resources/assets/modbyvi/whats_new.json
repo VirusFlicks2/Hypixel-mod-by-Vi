@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.50.0",
+    "title": "A dungeon route is built in",
+    "lines": [
+      "Dungeon Waypoints now comes with a route for 126 rooms, so you don't have to import one. Turn it on under Dungeons > Map > Dungeon Waypoints.",
+      "If you already imported your own waypoints, they stay. Importing still replaces the built-in route.",
+      "To go back to it, press Use next to 'Use The Built-In Route Again'."
+    ]
+  },
+  {
     "version": "0.49.0",
     "title": "Click the big leap cards, pick the classes you'd play",
     "lines": [
