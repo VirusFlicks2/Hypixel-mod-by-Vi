@@ -65,7 +65,7 @@ public class StonksShot implements FabricClientGameTest {
             before(-0.5, false); stay(40, "Hub"); is("next auction starts without a bid", coins() + "/" + reminded(), "0/0");
             // no bid: nothing loud in a run or a boss fight
             for (String place : new String[]{"Catacombs", "Kuudra's Hollow"}) {
-                before(25, true); c.waitTicks(80); stay(60, place); is(place + " holds", reminded() + "/" + left() + "/" + alerts().contains("NO STONKS"), "0/0/false");
+                c.waitTicks(80); before(25, true); stay(60, place); is(place + " holds", reminded() + "/" + left() + "/" + alerts().contains("NO STONKS"), "0/0/false");
                 if (place.startsWith("C")) c.takeScreenshot("stonks-d-held");
                 stay(130, "Hub"); is(place + " then rings", reminded() + "/" + (left() > 0), "2/true"); c.runOnClient(mc -> set(K, "urgentLeft", 0));
             }
@@ -74,7 +74,7 @@ public class StonksShot implements FabricClientGameTest {
             line(0, "Slayer Quest"); line(1, "Voidgloom Seraph IV"); line(2, "(1,200/2,000) Combat XP");
             for (boolean timer : new boolean[]{true, false}) {
                 c.runOnClient(mc -> Features.SLAYER_TIMER.setEnabled(timer)); String t = " (boss timer " + timer + ")";
-                before(25, true); c.waitTicks(80); stay(25, "Hub"); is("quest without a boss rings" + t, left() > 200, true);
+                c.waitTicks(80); before(25, true); stay(25, "Hub"); is("quest without a boss rings" + t, left() > 200, true);
                 line(2, "Slay the boss!"); stay(25, "Hub"); is("boss spawn stops it" + t, reminded() + "/" + left(), "1/0");
                 stay(130, "Hub"); is("quiet all fight" + t, reminded() + "/" + left(), "1/0");
                 say("NICE! SLAYER BOSS SLAIN!"); line(2, "(0/2,000) Combat XP"); stay(140, "Hub"); is("rings after the kill" + t, reminded() + "/" + (left() > 0), "2/true");
