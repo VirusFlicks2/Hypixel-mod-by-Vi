@@ -152,7 +152,8 @@ public final class BloodCampClient {
             f.box(box, colour, width);
             f.line(e.getPosition(mc.getDeltaTracker().getGameTimeDeltaPartialTick(true)).add(0, 2, 0), spot, colour, width / 2);
             if (feature.countdown.get())
-                KuudraFight.label(f, left > 0 ? String.format(Locale.ROOT, "%.1fs", left / 20.0) : "Now", spot.add(0, 1.2, 0), colour);
+                f.label(left > 0 ? String.format(Locale.ROOT, "%.1fs", left / 20.0) : "Now", spot.add(0, 1.4, 0),
+                        (float) Math.clamp(f.cameraPos().distanceTo(spot) / 6, 1.5, 5), colour);
         });
     }
 }

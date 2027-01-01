@@ -47,7 +47,7 @@ public final class LividFinderClient {
                 () -> f.isEnabled() && f.timer.get() && onFloor() && logic.safeFor(ServerTicks.now()) > 0,
                 preview -> {
                     long left = preview ? 130 : logic.safeFor(ServerTicks.now());
-                    return KuudraFight.bigText(String.format(Locale.ROOT, "Livid in %.1fs", left / 20.0), left > 40 ? GOLD : GREEN);
+                    return KuudraFight.bigText(String.format(Locale.ROOT, "Hit Livid in %.1fs", left / 20.0), left > 40 ? GOLD : GREEN);
                 }).where(HudWidget.Where.DUNGEONS).when(HudWidget.When.POPUP));
     }
 
@@ -95,6 +95,6 @@ public final class LividFinderClient {
         int colour = logic.real().argb();
         f.filledBox(box, colour & 0xFFFFFF | 0x50000000);
         f.box(box, colour, feature.width.get().floatValue());
-        KuudraFight.label(f, "Livid", new Vec3(at.x, box.maxY + 0.7, at.z), colour);
+        f.label("Livid", new Vec3(at.x, box.maxY + 0.7, at.z), 2, colour);
     }
 }

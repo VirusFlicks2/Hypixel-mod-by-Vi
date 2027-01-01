@@ -262,7 +262,7 @@ public final class KuudraFight {
     // ---- drawing ----
 
     /** A label that stays readable from far away. */
-    public static void label(WorldRender.Frame f, String text, Vec3 at, int argb) {
+    static void label(WorldRender.Frame f, String text, Vec3 at, int argb) {
         f.label(text, at, (float) Math.max(1, Math.min(6, f.cameraPos().distanceTo(at) / 12)), argb);
     }
 

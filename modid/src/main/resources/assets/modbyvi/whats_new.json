@@ -1,6 +1,6 @@
 [
   {
-    "version": "0.53.0",
+    "version": "0.54.0",
     "title": "Livid Finder and Blood Camp Timer",
     "lines": [
       "New: Livid Finder, under Dungeons > Boss. On floor 5 it puts a box around the real Livid, says its name and colour, and counts down until it can be hurt. Off until you turn it on.",
