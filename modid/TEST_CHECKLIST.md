@@ -27,6 +27,7 @@
 - Run Splits: check times. Join one run late and check no best time is saved. [dungeon]
 - Party Finder Helper and Spirit Leap Helper: point at groups and open the leap menu, and check names, classes, floors and edge colours in the fancy menus. Select another class and check the Party Finder colours follow it. [dungeon]
 - Secret Chime (off by default) and the reroll and Kismet counter on the chest panel. [dungeon]
+- Puzzle Solvers (off by default, turn off Odin's and Skyblocker's first): in each puzzle room, check the marks are on the right blocks and the solution works. [dungeon] puzzle
 - Death-Save Timers: get saved by a mask or Phoenix. [dungeon]
 - Crystal Path Lines and Jungle Crystal Cheese: route, warp hint and waypoints. [crystal route] [crystal hollows] [jungle cheese]
 - Cookie & God Potion Timers: check both times against the tab list, open the SkyBlock Menu and /effects (filter on God Potion Effects), eat a cookie, drink a potion, visit your island. [buffs]

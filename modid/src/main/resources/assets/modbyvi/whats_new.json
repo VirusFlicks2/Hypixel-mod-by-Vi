@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.51.0",
+    "title": "Dungeon puzzle solvers",
+    "lines": [
+      "New: Puzzle Solvers, under Dungeons > Map. It is off until you turn it on, and each puzzle has its own switch.",
+      "It shows the solution for Three Weirdos, Tic Tac Toe, Creeper Beams, Water Board, Higher or Lower, Boulder, Ice Path and Ice Fill.",
+      "In Teleport Maze it marks the pads you have used in red. It does not find the right one.",
+      "Quiz is left to your other mods.",
+      "It only draws. You do every click, shot and step yourself.",
+      "If Odin or Skyblocker also solves puzzles, turn off one of the two, or you will see both."
+    ]
+  },
+  {
     "version": "0.50.0",
     "title": "A dungeon route is built in",
     "lines": [

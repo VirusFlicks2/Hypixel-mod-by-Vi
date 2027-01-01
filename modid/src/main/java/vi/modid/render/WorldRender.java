@@ -180,6 +180,14 @@ public final class WorldRender {
             ps.popPose();
         }
 
+        /** Box filled with a see-through colour. Always hidden behind blocks. */
+        public void filledBox(AABB b, int argb) {
+            Vec3[] c = new Vec3[8];
+            for (int i = 0; i < 8; i++) c[i] = new Vec3((i & 1) == 0 ? b.minX : b.maxX, (i & 2) == 0 ? b.minY : b.maxY, (i & 4) == 0 ? b.minZ : b.maxZ);
+            int[][] faces = {{0, 1, 5, 4}, {2, 3, 7, 6}, {0, 1, 3, 2}, {4, 5, 7, 6}, {0, 2, 6, 4}, {1, 3, 7, 5}};
+            for (int[] s : faces) quad(c[s[0]], c[s[1]], c[s[2]], c[s[3]], argb);
+        }
+
         /** A picture on a flat sheet, seen from both sides. Corners go top left, bottom left, bottom right, top right. Always hidden behind blocks. */
         public void picture(Identifier texture, Vec3 a, Vec3 b, Vec3 c, Vec3 d, int argb) {
             Vec3 cam = camera.position();

@@ -45,9 +45,11 @@ public class OtherModsFeature extends Feature {
                     "Mining, Crystal Hollows Waypoints: keep Enabled Waypoints and Find Waypoints In Chat ON. Our map and route use the places it finds and gets from other Skyblocker users",
                     "Mining: turn off the Crystal Hollows Map, Wishing Compass Solver, Treasure Chest Highlighter, Powder Mining Tracker and Metal Detector Helper (we have them)",
                     "Helpers: turn off Copy Underbid Price if Auction Listing Price is on (both fill your clipboard)",
+                    "Dungeons, Puzzle Solvers: if ours is on, turn off the ones we have. Keep Trivia and Teleport Maze on, ours has no answers for those",
                     "Slayer, Dungeons, Fishing: hide panels that duplicate ours"}),
             new Advice("odin", "Odin", "config/odin/", new String[]{
                     "Chat Commands / party auto-replies: OFF (auto party chat is against your rules)",
+                    "Puzzle Solvers: if ours is on, turn off the ones we have. Keep Quiz and TP Maze on, ours has no answers for those",
                     "Splits, Party Finder, Leap overlays: keep one set (ours or Odin's)"}),
             new Advice("skyocean", "SkyOcean", "config/skyocean/", new String[]{
                     "Chat cleanup: turn off hiding [Sacks] and RARE DROP lines",

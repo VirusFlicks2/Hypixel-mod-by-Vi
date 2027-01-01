@@ -50,7 +50,7 @@ public final class DungeonWaypointsClient {
             if (f.hideTaken.get() && SecretsTaken.taken(now.name(), w)) continue;
             if (w.argb() >>> 24 != 0) { // see-through colours are used for waypoints that are only a name
                 frame.box(m.box, w.argb(), width);
-                if (w.filled()) fill(frame, m.box, (w.argb() & 0xFFFFFF) | (w.argb() >>> 24) * 2 / 5 << 24);
+                if (w.filled()) frame.filledBox(m.box, (w.argb() & 0xFFFFFF) | (w.argb() >>> 24) * 2 / 5 << 24);
             }
             if (w.title() == null || !f.titles.get()) continue;
             // Move the name out of its block towards you, or the block would hide it.
@@ -69,12 +69,5 @@ public final class DungeonWaypointsClient {
             out.add(new Marker(new AABB(b[0], b[1], b[2], b[3], b[4], b[5]).inflate(0.003), w));
         }
         return out;
-    }
-
-    private static void fill(WorldRender.Frame frame, AABB b, int argb) {
-        Vec3[] c = new Vec3[8];
-        for (int i = 0; i < 8; i++) c[i] = new Vec3((i & 1) == 0 ? b.minX : b.maxX, (i & 2) == 0 ? b.minY : b.maxY, (i & 4) == 0 ? b.minZ : b.maxZ);
-        int[][] faces = {{0, 1, 5, 4}, {2, 3, 7, 6}, {0, 1, 3, 2}, {4, 5, 7, 6}, {0, 2, 6, 4}, {1, 3, 7, 5}};
-        for (int[] s : faces) frame.quad(c[s[0]], c[s[1]], c[s[2]], c[s[3]], argb);
     }
 }

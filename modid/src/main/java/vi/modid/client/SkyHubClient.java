@@ -208,6 +208,7 @@ public class SkyHubClient implements ClientModInitializer {
         DungeonInfoClient.register(Features.DUNGEON_INFO);
         DungeonMapClient.register(Features.DUNGEON_MAP);
         DungeonWaypointsClient.register(Features.DUNGEON_WAYPOINTS);
+        vi.modid.client.puzzles.PuzzleSolversClient.register(Features.PUZZLE_SOLVERS);
         DungeonAlertsClient.register(Features.DUNGEON_ALERTS);
         DeathTrackerClient.register(Features.DEATH_TRACKER);
         DeathSaveClient.register(Features.DEATH_SAVE);

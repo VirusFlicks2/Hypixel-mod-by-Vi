@@ -127,6 +127,7 @@ public final class Features {
     public static DungeonInfoFeature DUNGEON_INFO;
     public static vi.modid.dungeons.DungeonMapFeature DUNGEON_MAP;
     public static DungeonWaypointsFeature DUNGEON_WAYPOINTS;
+    public static PuzzleSolversFeature PUZZLE_SOLVERS;
     public static DungeonAlertsFeature DUNGEON_ALERTS;
     public static DeathSaveFeature DEATH_SAVE;
     public static DeathTrackerFeature DEATH_TRACKER;
@@ -240,6 +241,7 @@ public final class Features {
         DUNGEON_INFO = FeatureRegistry.register(new DungeonInfoFeature());
         DUNGEON_MAP = FeatureRegistry.register(new vi.modid.dungeons.DungeonMapFeature());
         DUNGEON_WAYPOINTS = FeatureRegistry.register(new DungeonWaypointsFeature());
+        PUZZLE_SOLVERS = FeatureRegistry.register(new PuzzleSolversFeature(vi.modid.client.puzzles.PuzzleSolversClient::reset));
         DUNGEON_ALERTS = FeatureRegistry.register(new DungeonAlertsFeature());
         DEATH_TRACKER = FeatureRegistry.register(new DeathTrackerFeature());
         DEATH_SAVE = FeatureRegistry.register(new DeathSaveFeature());

@@ -18,7 +18,8 @@
     "PetWheelHideChestMixin",
     "PetWheelHideMenuMixin",
     "PlayerTabOverlayAccessor",
-    "ServerParticleMixin"
+    "ServerParticleMixin",
+    "ServerPingMixin"
   ],
   "injectors": {
     "defaultRequire": 1
