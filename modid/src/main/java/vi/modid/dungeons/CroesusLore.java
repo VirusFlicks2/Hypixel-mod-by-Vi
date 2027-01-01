@@ -46,6 +46,19 @@ public final class CroesusLore {
         return items.isEmpty() ? null : new Chest(items, coins, needsKey, opened);
     }
 
+    /** RGB of a § colour code that stands for a rarity, -1 for any other code. */
+    public static int colorOfCode(char code) {
+        return switch (Character.toLowerCase(code)) {
+            case 'f' -> 0xFFFFFF;
+            case 'a' -> 0x55FF55;
+            case '9' -> 0x5555FF;
+            case '5' -> 0xAA00AA;
+            case '6' -> 0xFFAA00;
+            case 'd' -> 0xFF55FF;
+            default -> -1;
+        };
+    }
+
     /** The rarity number in price lists (0 common ... 5 mythic) for a name's colour, -1 if it is no rarity colour. */
     public static int rarity(int color) {
         return switch (color) {

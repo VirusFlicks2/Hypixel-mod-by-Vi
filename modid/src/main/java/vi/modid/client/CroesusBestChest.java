@@ -133,8 +133,8 @@ final class CroesusBestChest {
             String raw = c.getString();
             for (int i = 0; i + 1 < raw.length(); i++) {
                 if (raw.charAt(i) != '§') continue;
-                ChatFormatting f = ChatFormatting.getByCode(raw.charAt(i + 1));
-                if (f != null && f.getColor() != null) color[0] = f.getColor();
+                int code = CroesusLore.colorOfCode(raw.charAt(i + 1));
+                if (code >= 0) color[0] = code;
             }
             out.add(new CroesusLore.Line(DungeonRun.clean(Text.strip(raw)), color[0]));
         }
