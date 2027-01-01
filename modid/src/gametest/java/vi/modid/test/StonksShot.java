@@ -23,6 +23,7 @@ public class StonksShot implements FabricClientGameTest {
         if (fresh) { saved().bids.clear(); saved().menuEnd = 0; }
         long end = StonksRound.end(saved(), now()); set(K, "clockShift", end - (long) (min * 60_000) - System.currentTimeMillis()); set(K, "arrivedAt", now() - 60_000); }); }
     int reminded() { return c.computeOnClient(mc -> { var b = saved().bids.get(saved().lastProfile); return b == null ? 0 : b.reminded; }); }
+    static StonksRound.Bid in20() { var b = new StonksRound.Bid(); b.round = 20 * 60_000; return b; }
     long coins() { return c.computeOnClient(mc -> StonksRound.bid(saved(), saved().lastProfile, now()).coins); }
     String alerts() { return c.computeOnClient(mc -> String.valueOf(get(vi.modid.alerts.Alerts.class, "LINES"))); }
     void menu(String bid, String ends) {
@@ -38,9 +39,9 @@ public class StonksShot implements FabricClientGameTest {
             var s = new StonksRound.Saved();
             is("first round", StonksRound.end(s, 1798763178000L), 1798764900000L); is("second round", StonksRound.end(s, 1798764900000L), 1798764900000L + 37_200_000L);
             is("last round ends with term", StonksRound.end(s, 1799205300000L - 60_000), 1799205300000L);
-            is("due join late", StonksRound.due(new StonksRound.Bid() {{ round = 20 * 60_000; }}, 0, 3600_000, 1800_000), 2);
-            is("due off", StonksRound.due(new StonksRound.Bid() {{ round = 20 * 60_000; }}, 0, 0, 0), 0);
-            is("due first only", StonksRound.due(new StonksRound.Bid() {{ round = 20 * 60_000; }}, 0, 3600_000, 0), 1);
+            is("due join late", StonksRound.due(in20(), 0, 3600_000, 1800_000), 2);
+            is("due off", StonksRound.due(in20(), 0, 0, 0), 0);
+            is("due first only", StonksRound.due(in20(), 0, 3600_000, 0), 1);
             is("left", StonksRound.left(3_599_000) + "," + StonksRound.left(1_800_000) + "," + StonksRound.left(3_900_000) + "," + StonksRound.left(10), "1 hour,30 minutes,1 hour 5 minutes,1 minute");
         });
         try (var world = c.worldBuilder().create()) {
