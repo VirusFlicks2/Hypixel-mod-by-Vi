@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.58.0",
+    "title": "Teleport Maze guesses the next pad",
+    "lines": [
+      "Puzzle Solvers: in Teleport Maze a line now goes to the best guess for the next pad, worked out from the way each teleport turns you.",
+      "The guess is yellow. It turns green once it is the only pad left that can lead to the chest. Used pads stay red.",
+      "It is a guess, so the first ones can be wrong. You can turn the line off with Teleport Maze: Line To The Best Guess."
+    ]
+  },
+  {
     "version": "0.57.0",
     "title": "Door Highlight for dungeons",
     "lines": [

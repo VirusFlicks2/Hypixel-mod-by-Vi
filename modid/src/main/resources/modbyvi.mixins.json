@@ -20,6 +20,7 @@
     "PlayerTabOverlayAccessor",
     "ServerParticleMixin",
     "ServerPingMixin",
+    "TeleportMixin",
     "TitleMixin"
   ],
   "injectors": {
