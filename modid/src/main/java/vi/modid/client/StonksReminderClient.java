@@ -103,7 +103,7 @@ public final class StonksReminderClient {
     }
 
     /** The Alpha server's profiles are copies with the same ID; a bid there doesn't count on the real one. */
-    private static boolean onAlpha() {
+    static boolean onAlpha() {
         var server = Minecraft.getInstance().getCurrentServer();
         return server != null && server.ip.toLowerCase(Locale.ROOT).contains("alpha");
     }
@@ -121,7 +121,7 @@ public final class StonksReminderClient {
         if (!feature.isEnabled()) return;
 
         StonksPerk.tick(now, active -> mc.execute(() -> perk(active)));
-        if (inRun(island) || bossAlive(mc)) {
+        if (busy(mc, island)) {
             busyAt = now;
             if (feature.holdInRuns.get()) interrupt(now);
         }
@@ -148,6 +148,9 @@ public final class StonksReminderClient {
         saved.term = term;
         save();
     }
+
+    /** In a dungeon, in Kuudra or fighting your slayer boss: no loud alerts then. */
+    static boolean busy(Minecraft mc, String island) { return inRun(island) || bossAlive(mc); }
 
     private static boolean inRun(String island) {
         String i = island.toLowerCase(Locale.ROOT);
