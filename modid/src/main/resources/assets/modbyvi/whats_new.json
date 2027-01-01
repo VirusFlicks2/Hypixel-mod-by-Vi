@@ -1,10 +1,11 @@
 [
   {
     "version": "0.46.2",
-    "title": "Dungeon Map has a background",
+    "title": "Dungeon Map: background and teammates",
     "lines": [
       "The Dungeon Map now has a dark background, so rooms and text are easier to see. Background Darkness in its settings changes how dark it is, and 0 turns it off.",
-      "Wither doors on the map have light edges, so they stand out from the background."
+      "Wither doors on the map have light edges, so they stand out from the background.",
+      "Teammates far away from you now stay on the map. Before, they were only there while they were close. A light grey dot is a teammate the map can't name yet."
     ]
   },
   {

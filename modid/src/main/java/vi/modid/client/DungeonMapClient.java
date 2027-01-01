@@ -8,6 +8,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
+import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import vi.modid.dungeons.DungeonMapFeature;
 import vi.modid.dungeons.DungeonMapScanner;
@@ -16,6 +17,7 @@ import vi.modid.dungeons.DungeonMapScanner.Room;
 import vi.modid.dungeons.DungeonMapScanner.State;
 import vi.modid.dungeons.DungeonMapScanner.Type;
 import vi.modid.dungeons.DungeonRun;
+import vi.modid.dungeons.MapPeople;
 import vi.modid.dungeons.RoomSplitter;
 import vi.modid.dungeons.ScorePlanner;
 import vi.modid.hud.HudManager;
@@ -37,7 +39,8 @@ import static vi.modid.hud.Panel.*;
  * Dungeon Map panel. Every 10 ticks it reads the colour array of the map item in hotbar slot 9 (the map Hypixel
  * gives you), finds the rooms, works out who should clear each one and what the party needs for S+, and paints
  * all of that into a small picture. Only the vanilla map is used: no blocks or entities are scanned for rooms.
- * Party dots use the players' positions the game already has (the same ones the vanilla map shows).
+ * Party dots use the players' positions the game already has, and the map item's own markers for teammates too far
+ * away for the game to know about.
  */
 public final class DungeonMapClient {
     private static final int CELL = 18, GAP = 4, STRIDE = CELL + GAP, PAD = 5, LINE_H = 10;
@@ -51,6 +54,10 @@ public final class DungeonMapClient {
     private static int ticks;
     private static Object lastLevel;
     private static final RoomSplitter.Memory memory = new RoomSplitter.Memory();
+
+    /** Where everyone in the party is, also those out of sight. */
+    private static final MapPeople people = new MapPeople();
+    private static String lastPeopleLog = "";
 
     // results of the last scan
     private static Layout layout;
@@ -95,8 +102,11 @@ public final class DungeonMapClient {
             owners = new HashMap<>();
             memory.clear();
             secrets.clear();
+            people.clear();
         }
         if (feature == null || !feature.isEnabled() || mc.player == null || mc.level == null) return;
+        try { followPeople(mc); }
+        catch (RuntimeException e) { SkyHubClient.LOGGER.warn("[dungeon] map people failed", e); }
         if (++ticks % 10 != 0 || !DungeonRun.inDungeon()) return;
         if (DungeonRun.bossEntry > 0) return; // the boss room has its own map; keep the last dungeon picture
         try {
@@ -106,10 +116,49 @@ public final class DungeonMapClient {
         }
     }
 
-    private static void scan(Minecraft mc) {
+    /** The dungeon map item in hotbar slot 9, or null. */
+    private static MapItemSavedData mapData(Minecraft mc) {
         ItemStack stack = mc.player.getInventory().getItem(8);
-        if (stack.isEmpty() || stack.get(DataComponents.MAP_ID) == null) return;
-        MapItemSavedData data = MapItem.getSavedData(stack, mc.level);
+        if (stack.isEmpty() || stack.get(DataComponents.MAP_ID) == null) return null;
+        return MapItem.getSavedData(stack, mc.level);
+    }
+
+    /** Reads the player markers off the map item, so teammates far away stay on our map too. */
+    private static void followPeople(Minecraft mc) {
+        if (layout == null || !DungeonRun.inDungeon()) return;
+        if (DungeonRun.bossEntry > 0) { people.clear(); return; } // the boss room's map has another scale
+        MapItemSavedData data = mapData(mc);
+        if (data == null) return;
+        List<double[]> markers = new ArrayList<>();
+        for (MapDecoration d : data.getDecorations()) {
+            // marker positions are half map pixels from the middle of the map
+            double col = ((d.x() + 128) / 2.0 - layout.startX) / (layout.roomSize + DungeonMapScanner.GAP);
+            double row = ((d.y() + 128) / 2.0 - layout.startY) / (layout.roomSize + DungeonMapScanner.GAP);
+            if (col >= 0 && row >= 0 && col <= layout.cols && row <= layout.rows) markers.add(new double[]{col, row});
+        }
+        String me = mc.player.getName().getString();
+        List<String> alive = new ArrayList<>();
+        for (DungeonRun.Member m : DungeonRun.party.values()) if (!m.dead) alive.add(m.name);
+        Map<String, double[]> near = new HashMap<>();
+        for (Player pl : mc.level.players()) {
+            String name = pl.getName().getString();
+            if (name.equals(me) || DungeonRun.party.containsKey(name)) near.put(name, roomPos(pl));
+        }
+        people.update(markers, near, alive);
+        if (DungeonRun.debug()) {
+            List<String> far = new ArrayList<>();
+            for (String n : alive) if (!near.containsKey(n)) far.add(n + (people.of(n) == null ? "=?" : "=map"));
+            String s = "markers=" + markers.size() + " party=" + alive.size() + " near=" + near.size() + " far=" + far
+                    + " unnamed=" + people.unnamed().size();
+            if (!s.equals(lastPeopleLog)) { lastPeopleLog = s; SkyHubClient.LOGGER.info("[dungeon] map people {}", s); }
+        }
+    }
+
+    /** A player's real position, in rooms from the corner of the grid. */
+    private static double[] roomPos(Player pl) { return new double[]{(pl.getX() + 200) / 32.0, (pl.getZ() + 200) / 32.0}; }
+
+    private static void scan(Minecraft mc) {
+        MapItemSavedData data = mapData(mc);
         if (data == null || data.colors == null) return;
         Layout lay = DungeonMapScanner.scan(data.colors, DungeonRun.floor);
         if (lay == null) return;
@@ -173,12 +222,14 @@ public final class DungeonMapClient {
         }
     }
 
-    /** A player's position on the room grid (room index as a decimal), NaN if they are out of sight. */
+    /** A player's position on the room grid (room index as a decimal), NaN if it is not known. */
     private static double[] gridPos(Minecraft mc, String name) {
         for (Player pl : mc.level.players()) {
             if (!pl.getName().getString().equals(name)) continue;
             return new double[]{(pl.getX() + 200) / 32.0 - 0.5, (pl.getZ() + 200) / 32.0 - 0.5};
         }
+        double[] far = people.of(name);
+        if (far != null) return new double[]{far[0] - 0.5, far[1] - 0.5};
         return new double[]{Double.NaN, Double.NaN};
     }
 
@@ -410,17 +461,27 @@ public final class DungeonMapClient {
     private static void drawPlayers(GuiGraphicsExtractor g, int ox, int oy) {
         Minecraft mc = Minecraft.getInstance();
         String me = mc.player.getName().getString();
+        Set<String> drawn = new java.util.HashSet<>();
+        for (double[] p : people.unnamed()) dot(g, ox, oy, p, 1, LABEL);
         for (Player pl : mc.level.players()) {
             String name = pl.getName().getString();
-            boolean self = name.equals(me);
-            if (!self && !DungeonRun.party.containsKey(name)) continue;
-            double gx = (pl.getX() + 200) / 32.0 * STRIDE, gy = (pl.getZ() + 200) / 32.0 * STRIDE;
-            if (gx < 0 || gy < 0 || gx > imgW || gy > imgH) continue;
-            int x = ox + (int) gx, y = oy + (int) gy;
-            int s = self ? 2 : 1;
-            g.fill(x - s - 1, y - s - 1, x + s + 2, y + s + 2, OUTLINE_DARK);
-            g.fill(x - s, y - s, x + s + 1, y + s + 1, self ? WHITE : classColor(name));
+            if (name.equals(me) || !DungeonRun.party.containsKey(name)) continue;
+            drawn.add(name);
+            dot(g, ox, oy, roomPos(pl), 1, classColor(name));
         }
+        for (DungeonRun.Member m : DungeonRun.party.values()) {
+            double[] p = m.dead || drawn.contains(m.name) || m.name.equals(me) ? null : people.of(m.name);
+            if (p != null) dot(g, ox, oy, p, 1, classColor(m.name));
+        }
+        dot(g, ox, oy, roomPos(mc.player), 2, WHITE);
+    }
+
+    private static void dot(GuiGraphicsExtractor g, int ox, int oy, double[] pos, int s, int color) {
+        double gx = pos[0] * STRIDE, gy = pos[1] * STRIDE;
+        if (gx < 0 || gy < 0 || gx > imgW || gy > imgH) return;
+        int x = ox + (int) gx, y = oy + (int) gy;
+        g.fill(x - s - 1, y - s - 1, x + s + 2, y + s + 2, OUTLINE_DARK);
+        g.fill(x - s, y - s, x + s + 1, y + s + 1, color);
     }
 
     private static String classLetter(String cls) { return cls.isEmpty() ? "?" : cls.substring(0, 1); }
