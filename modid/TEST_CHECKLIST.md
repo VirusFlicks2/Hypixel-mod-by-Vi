@@ -9,6 +9,7 @@
 - Kuudra Profit: do a run, open the chest, buy it, reroll if you can. Check loot, key cost and faction. [kuudra chest]
 - Kuudra Profit: set your faction and Key Discount, then check the key cost against the in game shop. [kuudra chest]
 - Kuudra Run: check run time, each phase, supplies, the summary and the chest reminder. [kuudra]
+- Bazaar Order Alerts: open Manage Orders, place an order, let someone beat its price, let one fill, cancel one, flip one. Check each alert, and that [Open Orders] in chat opens your orders. [bazaar orders]
 - Kuudra Pearl Helper: stand on a safe spot, pull up a crate, throw when it says THROW at the ring. Check that you land on the pile as the crate is done. If it is early or late, say by how much. [kuudra fight]
 - Kuudra Supplies: crates and empty piles are marked, and with a missing crate the right one is called. [kuudra supplies]
 - Kuudra Build: progress, helpers, your Fresh timer, pile colours, teammates outlined only when in sight. [kuudra build] [kuudra fight]

@@ -171,6 +171,7 @@ public final class Features {
     public static vi.modid.cakes.CakeReminderFeature CENTURY_CAKES;
 
     public static vi.modid.bazaar.BazaarAlertFeature BAZAAR_ALERTS;
+    public static vi.modid.bazaar.BazaarOrdersFeature BAZAAR_ORDERS;
     public static vi.modid.misc.BuffTimersFeature BUFF_TIMERS;
     public static vi.modid.misc.HideParticlesFeature HIDE_PARTICLES;
     public static vi.modid.mining.ForgeTimersFeature FORGE_TIMERS;
@@ -308,6 +309,7 @@ public final class Features {
         }));
         BUFF_TIMERS = FeatureRegistry.register(new vi.modid.misc.BuffTimersFeature());
         BAZAAR_ALERTS = FeatureRegistry.register(new vi.modid.bazaar.BazaarAlertFeature());
+        BAZAAR_ORDERS = FeatureRegistry.register(new vi.modid.bazaar.BazaarOrdersFeature(vi.modid.client.BazaarOrdersClient::preview));
         ITEM_SEARCH = FeatureRegistry.register(new vi.modid.itemsearch.ItemSearchFeature(
                 vi.modid.client.ItemSearchClient::forgetAll));
         SHOPPING_LIST = FeatureRegistry.register(new vi.modid.itemsearch.ShoppingListFeature(
