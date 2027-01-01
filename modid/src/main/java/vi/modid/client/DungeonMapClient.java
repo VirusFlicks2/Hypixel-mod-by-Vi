@@ -462,21 +462,22 @@ public final class DungeonMapClient {
         Minecraft mc = Minecraft.getInstance();
         String me = mc.player.getName().getString();
         Set<String> drawn = new java.util.HashSet<>();
-        for (double[] p : people.unnamed()) dot(g, ox, oy, p, 1, LABEL);
+        for (double[] p : people.unnamed()) dot(g, ox, oy, p, LABEL);
         for (Player pl : mc.level.players()) {
             String name = pl.getName().getString();
             if (name.equals(me) || !DungeonRun.party.containsKey(name)) continue;
             drawn.add(name);
-            dot(g, ox, oy, roomPos(pl), 1, classColor(name));
+            dot(g, ox, oy, roomPos(pl), classColor(name));
         }
         for (DungeonRun.Member m : DungeonRun.party.values()) {
             double[] p = m.dead || drawn.contains(m.name) || m.name.equals(me) ? null : people.of(m.name);
-            if (p != null) dot(g, ox, oy, p, 1, classColor(m.name));
+            if (p != null) dot(g, ox, oy, p, classColor(m.name));
         }
-        dot(g, ox, oy, roomPos(mc.player), 2, WHITE);
+        dot(g, ox, oy, roomPos(mc.player), WHITE);
     }
 
-    private static void dot(GuiGraphicsExtractor g, int ox, int oy, double[] pos, int s, int color) {
+    private static void dot(GuiGraphicsExtractor g, int ox, int oy, double[] pos, int color) {
+        int s = 2;
         double gx = pos[0] * STRIDE, gy = pos[1] * STRIDE;
         if (gx < 0 || gy < 0 || gx > imgW || gy > imgH) return;
         int x = ox + (int) gx, y = oy + (int) gy;

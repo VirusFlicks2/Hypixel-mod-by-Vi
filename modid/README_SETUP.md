@@ -639,7 +639,7 @@ the run when you click its chest, lever or skull, its chest is open, its item is
 - **Secrets per room:** once you stand in a room, it shows secrets found/total (e.g. 3/7, green when all found),
   read from Hypixel's "3/7 Secrets" on the action bar. Rooms you never walk into show no number. Each room
   keeps the last count you saw in it.
-- **Party dots:** you are the big white dot, teammates are small dots in their class colour. Teammates near you come from
+- **Party dots:** you are the white dot, teammates are dots in their class colour. Teammates near you come from
   the game itself, those further away from the markers on the map item. Those markers have no names, so a teammate the
   map can't name yet is a light grey dot until you are near them or only one is left.
 - **Background Darkness:** how dark the box behind the map is, 0 turns it off.
