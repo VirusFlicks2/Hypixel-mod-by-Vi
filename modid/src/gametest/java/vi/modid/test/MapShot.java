@@ -28,28 +28,47 @@ public class MapShot implements FabricClientGameTest {
         box(b, 45, 45, 36, 16, 63); // one 2x1 room
         return b;
     }
+    static Object get(Class<?> k, String f) { try { var x = k.getDeclaredField(f); x.setAccessible(true); return x.get(null); } catch (Exception e) { throw new RuntimeException(e); } }
+    /** Puts a real map with these player markers (in rooms) in the client's map storage. */
+    static void markers(net.minecraft.client.Minecraft mc, double[][] at) {
+        var id = new net.minecraft.world.level.saveddata.maps.MapId(99);
+        var d = net.minecraft.world.level.saveddata.maps.MapItemSavedData.createForClient((byte) 0, false, mc.level.dimension());
+        System.arraycopy(map(), 0, d.colors, 0, 128 * 128);
+        var l = new ArrayList<net.minecraft.world.level.saveddata.maps.MapDecoration>();
+        for (double[] a : at) l.add(new net.minecraft.world.level.saveddata.maps.MapDecoration(net.minecraft.world.level.saveddata.maps.MapDecorationTypes.PLAYER,
+                (byte) Math.round((5 + a[0] * 20) * 2 - 128), (byte) Math.round((5 + a[1] * 20) * 2 - 128), (byte) 0, Optional.empty()));
+        new net.minecraft.network.protocol.game.ClientboundMapItemDataPacket(id, (byte) 0, false, l, null).applyToMap(d);
+        mc.level.overrideMapData(id, d);
+    }
     @Override public void runTest(ClientGameTestContext c) {
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("modbyvi-test", "map"), (g, d) -> {
-            if (!on) return;
-            var w = (HudWidget.Content) call("content", new Class<?>[]{boolean.class}, false);
-            g.pose().pushMatrix(); g.pose().translate(20, 12); w.draw(g); g.pose().popMatrix();
-        });
         try (var w = c.worldBuilder().create()) {
-            for (String s : new String[]{"time set noon", "gamerule spawn_mobs false", "gamemode creative @a", "tp @a -100 -60 -100 0 5", "fill -115 -61 -99 -85 -61 -70 stone_bricks", "fill -115 -60 -85 -85 -45 -85 cobblestone"}) w.getServer().runCommand(s);
+            for (String s : new String[]{"time set noon", "gamerule spawn_mobs false", "gamemode creative @a", "tp @a -100 -60 -100 0 5", "item replace entity @a hotbar.8 with filled_map[map_id=99]"}) w.getServer().runCommand(s);
             c.waitTicks(80);
+            double[][] a = {{3.1, 3.1}, {0.4, 0.4}, {5.4, 1.4}, {2.4, 4.4}, {4.4, 5.3}}, b = {{3.1, 3.1}, {1.4, 0.5}, {5.3, 2.4}, {1.4, 4.4}, {4.4, 4.4}};
             c.runOnClient(mc -> {
                 mc.options.guiScale().set(2);
-                Features.DUNGEON_MAP.setEnabled(true);
+                Features.DUNGEON_MAP.setEnabled(true); Features.DUNGEON_MAP.x.set(0.0); DungeonRun.setDebug(true);
                 try {
-                    var lay = DungeonMapScanner.scan(map(), "F7");
-                    String me = mc.player.getName().getString();
-                    var cls = new HashMap<>(Map.of(me, "Mage", "Archie", "Archer", "Bert", "Berserk", "Hilda", "Healer", "Tony", "Tank"));
-                    var party = new ArrayList<RoomSplitter.Player>(); cls.forEach((n, k) -> party.add(new RoomSplitter.Player(n, k, false, 3, 3)));
-                    set("layout", lay); set("classOf", cls); set("owners", RoomSplitter.split(lay, party, false, new RoomSplitter.Memory(), Set.of()));
+                    var x = Class.forName("vi.modid.lodestone.HypixelLocation").getDeclaredField("currentMap"); x.setAccessible(true); x.set(null, "Dungeon");
+                    var k = DungeonRun.Member.class.getDeclaredConstructor(String.class); k.setAccessible(true);
+                    String[][] who = {{mc.player.getName().getString(), "Mage"}, {"Archie", "Archer"}, {"Bert", "Berserk"}, {"Hilda", "Healer"}, {"Tony", "Tank"}};
+                    for (String[] q : who) { var m = k.newInstance(q[0]); m.cls = q[1]; DungeonRun.party.put(q[0], m); }
                 } catch (Exception e) { throw new RuntimeException(e); }
-                call("paint", new Class<?>[0]); on = true;
+                DungeonRun.floor = "F7"; markers(mc, a);
             });
-            for (int v : new int[]{0, 80}) { c.runOnClient(mc -> Features.DUNGEON_MAP.background.set((double) v)); c.waitTicks(5); c.takeScreenshot("map-" + v); }
+            c.waitTicks(30); c.takeScreenshot("map-a-unnamed");
+            c.runOnClient(mc -> {
+                var p = (MapPeople) get(DungeonMapClient.class, "people"); var near = new HashMap<String, double[]>();
+                String[] n = {mc.player.getName().getString(), "Archie", "Bert", "Hilda", "Tony"}; for (int i = 0; i < 5; i++) near.put(n[i], a[i]);
+                p.update(List.of(a), near, List.of(n)); markers(mc, b);
+            });
+            c.waitTicks(30); c.takeScreenshot("map-b-moved");
+            c.runOnClient(mc -> {
+                var p = (MapPeople) get(DungeonMapClient.class, "people"); String[] n = {"Archie", "Bert", "Hilda", "Tony"};
+                for (int i = 0; i < 4; i++) { var q = p.of(n[i]); System.out.println("MAPCHECK " + n[i] + " " + Arrays.toString(q));
+                    if (q == null || Math.hypot(q[0] - b[i + 1][0], q[1] - b[i + 1][1]) > 0.05) throw new AssertionError(n[i]); }
+                if (mc.level.players().size() != 1) throw new AssertionError("players");
+            });
         }
     }
 }
