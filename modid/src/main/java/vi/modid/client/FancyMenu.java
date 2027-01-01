@@ -61,6 +61,13 @@ public abstract class FancyMenu {
     /** True while this screen is drawn by us, so the normal menu is not. */
     public static boolean hides(Object screen) { return open != null && screen == openScreen; }
 
+    /** Draws our version of this menu. False if it is not one of ours, so the normal one should be drawn. */
+    public static boolean drawInstead(Object screen, GuiGraphicsExtractor g, int mx, int my) {
+        if (!hides(screen)) return false;
+        open.draw(g, (AbstractContainerScreen<?>) screen, mx, my);
+        return true;
+    }
+
     private static void attach(Screen screen) {
         open = null;
         openScreen = null;
@@ -69,8 +76,10 @@ public abstract class FancyMenu {
             if (!f.handles(menu)) continue;
             open = f;
             openScreen = screen;
-            ScreenEvents.afterExtract(screen).register((s, g, mx, my, delta) -> { if (hides(s)) f.draw(g, menu, mx, my); });
-            ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> !hides(s) || f.click(menu, event));
+            boolean[] passed = {true}; // whether the last press reached the menu; its release has to go the same way
+            ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> passed[0] = !hides(s) || f.click(menu, event));
+            ScreenMouseEvents.allowMouseRelease(screen).register((s, event) -> passed[0]);
+            ScreenMouseEvents.allowMouseDrag(screen).register((s, event, dx, dy) -> passed[0]);
             return;
         }
     }

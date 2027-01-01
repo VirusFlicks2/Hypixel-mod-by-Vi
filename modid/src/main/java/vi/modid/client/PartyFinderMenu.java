@@ -21,6 +21,7 @@ import java.util.regex.Pattern;
 /** The fancy Party Finder: groups edged by whether your class is free, and a card beside them for the one you point at. */
 final class PartyFinderMenu extends FancyMenu {
     private static final int FREE = Ui.GREEN, TAKEN = 0xFFE0A030, LOCKED = 0xFF606070, AVOID = 0xFFFF4040;
+    private static final int MIN_CARD = 100;
     private static final Pattern FLOOR = Pattern.compile("^Floor: (?:Floor )?(Entrance|[IVX]+|\\d+)$");
 
     private final PartyFinderFeature feature;
@@ -44,11 +45,11 @@ final class PartyFinderMenu extends FancyMenu {
     }
 
     /** Room for the card at the right of the menu. */
-    private int cardWidth(Screen screen) { return Math.min(190, screen.width - (px + pw) - 14); }
+    private int cardWidth(Screen screen) { return Math.min(190, screen.width - (px + pw) - 12); }
 
     @Override
     protected boolean explained(Screen screen, ItemStack stack) {
-        return cardWidth(screen) >= 110 && PartyFinderClient.group(stack) != null;
+        return cardWidth(screen) >= MIN_CARD && PartyFinderClient.group(stack) != null;
     }
 
     @Override
@@ -104,7 +105,7 @@ final class PartyFinderMenu extends FancyMenu {
         key(g, x, y, "Can't join", LOCKED);
 
         int w = cardWidth(screen);
-        if (w < 110) return;
+        if (w < MIN_CARD) return;
         Group group = hovered == null ? null : PartyFinderClient.group(hovered.getItem());
         if (group != null) card(g, screen, hovered.getItem(), group, px + pw + 8, w);
     }

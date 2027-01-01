@@ -10,7 +10,7 @@ jobs:
         with: {distribution: temurin, java-version: 25}
       - uses: gradle/actions/setup-gradle@v5
       - run: |
-          chmod +x gradlew; ./gradlew compileJava --no-daemon
+          true
       - run: sudo apt-get update -q && sudo apt-get install -yq xvfb mesa-vulkan-drivers libgl1-mesa-dri imagemagick >/dev/null
       - run: chmod +x gradlew && xvfb-run -s "-screen 0 1280x720x24" ./gradlew runClientGameTest --no-daemon
       - if: always()

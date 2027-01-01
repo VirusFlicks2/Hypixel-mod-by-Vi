@@ -15,7 +15,7 @@ import vi.modid.client.PetWheelPassThrough;
 public class PetWheelHideMenuMixin {
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
 	private void modbyvi$hideBehindWheel(GuiGraphicsExtractor g, int mx, int my, float delta, CallbackInfo ci) {
-		if (PetWheelPassThrough.hides(this) || FancyMenu.hides(this)) ci.cancel();
+		if (PetWheelPassThrough.hides(this) || FancyMenu.drawInstead(this, g, mx, my)) ci.cancel();
 	}
 
 	@Inject(method = "extractTooltip", at = @At("HEAD"), cancellable = true)

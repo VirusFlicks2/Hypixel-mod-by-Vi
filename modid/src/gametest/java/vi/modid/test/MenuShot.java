@@ -55,7 +55,7 @@ public class MenuShot implements FabricClientGameTest {
                     for (String[] q : who) { var m = k.newInstance(q[0]); m.cls = q[1]; m.level = q[2]; m.dead = q[0].equals("Hilda"); DungeonRun.party.put(q[0], m); }
                 } catch (Exception e) { throw new RuntimeException(e); }
             });
-            scale(2);
+            c.runOnClient(mc -> mc.getWindow().setWindowed(1280, 720)); c.waitTicks(10); scale(2);
             var leap = new HashMap<Integer, ItemStack>(); int i = 11;
             for (String n : new String[]{"[MVP+] Archie", "Bert_The_Berserk", "Hilda", "Tony"}) leap.put(i++, item(Items.PLAYER_HEAD, n, "Click to teleport!"));
             open(w, "Spirit Leap", 4, leap);
@@ -82,7 +82,7 @@ public class MenuShot implements FabricClientGameTest {
             open(w, "Party Finder", 6, pf);
             mouse(8 + 18 + 8, 18 + 18 + 8); c.takeScreenshot("menu-pf-free"); click("group", 10);
             mouse(8 + 54 + 8, 18 + 18 + 8); c.takeScreenshot("menu-pf-avoid");
-            mouse(8 + 18 + 8, 18 + 90 + 8); c.takeScreenshot("menu-pf-button"); click("refresh", 46);
+            mouse(8 + 18 + 8, 18 + 90 + 8); c.takeScreenshot("menu-pf-button"); click("refresh", 46); scale(3); mouse(8 + 18 + 8, 18 + 18 + 8); c.takeScreenshot("menu-pf-big"); scale(2);
             mouse(20, 150); click("hidden inventory pf");
             if (!bad.isEmpty()) throw new AssertionError(bad);
         }
