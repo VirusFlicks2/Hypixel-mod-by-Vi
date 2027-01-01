@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.47.0",
+    "title": "Best chest at Croesus",
+    "lines": [
+      "When you open a run at Croesus, the most profitable chest now has a green box around it. Opening costs and the Dungeon Chest Key are counted, and chests you already opened are skipped.",
+      "No chest is marked if they would all lose coins.",
+      "Hover a chest to see its profit. It is part of Reward Chest Value, under Dungeons > Loot, where you can turn the box off."
+    ]
+  },
+  {
     "version": "0.46.2",
     "title": "Dungeon Map: background and teammates",
     "lines": [

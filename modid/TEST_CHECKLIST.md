@@ -22,6 +22,7 @@
 - Dungeon Map: teammates far away stay on the map in the right place and class colour. [dungeon] map people
 - Dungeon panels: check they show on every floor, and check the score estimate. [dungeon]
 - Reward Chest Value: open chests with books, shards and essence. [dungeon] reward chest
+- Croesus: open a run, check the green box is on the chest with the most profit, before and after opening one. [dungeon] croesus chests
 - RNG Meter: open its menu, finish a run, check the last floor shows. [DungeonsRngMeter]
 - Run Splits: check times. Join one run late and check no best time is saved. [dungeon]
 - Party Finder Helper and Spirit Leap Helper: hover groups and open the leap menu. [dungeon]
