@@ -24,7 +24,7 @@ public class KuudraBuildFeature extends Feature {
     public final Setting.Bool team = add(new Setting.Bool("team", "Highlight Teammates You Can See", true));
     public final Setting.Bool freshGlow = add(new Setting.Bool("fresh_glow", "Highlight Fresh Teammates In Green", true));
     private final Setting.Group layout = add(new Setting.Group("layout", "Panel Position & Size"));
-    public final Setting.Slider x = inLayout(new Setting.Slider("x", "Panel X (%)", 80, 0, 100, 1));
+    public final Setting.Slider x = inLayout(new Setting.Slider("x", "Panel X (%)", 72, 0, 100, 1));
     public final Setting.Slider y = inLayout(new Setting.Slider("y", "Panel Y (%)", 45, 0, 100, 1));
     public final Setting.Slider scale = inLayout(new Setting.Slider("scale", "Panel Size", 1.0, 0.5, 3.0, 0.1));
     public final Setting.Bool debug = add(new Setting.Bool("debug", "Log Kuudra Build (debug)", false));

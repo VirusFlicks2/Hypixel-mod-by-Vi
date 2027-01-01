@@ -96,7 +96,15 @@ public class KuudraShot implements FabricClientGameTest {
             System.out.println("KUUDRACHECK pearl landed " + Arrays.toString(landed) + " want -110 78 -106");
             if (Math.hypot(landed[0] + 110, landed[2] + 106) > 1.6) bad.append("\npearl landed " + Arrays.toString(landed));
             chat("Party > [MVP+] Someone: missing square");
-            at(-113.5, 78, -76, -135, 84, -92); c.takeScreenshot("kuudra-4-from-slash");
+            at(-113.5, 78, -76, -135, 84, -92);
+            c.runOnClient(mc -> { try {
+                var f = Features.KUUDRA_PEARLS.getClass().getDeclaredField("shots"); f.setAccessible(true); var all = (List<?>) f.get(Features.KUUDRA_PEARLS);
+                System.out.println("KUUDRACHECK slash " + all);
+                var am = all.get(all.size() - 1).getClass().getDeclaredMethod("aim"); am.setAccessible(true); var a = am.invoke(all.get(all.size() - 1)); double[] d = new double[3]; int i = 0;
+                for (String n : new String[]{"x", "y", "z"}) { var m = a.getClass().getDeclaredMethod(n); m.setAccessible(true); d[i++] = (double) m.invoke(a); }
+                mc.player.setYRot((float) Math.toDegrees(Math.atan2(-d[0], d[2]))); mc.player.setXRot((float) -Math.toDegrees(Math.asin(d[1])));
+            } catch (Exception e) { throw new RuntimeException(e); } });
+            title("title", "[||||||||||||||||||||] 10%"); c.waitTicks(5); c.takeScreenshot("kuudra-4-from-slash"); title("title", " ");
             at(-102, 84, -125, -102, 78, -106); c.takeScreenshot("kuudra-5-piles");
             // ---- build
             cmd("kill @e[type=giant]"); cmd("kill @e[tag=sup]");

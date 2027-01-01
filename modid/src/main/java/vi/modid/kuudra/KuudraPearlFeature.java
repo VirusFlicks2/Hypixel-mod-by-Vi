@@ -127,8 +127,9 @@ public class KuudraPearlFeature extends Feature {
             ring(f, at, side, up, RING * size.get(), color);
             f.solidBox(AABB.ofSize(at, 0.04, 0.04, 0.04), color);
             double off = RING * size.get();
-            if (!time.isEmpty()) f.label(time, at.add(up.scale(off + 0.5)), 2f, color);
-            if (names.get()) f.label(s.blocked ? s.to.label() + " (giant in the way)" : s.to.label(), at.add(up.scale(-off - 0.06)), 1.2f, color);
+            // the time goes below the ring: Hypixel's pickup title covers what is above the crosshair
+            if (!time.isEmpty()) f.label(time, at.add(up.scale(-off - 0.06)), 2f, color);
+            if (names.get()) f.label(s.blocked ? s.to.label() + " (giant in the way)" : s.to.label(), at.add(up.scale(off + 0.35)), 1.2f, color);
         }
     }
 
