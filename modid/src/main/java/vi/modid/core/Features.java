@@ -129,6 +129,8 @@ public final class Features {
     public static DungeonWaypointsFeature DUNGEON_WAYPOINTS;
     public static PuzzleSolversFeature PUZZLE_SOLVERS;
     public static DungeonAlertsFeature DUNGEON_ALERTS;
+    public static BloodCampFeature BLOOD_CAMP;
+    public static LividFinderFeature LIVID_FINDER;
     public static DeathSaveFeature DEATH_SAVE;
     public static DeathTrackerFeature DEATH_TRACKER;
     public static PartyFinderFeature PARTY_FINDER;
@@ -147,13 +149,18 @@ public final class Features {
     public static vi.modid.kuudra.KuudraProfitFeature KUUDRA_PROFIT;
     public static vi.modid.kuudra.KuudraPearlFeature KUUDRA_PEARLS;
     public static vi.modid.kuudra.KuudraSuppliesFeature KUUDRA_SUPPLIES;
+    public static vi.modid.kuudra.KuudraEtherwarpFeature KUUDRA_ETHERWARP;
     public static vi.modid.kuudra.KuudraBuildFeature KUUDRA_BUILD;
     public static vi.modid.kuudra.KuudraStunFeature KUUDRA_STUN;
     public static vi.modid.kuudra.KuudraBossFeature KUUDRA_BOSS;
+    public static vi.modid.kuudra.KuudraBackboneFeature KUUDRA_BACKBONE;
     public static vi.modid.kuudra.KuudraChestsFeature KUUDRA_CHESTS;
     public static vi.modid.combat.LoadoutKeysFeature LOADOUT_KEYS;
     public static vi.modid.farming.VisitorsFeature VISITORS;
     public static vi.modid.farming.CropFeverFeature CROP_FEVER;
+    public static vi.modid.farming.JacobContestFeature JACOB_CONTEST;
+    public static vi.modid.farming.CropMilestonesFeature CROP_MILESTONES;
+    public static vi.modid.farming.ComposterFeature COMPOSTER;
     public static vi.modid.greenhouse.GreenhouseFeature GREENHOUSE;
     public static vi.modid.greenhouse.GreenhousePanelFeature GREENHOUSE_PANEL;
     public static vi.modid.mining.GlaciteFeature GLACITE;
@@ -179,9 +186,9 @@ public final class Features {
         OTHER_MODS = FeatureRegistry.register(new vi.modid.compat.OtherModsFeature());
         OTHER_MODS.settingsOnly();
 
-        FeatureRegistry.register(new Feature("crop_milestone_hud", "Crop Milestone HUD",
-                "(placeholder) Shows progress to your next crop milestone.", Category.FARMING))
-                .add(new Setting.Slider("scale", "HUD Scale", 1.0, 0.5, 2.0, 0.1));
+        JACOB_CONTEST = FeatureRegistry.register(new vi.modid.farming.JacobContestFeature());
+        CROP_MILESTONES = FeatureRegistry.register(new vi.modid.farming.CropMilestonesFeature());
+        COMPOSTER = FeatureRegistry.register(new vi.modid.farming.ComposterFeature());
 
         PEST_ALERT = FeatureRegistry.register(new PestAlertFeature());
         PEST_SWAP = FeatureRegistry.register(new PestSwapFeature());
@@ -245,9 +252,11 @@ public final class Features {
 
         KUUDRA_PEARLS = FeatureRegistry.register(new vi.modid.kuudra.KuudraPearlFeature());
         KUUDRA_SUPPLIES = FeatureRegistry.register(new vi.modid.kuudra.KuudraSuppliesFeature());
+        KUUDRA_ETHERWARP = FeatureRegistry.register(new vi.modid.kuudra.KuudraEtherwarpFeature());
         KUUDRA_BUILD = FeatureRegistry.register(new vi.modid.kuudra.KuudraBuildFeature());
         KUUDRA_STUN = FeatureRegistry.register(new vi.modid.kuudra.KuudraStunFeature());
         KUUDRA_BOSS = FeatureRegistry.register(new vi.modid.kuudra.KuudraBossFeature());
+        KUUDRA_BACKBONE = FeatureRegistry.register(new vi.modid.kuudra.KuudraBackboneFeature());
         KUUDRA_CHESTS = FeatureRegistry.register(new vi.modid.kuudra.KuudraChestsFeature());
         KUUDRA_RUN = FeatureRegistry.register(new vi.modid.kuudra.KuudraRunFeature());
         KUUDRA_PROFIT = FeatureRegistry.register(new vi.modid.kuudra.KuudraProfitFeature());
@@ -258,6 +267,8 @@ public final class Features {
         DUNGEON_WAYPOINTS = FeatureRegistry.register(new DungeonWaypointsFeature());
         PUZZLE_SOLVERS = FeatureRegistry.register(new PuzzleSolversFeature(vi.modid.client.puzzles.PuzzleSolversClient::reset));
         DUNGEON_ALERTS = FeatureRegistry.register(new DungeonAlertsFeature());
+        BLOOD_CAMP = FeatureRegistry.register(new BloodCampFeature());
+        LIVID_FINDER = FeatureRegistry.register(new LividFinderFeature());
         DEATH_TRACKER = FeatureRegistry.register(new DeathTrackerFeature());
         DEATH_SAVE = FeatureRegistry.register(new DeathSaveFeature());
         PARTY_FINDER = FeatureRegistry.register(new PartyFinderFeature());

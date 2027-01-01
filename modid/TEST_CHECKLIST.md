@@ -15,6 +15,8 @@
 - Kuudra Build: progress, helpers, your Fresh timer, pile colours, teammates outlined only when in sight. [kuudra build] [kuudra fight]
 - Kuudra Stun: take the cannon, check the eaten timer, the pod and the DPS blocks. [kuudra fight]
 - Kuudra Boss: health, side, Rend damage in chat, and JUMP! only when a tentacle is about to hit you. [kuudra boss] [kuudra fight]
+- Kuudra Etherwarp Spots: throw your pearl to the pile, aim at a mark while it flies, Etherwarp as soon as you land. Check that you end up on the right block. [kuudra ether]
+- Kuudra Backbone Alert: throw the Bonemerang at the boss. Is REND NOW! early or late? [kuudra backbone]
 - Kuudra Chests: open Vesuvius (every page), then do a run and open its chests. The count should follow. Check the chest value. [kuudra count]
 - Loadout Keys: in the Loadouts and Armor Sets menus press 1 to 9 and the arrow keys. [loadout keys]
 - Quiver Warning: hold a bow and compare the arrow count with the item in slot 9. [quiver]
@@ -37,6 +39,8 @@
 - Party Finder Helper and Spirit Leap Helper: point at groups and open the leap menu, and check names, classes, floors and edge colours in the fancy menus. Select another class and check the Party Finder colours follow it. [dungeon]
 - Secret Chime (off by default) and the reroll and Kismet counter on the chest panel. [dungeon]
 - Puzzle Solvers (off by default, turn off Odin's and Skyblocker's first): in each puzzle room, check the marks are on the right blocks and the solution works. [dungeon] puzzle
+- Livid Finder (off by default, turn off the other mods' first): on F5 or M5, check the boxed Livid is the one that takes damage, and that the timer ends when it can be hurt. [dungeon] livid
+- Blood Camp Timer (off by default, turn off the other mods' first): check the Watcher moves when the timer ends, and that mobs appear in the boxes when their countdown ends. [dungeon] blood
 - Death-Save Timers: get saved by a mask or Phoenix. [dungeon]
 - Crystal Path Lines and Jungle Crystal Cheese: route, warp hint and waypoints. [crystal route] [crystal hollows] [jungle cheese]
 - Cookie & God Potion Timers: check both times against the tab list, open the SkyBlock Menu and /effects (filter on God Potion Effects), eat a cookie, drink a potion, visit your island. [buffs]
@@ -46,6 +50,9 @@
 - Greenhouse Panel: right-click plants with the Plant Diagnostics Tool, again after the next growth. Check the times, water and alerts. [greenhouse]
 
 # 4. Wording not confirmed yet
+- Jacob's Contest: be in the Garden before and during a contest. Check the crops, the ★ crop, your count, pace and medal. Open the Calendar and click a month, then check later contests show. [jacob]
+- Crop Milestones: type /cropmilestones, compare a few crops with the menu, farm a minute, then compare again. [crop milestones]
+- Composter: open Composter Upgrades, then compare the panel with the tab list. Check the time it is empty, and that the alert shows outside the Garden. [composter]
 - Shard Planner: open /huntingbox and /am, syphon a shard, catch one. [shard menu] [shard syphon] [shard chat]
 - Chocolate Shop Shards: hover and buy a rabbit shard. [chocolate shop]
 - Hook & Bobber Timer: cast a few times and watch the countdown. [hook timer]

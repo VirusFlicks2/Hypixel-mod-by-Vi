@@ -14,6 +14,41 @@
     ]
   },
   {
+    "version": "0.55.0",
+    "title": "Garden: contests, crop milestones and composter",
+    "lines": [
+      "New under Farming, all off until you turn them on: Jacob's Contest, Crop Milestones and Composter.",
+      "Jacob's Contest: when the next farming contests are and which crops they have, with an alert before one starts. You can pick the crops you want to hear about.",
+      "During a contest it shows how many crops you have, where you end up at this pace, and your best so far.",
+      "Open the Calendar and click through the months once to fill in the crops of later contests.",
+      "Crop Milestones: progress on the crop you farm, crops per hour and the time until the next milestone. It keeps counting past 46.",
+      "Type /cropmilestones once so it starts from the exact numbers. Your tool needs Cultivating for it to count while you farm.",
+      "Composter: what is in it and when it runs out, with an alert before it does, also when you are not in the Garden.",
+      "Open Composter Upgrades once so it knows how fast yours is.",
+      "Everything is kept apart for each SkyBlock profile.",
+      "If SkyHanni shows the same things, turn off one of the two, or you will see both."
+    ]
+  },
+  {
+    "version": "0.54.0",
+    "title": "Livid Finder and Blood Camp Timer",
+    "lines": [
+      "New: Livid Finder, under Dungeons > Boss. On floor 5 it puts a box around the real Livid, says its name and colour, and counts down until it can be hurt. Off until you turn it on.",
+      "New: Blood Camp Timer, under Dungeons > Run. It counts down to when the Watcher moves, and marks where each blood mob will appear and when. Off until you turn it on.",
+      "Both only draw, and their marks hide behind blocks.",
+      "If SkyHanni, Odin, Skyblocker or Devonian shows the same things, turn off one of the two, or you will see both."
+    ]
+  },
+  {
+    "version": "0.53.0",
+    "title": "Kuudra Etherwarp spots and Backbone alert",
+    "lines": [
+      "New under Combat > Kuudra, both off until you turn them on.",
+      "Kuudra Etherwarp Spots: while your pearl flies to the pile, marks show where to look to Etherwarp to the next crate, so you can aim before you land. Your next crate is green.",
+      "Kuudra Backbone Alert: a bar fills after you throw your Bonemerang, then it says REND NOW! when it hits Kuudra's back. You can make it earlier or later."
+    ]
+  },
+  {
     "version": "0.52.0",
     "title": "Kuudra fight helpers",
     "lines": [

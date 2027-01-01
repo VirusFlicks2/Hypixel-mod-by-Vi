@@ -141,7 +141,7 @@ public class KuudraPearlFeature extends Feature {
         f.blockBox(b.x(), b.y(), b.z(), color, 3);
     }
 
-    private static void ring(WorldRender.Frame f, Vec3 middle, Vec3 side, Vec3 up, double r, int color) {
+    static void ring(WorldRender.Frame f, Vec3 middle, Vec3 side, Vec3 up, double r, int color) {
         List<Vec3> points = new ArrayList<>();
         for (int i = 0; i <= 32; i++) {
             double a = Math.PI * 2 * i / 32;

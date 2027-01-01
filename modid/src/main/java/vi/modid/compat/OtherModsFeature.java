@@ -38,7 +38,8 @@ public class OtherModsFeature extends Feature {
                     "Fishing, Mining, Slayer: hide its profit trackers where ours does the same (clutter)",
                     "Mining, Crystal Hollows: turn off Powder Chest Timer, Metal Detector Solver, Nucleus Tracker, Golden Goblin Highlight and Area Walls (we have them)",
                     "Inventory, Auctions: turn off Copy Underbid Price if Auction Listing Price is on (both fill your clipboard)",
-                    "Garden: Visitor and Pest panels overlap ours; keep only one"}),
+                    "Dungeons: turn off Livid Finder and Blood Camp Timer if ours are on",
+                    "Garden: Visitor and Pest panels, Crop Milestones, Next Jacob's Contest and the Composter display overlap ours; keep only one"}),
             new Advice("skyblocker", "Skyblocker", "config/skyblocker.json", new String[]{
                     "Chat: turn off options that hide ability / cooldown messages or mana use (Ability Cooldowns reads them)",
                     "Item Tooltip: turn off Bazaar / Lowest BIN price lines if Price Tooltip is on (shown twice)",
@@ -46,10 +47,12 @@ public class OtherModsFeature extends Feature {
                     "Mining: turn off the Crystal Hollows Map, Wishing Compass Solver, Treasure Chest Highlighter, Powder Mining Tracker and Metal Detector Helper (we have them)",
                     "Helpers: turn off Copy Underbid Price if Auction Listing Price is on (both fill your clipboard)",
                     "Dungeons, Puzzle Solvers: if ours is on, turn off the ones we have. Keep Trivia and Teleport Maze on, ours has no answers for those",
+                    "Dungeons: turn off Blood Camp Helper and the Livid glow and box if ours are on. Its Livid Color Text writes in party chat",
                     "Slayer, Dungeons, Fishing: hide panels that duplicate ours"}),
             new Advice("odin", "Odin", "config/odin/", new String[]{
                     "Chat Commands / party auto-replies: OFF (auto party chat is against your rules)",
                     "Puzzle Solvers: if ours is on, turn off the ones we have. Keep Quiz and TP Maze on, ours has no answers for those",
+                    "Livid Solver, Blood Camp: turn them off if ours are on",
                     "Splits, Party Finder, Leap overlays: keep one set (ours or Odin's)"}),
             new Advice("skyocean", "SkyOcean", "config/skyocean/", new String[]{
                     "Chat cleanup: turn off hiding [Sacks] and RARE DROP lines",
@@ -60,12 +63,13 @@ public class OtherModsFeature extends Feature {
             new Advice("enhancedchat", "Enhanced Chat", "config/", new String[]{
                     "Stacking repeated lines is fine (we read lines before it), but turn off any filter that hides [Sacks] or drop lines"}),
             new Advice("devonian", "Devonian", "config/devonian/", new String[]{
-                    "Chat filters: keep [Sacks], RARE DROP, slayer and fishing catch lines visible"}),
+                    "Chat filters: keep [Sacks], RARE DROP, slayer and fishing catch lines visible",
+                    "Livid Solver: turn it off if our Livid Finder is on"}),
             new Advice("feesh", "Feesh", "config/feesh/", new String[]{
                     "Compact catch messages: OFF (our fishing tracker reads the catch lines)"}),
             new Advice("iq", "IQ Addons", "config/", new String[]{
-                    "Kuudra: if our helpers are on, turn off the same ones there (pearl, supply, pile, build, stun and DPS waypoints, eaten timer, health, distance, Rend, chest counter, fresh and team highlights)",
-                    "Kuudra: keep its Etherwarp Waypoints and Backbone Alert on if you use them, ours has neither. Its Custom Supply Message can hide our supply count",
+                    "Kuudra: if our helpers are on, turn off the same ones there (pearl, supply, pile, etherwarp, build, stun and DPS waypoints, eaten timer, health, distance, Rend, Backbone Alert, chest counter, fresh and team highlights)",
+                    "Kuudra: its Custom Supply Message can hide our supply count",
                     "Wardrobe and loadout keys, arrow tracker: turn one set off"}),
             new Advice("hypixel", "Hypixel Mod API", "", new String[]{
                     "Keep it: Party Glow uses it"}));
