@@ -262,7 +262,7 @@ public final class KuudraFight {
     // ---- drawing ----
 
     /** A label that stays readable from far away. */
-    static void label(WorldRender.Frame f, String text, Vec3 at, int argb) {
+    public static void label(WorldRender.Frame f, String text, Vec3 at, int argb) {
         f.label(text, at, (float) Math.max(1, Math.min(6, f.cameraPos().distanceTo(at) / 12)), argb);
     }
 
@@ -277,7 +277,7 @@ public final class KuudraFight {
     }
 
     /** One line of big text, for a panel in the middle of the screen. */
-    static HudWidget.Content bigText(String text, int argb) {
+    public static HudWidget.Content bigText(String text, int argb) {
         Font font = Minecraft.getInstance().font;
         int w = font.width(text) + 4;
         return new HudWidget.Content() {
