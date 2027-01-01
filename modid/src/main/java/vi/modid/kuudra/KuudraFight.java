@@ -78,12 +78,14 @@ public final class KuudraFight {
 
     static boolean debug() {
         return Features.KUUDRA_PEARLS.debug.get() || Features.KUUDRA_SUPPLIES.debug.get() || Features.KUUDRA_BUILD.debug.get()
-                || Features.KUUDRA_STUN.debug.get() || Features.KUUDRA_BOSS.debug.get();
+                || Features.KUUDRA_STUN.debug.get() || Features.KUUDRA_BOSS.debug.get()
+                || Features.KUUDRA_ETHERWARP.debug.get() || Features.KUUDRA_BACKBONE.debug.get();
     }
 
     static boolean anyOn() {
         return Features.KUUDRA_PEARLS.isEnabled() || Features.KUUDRA_SUPPLIES.isEnabled() || Features.KUUDRA_BUILD.isEnabled()
-                || Features.KUUDRA_STUN.isEnabled() || Features.KUUDRA_BOSS.isEnabled();
+                || Features.KUUDRA_STUN.isEnabled() || Features.KUUDRA_BOSS.isEnabled()
+                || Features.KUUDRA_ETHERWARP.isEnabled() || Features.KUUDRA_BACKBONE.isEnabled();
     }
 
     /** In Kuudra's Hollow with at least one helper on. */

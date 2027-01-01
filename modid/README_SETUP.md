@@ -736,6 +736,10 @@ only draws or warns: no clicks, no party messages. Each is its own switch under 
   (only while in your line of sight).
 - **Kuudra Stun & DPS Spots**, **Kuudra Boss**, **Kuudra Chests**: see the settings. The chest count is saved per profile in
   `skyhub_kuudra_chests.json` and is set right when you open every page of Vesuvius or Croesus.
+- **Kuudra Etherwarp Spots** (0.53.0): from X, Slash, Equals or Triangle, once your pearl is seen to land on your pile. The marks
+  are placed for where you will land, so aim first and warp after the landing. They go after 6 seconds or when you have warped.
+- **Kuudra Backbone Alert** (0.53.0): 20 server ticks after the throw, or sooner if the bone is seen behind Kuudra. "Say It
+  Earlier" moves the timer.
 - Kuudra Run has a Pace line. Loadout Keys (Combat) makes one click per key press. Quiver Warning has an arrow count.
 - Debug: `[kuudra fight]`, `[kuudra supplies]`, `[kuudra build]`, `[kuudra boss]`, `[kuudra count]`, `[loadout keys]`, `[quiver]`.
   Not yet tested in real runs.
