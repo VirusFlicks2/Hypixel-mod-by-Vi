@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.61.0",
+    "title": "A compact tab list",
+    "lines": [
+      "New: Compact Tab List, under Misc. In SkyBlock the tab list is now packed into short columns: players, then each section, then your effects, cookie and upgrades. It is on from the start.",
+      "The empty second player column, blank space and adverts are gone.",
+      "If Hypixel cuts a section off at the end, it says so. Use /widget to choose which sections Hypixel sends.",
+      "You can change its size, or hide the players or the effects."
+    ]
+  },
+  {
     "version": "0.60.1",
     "title": "No Etherwarp in rooms that block it",
     "lines": [

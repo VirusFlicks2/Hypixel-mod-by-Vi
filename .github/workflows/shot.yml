@@ -1,7 +1,7 @@
 name: Shot
 on: {push: {branches: [claude/project-thread-wvfxer]}}
 jobs:
-  src:
+  shot:
     runs-on: ubuntu-latest
     defaults: {run: {working-directory: modid}}
     steps:
@@ -9,10 +9,8 @@ jobs:
       - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: 25}
       - uses: gradle/actions/setup-gradle@v5
-      - run: |
-          chmod +x gradlew && ./gradlew compileJava --no-daemon -q
-          J=$(find ~/.gradle .gradle -name 'minecraft-*.jar' -size +5M | head -5); echo "$J"
-          mkdir -p /tmp/c && for j in $J; do (cd /tmp/c && unzip -qo $j 'net/minecraft/client/gui/components/PlayerTabOverlay*' 'net/minecraft/client/gui/components/PlayerFaceExtractor*' 'net/minecraft/client/gui/Hud.class' || true); done
-          curl -sLo /tmp/v.jar https://repo1.maven.org/maven2/org/vineflower/vineflower/1.11.1/vineflower-1.11.1.jar
-          mkdir -p /tmp/o && java -jar /tmp/v.jar -log=ERROR /tmp/c /tmp/o
-          find /tmp/o -name '*.java' ; cat $(find /tmp/o -name 'PlayerTab*.java' -o -name 'PlayerFace*.java'); grep -n -i "tablist" -B3 -A12 $(find /tmp/o -name 'Hud.java')
+      - run: sudo apt-get update -q && sudo apt-get install -yq xvfb mesa-vulkan-drivers libgl1-mesa-dri imagemagick >/dev/null
+      - run: chmod +x gradlew && xvfb-run -s "-screen 0 1480x760x24" ./gradlew runClientGameTest --no-daemon
+      - if: always()
+        run: |
+          for f in $(find . -path '*screenshots*' -name '*tab-*.png'); do convert $f -quality 88 /tmp/o.jpg; echo "BEGIN $(basename $f .png)"; base64 -w 200 /tmp/o.jpg; echo END; done
