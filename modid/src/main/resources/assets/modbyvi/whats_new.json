@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.68.0",
+    "title": "Fairer Dungeon Profit per hour",
+    "lines": [
+      "Dungeon Profit's time now only runs inside a dungeon, or in the Dungeon Hub once you have finished the first run of the session. Everywhere else it pauses.",
+      "Reset Session makes the hub wait for a first run again.",
+      "Runs and chests still count as before, also at Croesus."
+    ]
+  },
+  {
     "version": "0.67.1",
     "title": "No more alerts in the lobby",
     "lines": [

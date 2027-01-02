@@ -644,6 +644,7 @@ list, sidebar and menus, and only draw panels, tooltips and alerts. Nothing clic
 - **Dungeon Profit** (Loot): runs, chests opened, loot, chest and Kismet Feather cost, profit per hour and per floor.
   A chest counts when the "CHEST REWARDS" chat line appears. Saved in `config/skyhub_dungeon_profit.json`; turn on
   "Log Dungeon Profit" if a chest is not counted.
+  Time only runs in a dungeon, or in the Dungeon Hub once a run was finished in the current Session. The same debug switch logs when the time pauses and why.
 
 **Dungeon Waypoints (beta, Map)**
 
