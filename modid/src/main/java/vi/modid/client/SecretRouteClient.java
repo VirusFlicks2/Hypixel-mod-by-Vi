@@ -88,7 +88,10 @@ public final class SecretRouteClient {
         List<OdinWaypoint> list = feature.in(now.name());
         if (!now.equals(room) || list != source) enter(now, list);
         inRoom++;
-        if (++ticks % 20 == 0 || inRoom == 1) state = DungeonMapClient.stateHere(mc);
+        if (++ticks % 20 == 0 || inRoom == 1) {
+            DungeonMapScanner.State s = DungeonMapClient.stateHere(mc);
+            if (s != null) state = s; // the map can be gone for a moment
+        }
         if (!wanted()) { plan = null; return; }
         look(mc);
         int n = route.size();
@@ -217,7 +220,7 @@ public final class SecretRouteClient {
         if (!f.titles.get()) return;
         double far = cam.distanceTo(to);
         String what = route.isSpot(next) ? nextSeen && f.canWarp.get() && cam.distanceTo(to) <= f.warpRange.get() ? "Etherwarp here" : "Go here" : "Next secret";
-        frame.label(what, to.add(0, route.isSpot(next) ? 0.9 : 1.2, 0), (float) (f.titleSize.get() * Math.max(1, far / 14)), COLOR);
+        frame.label(what, to.add(0, route.isSpot(next) ? 0.9 : 1.2, 0), (float) (f.titleSize.get() * 1.8 * Math.max(1, far / 14)), COLOR);
     }
 
     /** For the log and for checks: the stops to the next secret and the order of the secrets left. */
