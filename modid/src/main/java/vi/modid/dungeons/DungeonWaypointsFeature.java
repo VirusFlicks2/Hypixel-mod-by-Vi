@@ -32,6 +32,10 @@ public class DungeonWaypointsFeature extends DungeonFeature {
 
     public final Setting.Action importClip = add(new Setting.Action("import", "Import Odin Waypoints From Clipboard", "Import", this::importFromClipboard));
     public final Setting.Bool hideTaken = add(new Setting.Bool("hide_taken", "Hide A Secret Once It's Taken", true));
+    public final Setting.Bool route = add(new Setting.Bool("route", "Best Route To The Secrets Left", true));
+    public final Setting.Bool routeCleared = add(new Setting.Bool("route_cleared", "Route: Only Once The Room Is Cleared", true));
+    public final Setting.Bool routeOnly = add(new Setting.Bool("route_only", "Route: Hide Waypoints It Doesn't Need", true));
+    public final Setting.Bool canWarp = add(new Setting.Bool("route_etherwarp", "Route: I Can Etherwarp", true));
     public final Setting.Bool titles = add(new Setting.Bool("titles", "Show Waypoint Names", true));
     public final Setting.Slider titleSize = add(new Setting.Slider("title_size", "Name Size", 1.0, 0.5, 3.0, 0.1));
     public final Setting.Slider width = add(new Setting.Slider("width", "Line Width", 2, 1, 6, 1));
@@ -45,7 +49,8 @@ public class DungeonWaypointsFeature extends DungeonFeature {
         super("dungeon_waypoints", "Dungeon Waypoints (beta)",
                 "Shows a route's waypoints in the dungeon room you are in. One route is built in. To use your own, open your "
                         + "Odin waypoint text, select all, copy, then press Import. Walls hide them, so you see a waypoint once it is in view. Importing "
-                        + "again replaces the list. /vidwp import does the same.", "Map");
+                        + "again replaces the list. /vidwp import does the same. In a cleared room a blue line leads to the secrets you still need, "
+                        + "in the quickest order from where you stand.", "Map");
         Map<String, List<OdinWaypoint>> saved = SafeFiles.readJson(file, GSON, new TypeToken<Map<String, List<OdinWaypoint>>>() {}.getType(), LOGGER);
         if (saved != null) {
             // an empty entry (hand edited file) would crash the drawing
