@@ -114,7 +114,7 @@ public final class StarredMobsClient {
     private static boolean isRealPlayer(Entity e) { return e instanceof Player p && p.getUUID().version() == 4; }
 
     /** True if its head, middle or feet can be seen. The vanilla outline would otherwise show through walls. */
-    private static boolean inView(Minecraft mc, LivingEntity e) {
+    static boolean inView(Minecraft mc, LivingEntity e) {
         Vec3 eye = mc.player.getEyePosition();
         for (double part : new double[]{0.9, 0.5, 0.1}) {
             Vec3 spot = e.position().add(0, e.getBbHeight() * part, 0);

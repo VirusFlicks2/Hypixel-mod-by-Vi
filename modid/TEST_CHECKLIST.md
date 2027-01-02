@@ -41,6 +41,7 @@
 - Secret Chime (off by default) and the reroll and Kismet counter on the chest panel. [dungeon]
 - Puzzle Solvers (off by default, turn off Odin's and Skyblocker's first): in each puzzle room, check the marks are on the right blocks and the solution works. In Teleport Maze, check the line goes to a pad that helps. [dungeon] puzzle
 - Starred Mob Highlight: in a few rooms, check every mob with a star glows, mobs without one do not, minibosses are pink, nothing glows through a wall, and the room is cleared when the last glowing mob dies. [dungeon] mob tag
+- Secret Bats: in a room with a bat secret, check the orange beacon, that the bat glows only in view, that other bats do not glow, and that the beacon goes when it dies. [dungeon] bat
 - Livid Finder (off by default, turn off the other mods' first): on F5 or M5, check the boxed Livid is the one that takes damage, and that the timer ends when it can be hurt. [dungeon] livid
 - Blood Camp Timer (off by default, turn off the other mods' first): check the Watcher moves when the timer ends, and that mobs appear in the boxes when their countdown ends. [dungeon] blood
 - Death-Save Timers: get saved by a mask or Phoenix. [dungeon]

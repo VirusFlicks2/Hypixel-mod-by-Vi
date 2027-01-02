@@ -101,6 +101,7 @@ public final class SecretsTaken {
         if (!id.equals(SoundEvents.BAT_DEATH.location()) && !id.equals(SoundEvents.BAT_HURT.location())) return;
         long now = System.currentTimeMillis();
         if (now - lastBatAt < 500) return; // hurt and death of the same bat
+        SecretBatsClient.died(new Vec3(p.getX(), p.getY(), p.getZ()));
         Key bat = nearest(p.getX(), p.getY(), p.getZ(), NAMED_BAT_REACH, w -> !clickable(w) && w.title() != null && w.title().toLowerCase(Locale.ROOT).contains("bat"));
         if (bat == null) bat = nearest(p.getX(), p.getY(), p.getZ(), BAT_REACH, w -> !clickable(w));
         if (bat != null) lastBatAt = now;

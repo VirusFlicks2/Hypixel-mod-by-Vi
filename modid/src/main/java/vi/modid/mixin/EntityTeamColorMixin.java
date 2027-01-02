@@ -6,12 +6,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vi.modid.client.DianaHighlightClient;
+import vi.modid.client.SecretBatsClient;
 import vi.modid.client.StarredMobsClient;
 import vi.modid.core.Features;
 import vi.modid.kuudra.KuudraFight;
 import vi.modid.party.PartyGlowClient;
 
-/** Party Glow, Diana Mob Highlight, Kuudra teammates, Starred Mob Highlight and Golden Goblin Highlight: the outline colour comes from getTeamColor(). */
+/** Party Glow, Diana Mob Highlight, Kuudra teammates, Starred Mob Highlight, Secret Bats and Golden Goblin Highlight: the outline colour comes from getTeamColor(). */
 @Mixin(Entity.class)
 public abstract class EntityTeamColorMixin {
     @Inject(method = "getTeamColor", at = @At("HEAD"), cancellable = true)
@@ -21,10 +22,12 @@ public abstract class EntityTeamColorMixin {
         Integer goblin = Features.GOLDEN_GOBLIN == null ? null : Features.GOLDEN_GOBLIN.glowColour(self);
         Integer kuudra = KuudraFight.glowColour(self);
         Integer starred = StarredMobsClient.glowColour(self);
+        Integer bat = SecretBatsClient.glowColour(self);
         if (diana != null) cir.setReturnValue(diana);
         else if (goblin != null) cir.setReturnValue(goblin);
         else if (kuudra != null) cir.setReturnValue(kuudra);
         else if (starred != null) cir.setReturnValue(starred);
+        else if (bat != null) cir.setReturnValue(bat);
         else if (PartyGlowClient.shouldGlow(self)) cir.setReturnValue(PartyGlowClient.colour());
     }
 }
