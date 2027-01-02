@@ -53,14 +53,14 @@ public final class CompactTabClient {
 
         List<Section> sections = new ArrayList<>();
         for (TabSections.Block b : TabSections.blocks(lines)) {
-            if (b.people && !feature.players.get()) continue;
+            if (!feature.players.get() && TabSections.isPlayerList(lines, b)) continue;
             List<Row> rows = new ArrayList<>();
             for (int i : b.lines) {
                 PlayerInfo head = b.people && TabSections.isPlayer(lines.get(i)) ? infos.get(i) : null;
                 boolean title = i % TabSections.ROWS == 0;
                 add(font, rows, component(shown.get(i)), head != null ? HEAD : !title && lines.get(i).startsWith(" ") ? INDENT : 0, head);
             }
-            if (b.cutOff) add(font, rows, Component.literal("No room left, see /widget").withStyle(ChatFormatting.DARK_GRAY), INDENT, null);
+            if (b.cutOff) add(font, rows, Component.literal("No room left, see /widget").withStyle(ChatFormatting.GRAY), INDENT, null);
             sections.add(new Section(rows, b.people));
         }
         if (feature.buffs.get() && footer != null) footer(font, sections, footer);

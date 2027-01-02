@@ -36,6 +36,11 @@ public final class TabSections {
 
     public static boolean isPlayer(String line) { return PLAYER.matcher(line.trim()).matches(); }
 
+    /** The list of players on the island, not your dungeon party or guests. */
+    public static boolean isPlayerList(List<String> lines, Block b) {
+        return b.people && lines.get(b.lines.get(0) / ROWS * ROWS).trim().startsWith("Players");
+    }
+
     /** The lines have no colour codes, and keep the leading spaces that mark the inside of a section. */
     public static List<Block> blocks(List<String> lines) {
         List<Block> out = new ArrayList<>();

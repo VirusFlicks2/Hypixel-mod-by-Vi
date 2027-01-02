@@ -38,6 +38,11 @@ public class TabShot implements FabricClientGameTest {
                 c.runOnClient(mc -> { mc.options.guiScale().set(gs); mc.resizeGui(); Features.COMPACT_TAB.setEnabled(on); fill(mc, e.getValue()); });
                 c.waitTicks(5); c.takeScreenshot("tab-" + e.getKey() + gs + (on ? "-new" : "-old"));
             }
+            List<String> dun = new ArrayList<>(); StringBuilder party = new StringBuilder();
+            for (int i = 0; i < 5; i++) party.append(i > 0 ? "|" : "").append(NAMES[i]).append(" §f(§dMage XL§f)| Ultimate: §aReady| Revive Stones: §c0|");
+            col(dun, "        §b§lParty §f(5)", party.toString()); col(dun, "      §a§lPlayer Stats", "§e§lSkills: §aCombat 60: §cMAX| Speed: §f400| Strength: §c900");
+            col(dun, "      §6§lDungeon Stats", "§e§lDungeon: §7Catacombs| Opened Rooms: §54| Completed Rooms: §d3| Secrets Found: §b12.5%| Time: §603m 12s||§b§lPuzzles: §f(1)| Water Board: §7[✦]"); col(dun, "       §3§lAccount Info", "§e§lProfile: §aRaspberry| Bank: §6790.1M");
+            for (boolean people : new boolean[]{true, false}) { c.runOnClient(mc -> { Features.COMPACT_TAB.players.set(people); fill(mc, people ? dun : hub); }); c.waitTicks(5); c.takeScreenshot("tab-" + (people ? "dungeon" : "noplayers")); }
             c.runOnClient(mc -> { List<String> lobby = new ArrayList<>(); for (int i = 0; i < 30; i++) lobby.add("§aLobby" + i); fill(mc, lobby); });
             c.waitTicks(5); c.takeScreenshot("tab-lobby");
         }
