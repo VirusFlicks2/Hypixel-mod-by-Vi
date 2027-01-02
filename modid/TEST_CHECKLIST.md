@@ -31,7 +31,7 @@
 - Shopping List: add an item, check the count beside your inventory and click a Bazaar item.
 
 # 3. Never tried on Hypixel: dungeons and Hollows
-- Dungeon Map: teammates far away stay on the map in the right place and class colour. [dungeon] map people
+- Dungeon Map: teammates far away stay on the map in the right place and class colour, and every arrow points where that person faces. [dungeon] map people
 - Dungeon panels: check they show on every floor, and check the score estimate. [dungeon]
 - Reward Chest Value: open chests with books, shards and essence. [dungeon] reward chest
 - Croesus: open a run, check the green box is on the chest with the most profit, before and after opening one. [dungeon] croesus chests

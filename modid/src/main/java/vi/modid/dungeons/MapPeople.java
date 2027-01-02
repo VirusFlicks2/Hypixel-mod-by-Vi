@@ -11,7 +11,8 @@ import java.util.Set;
 /**
  * Follows the party by the player markers on the dungeon map item. The game only knows where nearby players are, but
  * the map marks the whole party. Markers carry no name, so each one is tied to a teammate by where we last saw them:
- * in person, or on the map a moment ago. Plain Java, positions are in rooms (1.0 = one room) from the grid's corner.
+ * in person, or on the map a moment ago. Plain Java, positions are {col, row, yaw}, in rooms (1.0 = one room) from the grid's corner.
+ * The yaw is only passed along, so a marker's direction stays with the teammate it is tied to.
  */
 public final class MapPeople {
     /** How far a marker may be from where a player was, in rooms. The map updates a little later than the world. */
