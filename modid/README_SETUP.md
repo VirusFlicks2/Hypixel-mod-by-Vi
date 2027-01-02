@@ -693,6 +693,13 @@ Both off until you turn them on. They only draw, and their marks hide behind blo
 - Names, times, distances and head skins are from Odin (BSD 3-Clause, `assets/modbyvi/dungeons/ODIN_LICENSE.txt`).
 - Debug: `[dungeon] livid` and `[dungeon] blood` lines with the Dungeon Debug Log on.
 
+**Secret Bats (Run)**
+
+On from the start. An orange beacon stands where a secret bat spawns, until the bat dies. The spots come from the dungeon waypoints (the
+waypoints with "bat" in their name), also while Dungeon Waypoints is off. The bat itself glows while in view, in every room.
+- A bat counts as a secret bat if it has 100 health (or 200 to 800) or is within 10 blocks of a beacon. Neither is confirmed on Hypixel.
+- Debug: `[dungeon] bat` lines with the Dungeon Debug Log on give each bat's health.
+
 **Starred Mob Highlight (Run)**
 
 On from the start. Mobs with a ✯ in their nametag (the ones a room needs dead to be cleared) glow yellow around the model, and
