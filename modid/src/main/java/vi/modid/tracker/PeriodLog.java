@@ -6,7 +6,10 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-/** Session, Daily and Total of one tracker with its idle clock. Every gain goes into all three. Plain Java. */
+/**
+ * Session, Daily and Total of one tracker with its idle clock. Every gain goes into all three.
+ * Session starts again when the game is opened. Plain Java.
+ */
 public final class PeriodLog<T extends PeriodLog.Pile> {
     public abstract static class Pile {
         public long activeMs;
@@ -70,6 +73,7 @@ public final class PeriodLog<T extends PeriodLog.Pile> {
 
     private void load(Periods<T> saved) {
         data = saved == null ? new Periods<>() : saved;
+        data.dropOldSession();
         if (data.session == null) data.session = fresh.get();
         if (data.total == null) data.total = fresh.get();
         if (data.daily != null) data.daily.fixNulls();

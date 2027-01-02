@@ -16,6 +16,7 @@ import org.slf4j.Logger;
 
 import vi.modid.core.SafeFiles;
 import vi.modid.lodestone.PeriodTracker;
+import vi.modid.tracker.GameLaunch;
 
 /**
  * Every refuel of the Inferno slots, and what that makes the fuel cost for the panel. The same rule holds for
@@ -58,6 +59,7 @@ public final class InfernoFuelLog {
 	private static final class Data {
 		List<Burn> burns = new ArrayList<>(); // by start
 		Period session = new Period(), daily = new Period(), total = new Period();
+		String launch; // the GameLaunch the session belongs to, null in older files
 	}
 
 	private final Path file;
@@ -78,6 +80,10 @@ public final class InfernoFuelLog {
 		}
 		if (!Files.exists(file)) {
 			importOld(old, expiry, now);
+		}
+		if (!GameLaunch.ID.equals(data.launch)) {
+			data.launch = GameLaunch.ID;
+			reset(PeriodTracker.Mode.SESSION, now);
 		}
 	}
 

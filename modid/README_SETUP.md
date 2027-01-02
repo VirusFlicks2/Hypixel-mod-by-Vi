@@ -149,7 +149,7 @@ Debug: turn on "Extra Debug Logs" in Dev > Mod Settings, then check `logs/latest
 
 Turn it on in the menu: Events tab > Diana > Diana Tracker. Move/resize it with Mod Settings > Edit HUD.
 
-Every Diana panel shows **Event** (the current mayor term), **Total** (all your events together, also the ones imported
+Every Diana panel shows **Event** (the current mayor term), **Daily** (starts again at midnight), **Total** (all your events together, also the ones imported
 from SBO) or **Session**. Open your inventory and click the grey word at the bottom of a panel to switch. Treasures are
 only counted since 0.19.0 and Burrow Speed since 0.27.0, so their Total starts there.
 
@@ -224,7 +224,7 @@ missing: turn on Dev > Diana > "Log Burrow Finder (debug)" and send me the `[bur
 - **Traveling / Fighting / Searching / Digging**: share of your time and seconds per burrow. Fighting is from the mob coming
   out until that burrow is finished, Searching is while no burrow is marked, Digging is while you stand at one. The biggest
   is orange. Breaks longer than "Pause When Idle" aren't counted.
-- Shows in the Hub for 5 minutes after your last dig. Click the grey word under it for Event, Total or Session.
+- Shows in the Hub for 5 minutes after your last dig. Click the grey word under it for Event, Daily, Total or Session.
 
 ## Diana Mob Highlight (Events > Diana, on by default)
 
@@ -303,8 +303,9 @@ Turn them on in the menu: **Fishing > Fishing Tracker**, **Foraging > Foraging T
 Animation**. Move/resize the panels with Mod Settings > Edit HUD.
 
 **Tracker panels** (Mining, Glacite, Hunting, Slayer, Diana, Fishing, Foraging, Inferno Minions). The grey word under a
-panel says what it shows: **Session**, **Daily** (starts again at midnight) or **Total**. The Diana
-panels show **Event** (the mayor term), **Total** or **Session** instead. Open your inventory (or any chest/menu) and click the word to switch. On Session there is also a red **Reset
+panel says what it shows: **Session** (starts again when you open the game; warps, the lobby and profile changes don't
+restart it), **Daily** (starts again at midnight) or **Total**. The Diana
+panels also have **Event** (the mayor term). Open your inventory (or any chest/menu) and click the word to switch. On Session there is also a red **Reset
 Session** line: click it, then click **Confirm Reset** within 4 seconds. Daily and Total are kept. **Pause When Idle
 (min)** in each tracker's settings stops the timer when nothing new has arrived for that long (0 = never, and Inferno
 Minions starts at 0). On the Fishing Profit panel, click the **type** tag (e.g. "Auto: Water") to switch fishing type:

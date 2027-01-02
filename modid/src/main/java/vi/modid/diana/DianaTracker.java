@@ -57,6 +57,7 @@ public final class DianaTracker {
     /** Takes over the saved Session and Daily (null = nothing saved). */
     public synchronized void load(Periods<DianaStats> saved) {
         periods = saved == null ? new Periods<>() : saved;
+        periods.dropOldSession();
         if (periods.session == null) periods.session = new DianaStats();
         periods.session.fixNulls();
         if (periods.daily != null) periods.daily.fixNulls();

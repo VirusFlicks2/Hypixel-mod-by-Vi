@@ -303,7 +303,7 @@ public class DianaTrackerFeature extends Feature {
         return cached(termCache, "Year " + SkyBlockTime.electionYear(now) + " Term", tracker.term(now));
     }
 
-    /** The numbers for a view: Event (the current mayor term), Total, Session, or Daily for the Profit Summary. */
+    /** The numbers for a view: Event (the current mayor term), Daily, Total or Session. */
     public Summary summaryFor(String view) {
         long now = System.currentTimeMillis();
         return switch (view) {

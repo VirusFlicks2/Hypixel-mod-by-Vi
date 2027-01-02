@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.70.0",
+    "title": "Daily view for the Diana panels",
+    "lines": [
+      "Diana Loot, Mobs, Treasures, Crown of Avarice and Burrow Speed can now show Daily: only what you did today. It starts again at midnight.",
+      "Open your inventory and click the grey word under a panel to switch between Event, Daily, Total and Session."
+    ]
+  },
+  {
+    "version": "0.69.0",
+    "title": "A new Session every time you open the game",
+    "lines": [
+      "The Session view of every tracker now starts at zero when you open the game. Warping, going to the lobby or changing profile does not restart it.",
+      "Daily, Total and Event keep everything, so nothing you earned is lost.",
+      "You can still restart a Session yourself with Reset Session."
+    ]
+  },
+  {
     "version": "0.68.0",
     "title": "Fairer Dungeon Profit per hour",
     "lines": [
