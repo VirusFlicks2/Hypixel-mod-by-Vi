@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.66.0",
+    "title": "See which dungeon mobs to kill",
+    "lines": [
+      "New: Starred Mob Highlight, under Dungeons > Run. Mobs with a star in their name must die before a room is cleared, and now they glow yellow. It is on from the start.",
+      "Minibosses like the Shadow Assassin and Lost Adventurer glow pink. You can change both colors.",
+      "They only glow while you can see them, never through walls."
+    ]
+  },
+  {
     "version": "0.65.0",
     "title": "Arrows on the Dungeon Map",
     "lines": [
