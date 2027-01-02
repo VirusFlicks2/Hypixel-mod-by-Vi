@@ -2,6 +2,7 @@ package vi.modid.lodestone;
 
 import vi.modid.core.Profiles;
 import vi.modid.core.SafeFiles;
+import vi.modid.tracker.GameLaunch;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
@@ -21,7 +22,7 @@ import java.util.Map;
  * Ported from Lodestone Profit Tracker's three-period design (ProfitSession/
  * DailyProfitTracker/TotalProfitTracker), consolidated into one reusable class instead of
  * three area-specific classes each, since every area needs the identical behavior:
- * Session (manual reset, persists across restarts), Daily (resets at local midnight),
+ * Session (starts again when the game is opened, or by hand), Daily (resets at local midnight),
  * Total (never resets) -- each with its own idle auto-pause so profit/hr doesn't inflate
  * from time spent away.
  */
@@ -48,6 +49,7 @@ public final class PeriodTracker {
 		Period daily = new Period();
 		Period total = new Period();
 		String dailyDate = "";
+		String launch; // the GameLaunch the session belongs to, null in older files
 		long savedAtMillis; // 0 in older files, which were written at every item
 
 		Period[] all() {
@@ -87,6 +89,10 @@ public final class PeriodTracker {
 		}
 		long now = System.currentTimeMillis();
 		skipClosedTime(now);
+		if (!GameLaunch.ID.equals(data.launch)) {
+			data.launch = GameLaunch.ID;
+			data.session = freshPeriod();
+		}
 		if (data.session.periodStartMillis == 0) {
 			data.session.periodStartMillis = now;
 		}

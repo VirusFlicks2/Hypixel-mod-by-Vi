@@ -35,6 +35,7 @@ public final class FishingTracker {
     /** Takes over the saved Session and Daily (null = nothing saved). */
     public synchronized void load(Periods<Map<String, FishingStats>> saved) {
         periods = saved == null ? new Periods<>() : saved;
+        periods.dropOldSession();
         if (periods.session == null) periods.session = new LinkedHashMap<>();
         for (Map<String, FishingStats> m : java.util.Arrays.asList(periods.session, periods.daily)) {
             if (m == null) continue;

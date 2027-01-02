@@ -303,7 +303,8 @@ Turn them on in the menu: **Fishing > Fishing Tracker**, **Foraging > Foraging T
 Animation**. Move/resize the panels with Mod Settings > Edit HUD.
 
 **Tracker panels** (Mining, Glacite, Hunting, Slayer, Diana, Fishing, Foraging, Inferno Minions). The grey word under a
-panel says what it shows: **Session**, **Daily** (starts again at midnight) or **Total**. The Diana
+panel says what it shows: **Session** (starts again when you open the game; warps, the lobby and profile changes don't
+restart it), **Daily** (starts again at midnight) or **Total**. The Diana
 panels show **Event** (the mayor term), **Total** or **Session** instead. Open your inventory (or any chest/menu) and click the word to switch. On Session there is also a red **Reset
 Session** line: click it, then click **Confirm Reset** within 4 seconds. Daily and Total are kept. **Pause When Idle
 (min)** in each tracker's settings stops the timer when nothing new has arrived for that long (0 = never, and Inferno
