@@ -104,7 +104,7 @@ public final class UbikCubeClient {
     private static void tick(Minecraft mc) {
         if (feature == null || !feature.isEnabled() || mc.player == null || readyAt == 0) return;
         long now = System.currentTimeMillis();
-        if (now < readyAt) return;
+        if (now < readyAt || !SkyBlockLocation.loadedIn()) return; // ready in the lobby: told once you are on SkyBlock
         if (feature.onlyInRift.get() && !inRift()) return;
         long repeatMs = (long) (feature.repeatMin.get() * 60_000L);
         boolean due = remindedAt == 0 || (repeatMs > 0 && now - remindedAt >= repeatMs);

@@ -29,14 +29,57 @@ public final class SkyBlockLocation {
     private static int ticks;
     private static Object islandWorld; // the world the island was read in
 
+    private static final long SWITCH_MS = 5000; // how long a server switch may take to say where you are
+    private static boolean onSkyBlock;
+    private static long skyBlockSeenAt;
+    private static final long LOAD_MS = 3000; // after the first sign of SkyBlock, until the loading screen is surely gone
+    private static Object skyBlockWorld;
+    private static long skyBlockWorldAt;
+
     private SkyBlockLocation() {}
 
     public static void tick(Minecraft mc) {
-        if (mc.player == null || mc.getConnection() == null) { island = ""; subArea = ""; return; }
+        if (mc.player == null || mc.getConnection() == null) { island = ""; subArea = ""; onSkyBlock = false; skyBlockSeenAt = 0; return; }
+        updateOnSkyBlock(mc);
         if (++ticks % 20 != 0) return;
         island = readIsland(mc.getConnection());
         islandWorld = mc.level;
         subArea = readSubArea(mc);
+    }
+
+    /**
+     * Any one sign of SkyBlock is enough: Hypixel's own location message, the sidebar title, or the tab list's Area line.
+     * Just after a warp none of them is there yet, so the last answer stays for a few seconds and panels don't blink.
+     */
+    private static void updateOnSkyBlock(Minecraft mc) {
+        long now = System.currentTimeMillis();
+        Boolean told = vi.modid.lodestone.HypixelLocation.skyBlockHere();
+        String title = sidebarTitle(mc).toUpperCase(Locale.ROOT);
+        if (Boolean.TRUE.equals(told) || title.contains("SKYBLOCK") || (mc.level == islandWorld && !island.isEmpty())) {
+            onSkyBlock = true;
+            skyBlockSeenAt = now;
+            if (mc.level != skyBlockWorld) {
+                skyBlockWorld = mc.level;
+                skyBlockWorldAt = now;
+            }
+        } else if (told != null || !title.isBlank() || now - skyBlockSeenAt > SWITCH_MS) {
+            onSkyBlock = false;
+        }
+    }
+
+    private static String sidebarTitle(Minecraft mc) {
+        if (mc.level == null) return "";
+        Objective obj = mc.level.getScoreboard().getDisplayObjective(DisplaySlot.SIDEBAR);
+        return obj == null ? "" : Text.strip(obj.getDisplayName().getString());
+    }
+
+    /** True while you are on SkyBlock: false in Hypixel's lobbies, its other games and on other servers. */
+    public static boolean onSkyBlock() { return onSkyBlock; }
+
+    /** True once you have been in this SkyBlock world for a few seconds. Reminders that can wait, wait for this. */
+    public static boolean loadedIn() {
+        return onSkyBlock && Minecraft.getInstance().level == skyBlockWorld
+                && System.currentTimeMillis() - skyBlockWorldAt >= LOAD_MS;
     }
 
     private static String readIsland(ClientPacketListener conn) {

@@ -129,6 +129,7 @@ Skyblocker and Devonian have the same feature, so only keep one on. "Log Items W
   (Always, While fishing / mining / foraging / hunting, Diana event, Slayer quests, Pop-ups). Picking a place
   also shows "Anywhere" panels unless you turn "+ Anywhere panels" off. "Show list" lists the shown panels grouped
   by place; click a name to make its outline flash. Hover a panel to see its place and timing. Press H to hide the bar.
+  Panels only show on SkyBlock, never in Hypixel's lobbies or other games. Alerts wait until you join SkyBlock, or are skipped if they are old news by then.
   New panels should tag themselves with `.where(HudWidget.Where.X).when(HudWidget.When.Y)` (default Anywhere / Always).
 - **Mining Profit prices fixed/diagnosed**: prices now come from the top of the Bazaar order book (with a fallback),
   the HTTP status is checked, and the HUD shows the reason in red if prices can't load. Unpriced lines show `n/a`
