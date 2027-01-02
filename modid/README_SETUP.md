@@ -103,6 +103,22 @@ On by default. Leaves out the potion effect boxes the game draws to the right of
 changed: the effects stay, and the small icons in the top right of the screen are not touched. Devonian has the same
 switch (Hide Inventory Effects), so only one of the two is needed.
 
+## Compact Tab List (Misc)
+
+On by default, only in SkyBlock. Packs the tab list into short columns: one list of players, then each section, then the
+effects, cookie and upgrades from under the list. Blank lines, an empty second player column and Hypixel's adverts are left
+out. Only the drawing changes, so features that read the tab list still work. It shrinks by itself if it doesn't fit.
+Hypixel sends at most 80 lines and picks them with `/widget`. A section that had no room left says "No room left, see
+/widget": turn off a section you don't need there, or the empty lines between sections. Skyblocker's own tab list, if you
+switch to it, is shown instead of this one. Debug tag `[compact tab]`.
+
+## Item Rarity Background (Items & Pets)
+
+On by default. Colors the slot behind each item by its rarity in the inventory, in menus and on the hotbar. The rarity comes
+from the item's rarity line, or from the color of the name for pets in the Pets menu. Menu buttons and items without a rarity stay plain.
+Skyblocker and Devonian have the same feature, so only keep one on. "Log Items Without A Rarity" (Dev tab) writes
+`[item rarity]` lines.
+
 ## What's new in this version
 
 - **Mod Settings tab** (top of the sidebar, opens by default): "Edit HUD" opens a screen where you drag overlays
@@ -612,6 +628,7 @@ list, sidebar and menus, and only draw panels, tooltips and alerts. Nothing clic
   `/viavoid remove <name>`, `/viavoid list` (saved in `config/skyhub_pf_avoid.txt`).
   **Fancy Party Finder Menu** redraws the menu: group edges are green (your class is free), blue (taken, but
   another class you checked is free), orange (all taken), grey (can't join) or red (avoid list), and the group you point at gets a card beside the menu.
+  **Fancy Menu Size** draws it up to 4 times larger than Hypixel's menu (2.5 to start with), less if the screen is too small.
   Your class is the one selected on Hypixel, read from "You have selected the Mage Dungeon Class!" and your own Party
   Finder join line, and saved per profile in `skyhub_dungeon_class.json`. **My Class** sets it by hand instead.
 - **Spirit Leap Helper** (Party): **Fancy Leap Menu** redraws the Spirit Leap / Infinileap menu with a card per
@@ -839,3 +856,12 @@ Open it from Farming > Greenhouse Planner or with `/lodestone greenhouse`. Displ
 ## Kuudra pet (0.38.0)
 - Open the Pets menu page that has your Kuudra pet. The bonus is saved per profile and only goes up.
 - To use your own number, or after selling the pet, turn off "Read Kuudra Pet From The Pets Menu" and use the slider.
+
+# Enchant Colors (Items & Pets > Enchant Colors, 0.64.0)
+
+Colors the enchants in an item's text by their level: chroma (moving rainbow) when maxed, gold above the enchanting
+table's best level, blue at that level, gray below it, pink for ultimates. Every color can be changed, and the rainbow has a
+speed and a width. Turn off SkyHanni's own enchant colors (Enchant Parsing) so the two don't both color the same text.
+
+Max levels come from SkyHanni-REPO (`data/enchant_levels.json`, MIT). An enchant that isn't in that list keeps Hypixel's
+color; turn on the debug switch on the Dev tab to log its name.

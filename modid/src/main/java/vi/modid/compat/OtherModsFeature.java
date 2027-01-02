@@ -39,6 +39,7 @@ public class OtherModsFeature extends Feature {
                     "Mining, Crystal Hollows: turn off Powder Chest Timer, Metal Detector Solver, Nucleus Tracker, Golden Goblin Highlight and Area Walls (we have them)",
                     "Inventory, Auctions: turn off Copy Underbid Price if Auction Listing Price is on (both fill your clipboard)",
                     "Dungeons: turn off Livid Finder and Blood Camp Timer if ours are on",
+                    "GUI: turn off Compact Tab List if ours is on",
                     "Garden: Visitor and Pest panels, Crop Milestones, Next Jacob's Contest and the Composter display overlap ours; keep only one"}),
             new Advice("skyblocker", "Skyblocker", "config/skyblocker.json", new String[]{
                     "Chat: turn off options that hide ability / cooldown messages or mana use (Ability Cooldowns reads them)",

@@ -27,6 +27,7 @@
 - Item Search (press O): open each storage once. Try tabs, sorting, prices and clicking an item to light it up.
 - Sack counts: mine or farm with Sack Notifications on, then check Item Search counts go up. [item search]
 - Auction Listing Price: put a plain item, an upgraded item, a pet and a stack in Create BIN Auction. Check the panel against the Auction House and that Ctrl+V pastes the green price. [listing price]
+- Item Rarity Background: look at your inventory, hotbar, Pets menu, Auction House and a recombobulated item. Note any item with no color or the wrong one. [item rarity]
 - Shopping List: add an item, check the count beside your inventory and click a Bazaar item.
 
 # 3. Never tried on Hypixel: dungeons and Hollows
@@ -36,7 +37,7 @@
 - Croesus: open a run, check the green box is on the chest with the most profit, before and after opening one. [dungeon] croesus chests
 - RNG Meter: open its menu, finish a run, check the last floor shows. [DungeonsRngMeter]
 - Run Splits: check times. Join one run late and check no best time is saved. [dungeon]
-- Party Finder Helper and Spirit Leap Helper: point at groups and open the leap menu, and check names, classes, floors and edge colours in the fancy menus. Select another class and check the Party Finder colours follow it. [dungeon]
+- Party Finder Helper and Spirit Leap Helper: point at groups and open the leap menu, and check names, classes, floors and edge colours in the fancy menus. Select another class and check the Party Finder colours follow it. The Party Finder is drawn larger than Hypixel's menu: check that a click opens the group or button you pointed at. [dungeon]
 - Secret Chime (off by default) and the reroll and Kismet counter on the chest panel. [dungeon]
 - Puzzle Solvers (off by default, turn off Odin's and Skyblocker's first): in each puzzle room, check the marks are on the right blocks and the solution works. In Teleport Maze, check the line goes to a pad that helps. [dungeon] puzzle
 - Livid Finder (off by default, turn off the other mods' first): on F5 or M5, check the boxed Livid is the one that takes damage, and that the timer ends when it can be hurt. [dungeon] livid
@@ -103,3 +104,5 @@
 - Stonks Auction Reminder (Diaz's Stock Exchange): open the auction menu, bid, check the 1 hour and the 30 minute reminder. With no bid it flashes and rings, but not in a dungeon, in Kuudra or while your slayer boss is alive. [stonks]
 - Smoke around blazes (Hide Particles): do a Blaze slayer boss. The smoke is gone, the fire pillar warning and Quazii's beam still show. [blaze particles]
 - Door Highlight (Dungeons > Run): a locked Wither door has a red box, green once someone has the key, gone when it opens. Same for the Blood door. [dungeon]
+- Enchant Colors (Items & Pets): hover a sword, armor and an enchanted book. Maxed enchants move through the rainbow and no other text changes color. [enchant colors]
+- Compact Tab List (Misc): hold Tab in the Hub, in a dungeon, on your island and in the Garden. Every section is there, players have their heads, nothing is off the screen. [compact tab]
