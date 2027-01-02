@@ -69,7 +69,7 @@ public final class DungeonMapClient {
     private static String lastLog = "";
 
     /** Hypixel's action bar shows "3/7 Secrets" for the room you are standing in. */
-    private static final Pattern ACTION_SECRETS = Pattern.compile("(\\d+)/(\\d+) Secrets");
+    static final Pattern ACTION_SECRETS = Pattern.compile("(\\d+)/(\\d+) Secrets");
     /** Secrets per room (room key -> {found, total}), from the action bar while someone stood in it. */
     private static final Map<Integer, int[]> secrets = new HashMap<>();
     private static String lastSecretLog = "";
@@ -121,6 +121,15 @@ public final class DungeonMapClient {
         ItemStack stack = mc.player.getInventory().getItem(8);
         if (stack.isEmpty() || stack.get(DataComponents.MAP_ID) == null) return null;
         return MapItem.getSavedData(stack, mc.level);
+    }
+
+    /** What the map shows for the room you are in, or null if that can't be read. Works with the map panel off. */
+    static DungeonMapScanner.State stateHere(Minecraft mc) {
+        if (!DungeonRun.inDungeon() || DungeonRun.bossEntry > 0) return null;
+        MapItemSavedData data = mapData(mc);
+        Layout lay = data == null || data.colors == null ? null : DungeonMapScanner.scan(data.colors, DungeonRun.floor);
+        Room r = lay == null ? null : lay.roomAt((int) Math.floor((mc.player.getX() + 200) / 32.0), (int) Math.floor((mc.player.getZ() + 200) / 32.0));
+        return r == null ? null : r.state;
     }
 
     /** Reads the player markers off the map item, so teammates far away stay on our map too. */

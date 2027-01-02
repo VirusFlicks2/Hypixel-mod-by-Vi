@@ -77,6 +77,7 @@
 
 # 5. Added by the other branch, wording not confirmed
 - Dungeon waypoints: copy them from Odin, run /vidwp import, then take secrets and check their waypoints hide. [dungeon]
+- Best route in dungeon waypoints: clear a room, leave, come back another way. Check the blue line, the order, and that it moves on when a secret is taken. [dungeon] route
 - Split or Steal Rounds and Century Cakes: play a game, eat a cake, check the counts and timers. [split or steal] [century cakes]
 - Bazaar Price Alerts: set a price that is already reached and check the alert. [bazaar alerts]
 - Burrow Finder and Only With A Griffin: dig a chain with and without your Griffin. [burrow finder] [griffin check]

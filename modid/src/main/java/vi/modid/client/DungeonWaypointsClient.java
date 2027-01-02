@@ -26,6 +26,7 @@ public final class DungeonWaypointsClient {
     public static void register(DungeonWaypointsFeature f) {
         DungeonRooms.register();
         SecretsTaken.register(f);
+        SecretRouteClient.register(f);
         WorldRender.register(frame -> {
             if (f.isEnabled() && DungeonRooms.current() != null) draw(f, DungeonRooms.current(), frame.occluded());
         });
@@ -48,17 +49,20 @@ public final class DungeonWaypointsClient {
         for (Marker m : markers) {
             OdinWaypoint w = m.waypoint;
             if (f.hideTaken.get() && SecretsTaken.taken(now.name(), w)) continue;
+            if (SecretRouteClient.hides(w)) continue;
             if (w.argb() >>> 24 != 0) { // see-through colours are used for waypoints that are only a name
                 frame.box(m.box, w.argb(), width);
                 if (w.filled()) frame.filledBox(m.box, (w.argb() & 0xFFFFFF) | (w.argb() >>> 24) * 2 / 5 << 24);
             }
-            if (w.title() == null || !f.titles.get()) continue;
+            String name = SecretRouteClient.name(w);
+            if (name == null || !f.titles.get()) continue;
             // Move the name out of its block towards you, or the block would hide it.
             Vec3 c = m.box.getCenter(), to = cam.subtract(c);
             double far = to.length();
             Vec3 at = c.add(to.normalize().scale(Math.max(0, Math.min(0.9, far - 0.5))));
-            frame.label(w.title(), at, (float) (f.titleSize.get() * Math.max(1, far / 14)), 0xFFFFFFFF);
+            frame.label(name, at, (float) (f.titleSize.get() * Math.max(1, far / 14)), 0xFFFFFFFF);
         }
+        SecretRouteClient.draw(f, frame);
     }
 
     private static List<Marker> place(List<OdinWaypoint> list, RoomShape.Placement p) {

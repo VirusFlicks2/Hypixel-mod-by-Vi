@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.59.0",
+    "title": "Best route to the secrets you still need",
+    "lines": [
+      "Dungeon Waypoints: go back to a cleared room and a blue line leads you to the secrets left in it, starting from where you stand.",
+      "The secrets are numbered in the quickest order. The route changes as you move and as secrets are taken.",
+      "It uses your Etherwarp spots and checks which ones you can see. Waypoints you don't need right now are hidden.",
+      "To see it before a room is cleared too, turn off Route: Only Once The Room Is Cleared."
+    ]
+  },
+  {
     "version": "0.58.0",
     "title": "Teleport Maze guesses the next pad",
     "lines": [
