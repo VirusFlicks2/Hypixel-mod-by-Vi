@@ -9,6 +9,7 @@
     "BlockBitsMixin",
     "DungeonSoundMixin",
     "ChatComponentMixin",
+    "CompactTabMixin",
     "EntityTeamColorMixin",
     "FancyMenuMouseMixin",
     "FireworkSparksMixin",
