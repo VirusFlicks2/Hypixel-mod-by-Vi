@@ -32,11 +32,14 @@ public final class Ui {
     private int clipTop = Integer.MIN_VALUE, clipBottom = Integer.MAX_VALUE;
 
     /** Call first every frame. */
-    public void begin() {
+    public void begin() { begin(1); }
+
+    /** The same for a screen drawn {@code scale} times larger, where the text needs no shrinking. */
+    public void begin(float scale) {
         Minecraft mc = Minecraft.getInstance();
         font = mc.font;
         int gui = Math.max(1, (int) mc.getWindow().getGuiScale());
-        small = gui >= 3 ? (gui - 1f) / gui : 1f;
+        small = gui >= 3 && scale <= 1 ? (gui - 1f) / gui : 1f;
         hits.clear();
         unclip();
     }

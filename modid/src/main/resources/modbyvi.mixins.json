@@ -10,6 +10,7 @@
     "DungeonSoundMixin",
     "ChatComponentMixin",
     "EntityTeamColorMixin",
+    "FancyMenuMouseMixin",
     "FireworkSparksMixin",
     "FriendsKeyMixin",
     "HideParticlesMixin",

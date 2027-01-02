@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.61.0",
+    "title": "Bigger Party Finder",
+    "lines": [
+      "The fancy Party Finder menu is now up to two and a half times larger, and so are its words, floor labels and the card beside it.",
+      "It shrinks by itself if your screen has less room. Change it with Fancy Menu Size under Dungeons > Party > Party Finder Helper."
+    ]
+  },
+  {
     "version": "0.60.1",
     "title": "No Etherwarp in rooms that block it",
     "lines": [
