@@ -18,6 +18,7 @@ Where to look. Paths are under `src/main/java/vi/modid/`. Open the files named f
 | Session, daily, total, AFK, saving | `tracker/`, `lodestone/PeriodTracker`, `core/SafeFiles` |
 | Per profile files | `core/Profiles` |
 | World drawing | `render/WorldRender` |
+| Spirit Leap and Party Finder menus drawn our way | `client/FancyMenu` (shared, size and clicks), `LeapMenu`, `PartyFinderMenu`, `mixin/FancyMenuMouseMixin` |
 | Glow outlines | `mixin/MinecraftGlowMixin`, `EntityTeamColorMixin` |
 
 ## Areas

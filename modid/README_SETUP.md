@@ -612,6 +612,7 @@ list, sidebar and menus, and only draw panels, tooltips and alerts. Nothing clic
   `/viavoid remove <name>`, `/viavoid list` (saved in `config/skyhub_pf_avoid.txt`).
   **Fancy Party Finder Menu** redraws the menu: group edges are green (your class is free), blue (taken, but
   another class you checked is free), orange (all taken), grey (can't join) or red (avoid list), and the group you point at gets a card beside the menu.
+  **Fancy Menu Size** draws it up to 4 times larger than Hypixel's menu (2.5 to start with), less if the screen is too small.
   Your class is the one selected on Hypixel, read from "You have selected the Mage Dungeon Class!" and your own Party
   Finder join line, and saved per profile in `skyhub_dungeon_class.json`. **My Class** sets it by hand instead.
 - **Spirit Leap Helper** (Party): **Fancy Leap Menu** redraws the Spirit Leap / Infinileap menu with a card per

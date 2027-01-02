@@ -23,17 +23,22 @@ import java.util.List;
 
 /**
  * A new look for one of Hypixel's chest menus. The chest picture, the blank glass and your own inventory are not
- * drawn; every other item stays exactly where the real menu has it, so clicking one is the game's own click.
+ * drawn; every other item keeps its place, so clicking one is the game's own click. A skin can be drawn larger than
+ * the real menu; the mouse is then moved back to the real spot before the game looks at it.
  * Clicks that would land on something hidden are dropped.
  */
 public abstract class FancyMenu {
     private static final List<FancyMenu> ALL = new ArrayList<>();
     private static FancyMenu open;
     private static Screen openScreen;
+    /** Whether the last press landed on an item, so it, its drag and its release are for the real menu. */
+    private static boolean onItem;
 
     protected final Ui ui = new Ui();
     /** The menu's own corner and size, and the panel drawn round it. */
     protected int left, top, menuW, px, py, pw, ph;
+    /** How many times larger than the real menu we draw, and where the real menu's 0, 0 then lands on the screen. */
+    protected float scale = 1, shiftX, shiftY;
     private final float[] glow = new float[128];
     private long lastFrame;
     private float step;
@@ -42,6 +47,10 @@ public abstract class FancyMenu {
     protected abstract int accent();
     /** Sets px, py, pw and ph. bottom is where the lowest row with an item in it ends. */
     protected abstract void layout(Screen screen, int bottom);
+    /** How many times larger than the real menu to draw, if the screen has room for it. */
+    protected float size() { return 1; }
+    /** Room to keep free at the right of the panel when drawn larger. */
+    protected int beside() { return 0; }
     /** Edge colour for an item's box, or 0 for a plain one. */
     protected abstract int edge(ItemStack stack);
     /** Everything besides the panel, title and items. hovered may be null. */
@@ -73,6 +82,7 @@ public abstract class FancyMenu {
     private static void attach(Screen screen) {
         open = null;
         openScreen = null;
+        onItem = false;
         if (!(screen instanceof ContainerScreen menu)) return;
         for (FancyMenu f : ALL) {
             if (!f.handles(menu)) continue;
@@ -106,16 +116,39 @@ public abstract class FancyMenu {
         int bottom = top + 18;
         for (Slot s : menu.getMenu().slots) if (shown(s)) bottom = Math.max(bottom, top + s.y + 18);
         layout(menu, bottom);
+
+        // whole screen pixels per font pixel, so the letters stay sharp
+        float gui = (float) Math.max(1, Minecraft.getInstance().getWindow().getGuiScale());
+        float most = Math.min((menu.width - 8f) / (pw + beside()), (menu.height - 12f) / ph);
+        scale = Math.max(1, (float) Math.floor(Math.min(size(), most) * gui + 0.001f) / gui);
+        shiftX = shiftY = 0;
+        if (scale == 1) return;
+        float x = Math.min((menu.width - pw * scale) / 2, menu.width - 4 - (pw + beside()) * scale);
+        shiftX = Math.round(x - px * scale);
+        shiftY = Math.round((menu.height - ph * scale) / 2 - py * scale);
     }
 
-    private void draw(GuiGraphicsExtractor g, AbstractContainerScreen<?> menu, int mx, int my) {
+    private double menuX(double x) { return (x - shiftX) / scale; }
+    private double menuY(double y) { return (y - shiftY) / scale; }
+
+    /** Called before the real menu looks at a mouse event: moves it from our larger item to the real one. */
+    public static MouseButtonEvent toMenu(Object screen, MouseButtonEvent event) {
+        if (!hides(screen) || !onItem || open.scale == 1) return event;
+        return new MouseButtonEvent(open.menuX(event.x()), open.menuY(event.y()), event.buttonInfo());
+    }
+
+    private void draw(GuiGraphicsExtractor g, AbstractContainerScreen<?> menu, int mouseX, int mouseY) {
         long now = System.currentTimeMillis();
         step = Math.min(1f, (now - lastFrame) / 120f);
         lastFrame = now;
         measure(menu);
-        ui.begin();
+        ui.begin(scale);
         g.nextStratum();
         g.fill(0, 0, menu.width, menu.height, 0x70000008);
+        int mx = Mth.floor(menuX(mouseX)), my = Mth.floor(menuY(mouseY));
+        g.pose().pushMatrix();
+        g.pose().translate(shiftX, shiftY);
+        g.pose().scale(scale, scale);
 
         // the edge breathes slowly between the accent colour and a darker one
         float pulse = 0.5f + 0.5f * Mth.sin((now % 4000) / 4000f * Mth.TWO_PI);
@@ -148,7 +181,8 @@ public abstract class FancyMenu {
             badge(g, s.getItem(), x, y);
         }
         extras(g, menu, shown, hovered, mx, my);
-        if (hovered != null && !explained(menu, hovered.getItem())) g.setTooltipForNextFrame(font, hovered.getItem(), mx, my);
+        g.pose().popMatrix();
+        if (hovered != null && !explained(menu, hovered.getItem())) g.setTooltipForNextFrame(font, hovered.getItem(), mouseX, mouseY);
     }
 
     /** How lit something is, from 0 to 1, easing in and out as the mouse comes and goes. */
@@ -160,12 +194,13 @@ public abstract class FancyMenu {
     /** False stops the click from reaching the menu. */
     private boolean click(AbstractContainerScreen<?> menu, MouseButtonEvent event) {
         measure(menu);
-        double mx = event.x(), my = event.y();
+        onItem = false;
+        double mx = menuX(event.x()), my = menuY(event.y());
         boolean hidden = mx >= px && mx < px + pw && my >= py && my < py + ph;
         for (Slot s : menu.getMenu().slots) {
-            if (!over(s, mx, my)) continue;
-            if (shown(s)) return true;
-            hidden = true;
+            if (shown(s) && over(s, mx, my)) return onItem = true;
+            // where the game would find this slot if the click went through as it is
+            if (over(s, event.x(), event.y())) hidden = true;
         }
         if (!hidden) return true;
         clicked(menu, event);

@@ -33,6 +33,7 @@ public class PartyFinderFeature extends DungeonFeature {
         for (String c : CLASSES) alsoPlay.put(c, add(new Setting.Bool("play_" + c.toLowerCase(Locale.ROOT), "I'd Also Play " + c, false)));
     }
     public final Setting.Bool fancy = add(new Setting.Bool("fancy", "Fancy Party Finder Menu", true));
+    public final Setting.Slider size = add(new Setting.Slider("menu_size", "Fancy Menu Size (Shrinks To Fit Your Screen)", 2.5, 1, 4, 0.5));
     public final Setting.Bool tooltip = add(new Setting.Bool("tooltip", "Missing Classes On Group Tooltips", true));
     public final Setting.Bool joinChat = add(new Setting.Bool("join_chat", "Chat Line With Party Classes When Someone Joins", true));
     public final Setting.Bool dupeAlert = add(new Setting.Bool("dupe_alert", "Alert When Someone Joins As My Class", true));

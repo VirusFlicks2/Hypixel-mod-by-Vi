@@ -36,7 +36,7 @@
 - Croesus: open a run, check the green box is on the chest with the most profit, before and after opening one. [dungeon] croesus chests
 - RNG Meter: open its menu, finish a run, check the last floor shows. [DungeonsRngMeter]
 - Run Splits: check times. Join one run late and check no best time is saved. [dungeon]
-- Party Finder Helper and Spirit Leap Helper: point at groups and open the leap menu, and check names, classes, floors and edge colours in the fancy menus. Select another class and check the Party Finder colours follow it. [dungeon]
+- Party Finder Helper and Spirit Leap Helper: point at groups and open the leap menu, and check names, classes, floors and edge colours in the fancy menus. Select another class and check the Party Finder colours follow it. The Party Finder is drawn larger than Hypixel's menu: check that a click opens the group or button you pointed at. [dungeon]
 - Secret Chime (off by default) and the reroll and Kismet counter on the chest panel. [dungeon]
 - Puzzle Solvers (off by default, turn off Odin's and Skyblocker's first): in each puzzle room, check the marks are on the right blocks and the solution works. In Teleport Maze, check the line goes to a pad that helps. [dungeon] puzzle
 - Livid Finder (off by default, turn off the other mods' first): on F5 or M5, check the boxed Livid is the one that takes damage, and that the timer ends when it can be hurt. [dungeon] livid

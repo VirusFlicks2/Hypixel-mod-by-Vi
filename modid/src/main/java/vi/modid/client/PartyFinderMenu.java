@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
 /** The fancy Party Finder: groups edged by whether your class is free, and a card beside them for the one you point at. */
 final class PartyFinderMenu extends FancyMenu {
     private static final int FREE = Ui.GREEN, OTHER = Ui.ACCENT, TAKEN = 0xFFE0A030, LOCKED = 0xFF606070, AVOID = 0xFFFF4040;
-    private static final int MIN_CARD = 100;
+    private static final int MIN_CARD = 100, BIG_CARD = 160, GAP = 8;
     private static final Pattern FLOOR = Pattern.compile("^Floor: (?:Floor )?(Entrance|[IVX]+|\\d+)$");
 
     private final PartyFinderFeature feature;
@@ -44,8 +44,14 @@ final class PartyFinderMenu extends FancyMenu {
         ph = bottom + (feature.others().isEmpty() ? 18 : 29) - py;
     }
 
+    @Override
+    protected float size() { return feature.size.get().floatValue(); }
+
+    @Override
+    protected int beside() { return GAP + BIG_CARD; }
+
     /** Room for the card at the right of the menu. */
-    private int cardWidth(Screen screen) { return Math.min(190, screen.width - (px + pw) - 12); }
+    private int cardWidth(Screen screen) { return Math.min(190, (int) ((screen.width - 4 - shiftX) / scale) - (px + pw) - GAP); }
 
     @Override
     protected boolean explained(Screen screen, ItemStack stack) {
@@ -84,7 +90,9 @@ final class PartyFinderMenu extends FancyMenu {
         if (floor.isEmpty()) return;
         g.pose().pushMatrix();
         g.pose().translate(x, y);
-        g.pose().scale(0.5f, 0.5f);
+        // on a larger menu there is room for a label a little over half size, in whole screen pixels
+        float pixel = scale * (float) Minecraft.getInstance().getWindow().getGuiScale(), small = scale == 1 ? 0.5f : Math.round(pixel * 0.6f) / pixel;
+        g.pose().scale(small, small);
         g.fill(0, 0, font.width(floor) + 3, 11, 0xC0101018);
         g.text(font, floor, 2, 2, accent());
         g.pose().popMatrix();
@@ -120,7 +128,7 @@ final class PartyFinderMenu extends FancyMenu {
         int w = cardWidth(screen);
         if (w < MIN_CARD) return;
         Group group = hovered == null ? null : PartyFinderClient.group(hovered.getItem());
-        if (group != null) card(g, screen, hovered.getItem(), group, px + pw + 8, w);
+        if (group != null) card(g, screen, hovered.getItem(), group, px + pw + GAP, w);
     }
 
     private int key(GuiGraphicsExtractor g, int x, int y, String label, int color) {
@@ -153,7 +161,13 @@ final class PartyFinderMenu extends FancyMenu {
 
         int lineH = ui.lineH(), h = 36;
         for (Row r : rows) h += r == null ? 5 : lineH;
-        int y = Math.max(4, Math.min(py, screen.height - h - 4));
+        // a card too tall for the screen is drawn smaller
+        float top = (4 - shiftY) / scale, bottom = (screen.height - 4 - shiftY) / scale, fit = Math.min(1, (bottom - top) / h);
+        g.pose().pushMatrix();
+        g.pose().translate(x, Math.max(top, Math.min(py, bottom - h * fit)));
+        g.pose().scale(fit, fit);
+        x = 0;
+        int y = 0;
         Rounded.fill(g, x - 1, y - 1, w + 2, h + 2, 9, color);
         Rounded.fill(g, x, y, w, h, 8, Ui.BG);
         g.pose().pushMatrix();
@@ -176,6 +190,7 @@ final class PartyFinderMenu extends FancyMenu {
             if (r.right() != null) ui.textRight(g, r.right(), x + w - 8, ry, r.rightColor());
             ry += lineH;
         }
+        g.pose().popMatrix();
     }
 
     private void wrap(List<Row> rows, String s, int color, int w) {
