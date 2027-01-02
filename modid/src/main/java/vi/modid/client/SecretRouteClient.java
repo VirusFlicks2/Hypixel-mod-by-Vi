@@ -102,7 +102,7 @@ public final class SecretRouteClient {
             taken[i] = route.isSpot(i) || skipped.contains(i) || SecretsTaken.taken(now.name(), route.node(i));
             iSee[i] = visible(mc, eye, i);
         }
-        plan = route.plan(me, at, iSee, sees, taken, feature.canWarp.get(), plan);
+        plan = route.plan(me, at, iSee, sees, taken, feature.canWarp.get() ? feature.warpRange.get() : 0, plan);
         if (plan == null) { shown = Set.of(); log("nothing left in " + now.name()); return; }
         nextSeen = iSee[plan.stops().get(0)];
         shown = needed(p);
@@ -150,7 +150,6 @@ public final class SecretRouteClient {
 
     private static boolean visible(Minecraft mc, Vec3 from, int node) {
         BlockPos b = BlockPos.containing(at[node][0], route.node(node).y(), at[node][2]);
-        if (from.distanceToSqr(Vec3.atCenterOf(b)) > SecretRoute.WARP_RANGE * SecretRoute.WARP_RANGE) return false;
         for (double[] o : LOOK_AT) {
             BlockHitResult hit = mc.level.clip(new ClipContext(from, new Vec3(b.getX() + o[0], b.getY() + o[1], b.getZ() + o[2]),
                     ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player));
@@ -217,7 +216,7 @@ public final class SecretRouteClient {
         frame.box(new AABB(b).inflate(0.03), COLOR, width);
         if (!f.titles.get()) return;
         double far = cam.distanceTo(to);
-        String what = route.isSpot(next) ? nextSeen && f.canWarp.get() ? "Etherwarp here" : "Go here" : "Next secret";
+        String what = route.isSpot(next) ? nextSeen && f.canWarp.get() && cam.distanceTo(to) <= f.warpRange.get() ? "Etherwarp here" : "Go here" : "Next secret";
         frame.label(what, to.add(0, route.isSpot(next) ? 0.9 : 1.2, 0), (float) (f.titleSize.get() * Math.max(1, far / 14)), COLOR);
     }
 

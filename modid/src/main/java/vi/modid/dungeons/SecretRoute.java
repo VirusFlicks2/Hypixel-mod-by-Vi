@@ -15,8 +15,6 @@ import java.util.regex.Pattern;
  * tested on its own.
  */
 public final class SecretRoute {
-    /** How far an Etherwarp reaches, in blocks. */
-    public static final double WARP_RANGE = 57;
     /** You count as being at a stop this close to it. */
     static final double AT_SPOT = 1.7, CLICK_REACH = 4.5;
     /** Above this many secrets the order is the nearest one each time, not the best of every order. */
@@ -76,10 +74,10 @@ public final class SecretRoute {
      * @param iSee  whether you can see each node from where you are
      * @param sees  whether each node can be seen from each other node
      * @param taken whether each node is a secret that is gone
-     * @param warp  whether you can Etherwarp
+     * @param warp  how far your Etherwarp reaches in blocks, 0 if you have none
      * @param last  the plan shown until now, or null. It is kept unless another one is clearly quicker.
      */
-    public Plan plan(double[] me, double[][] at, boolean[] iSee, boolean[][] sees, boolean[] taken, boolean warp, Plan last) {
+    public Plan plan(double[] me, double[][] at, boolean[] iSee, boolean[][] sees, boolean[] taken, double warp, Plan last) {
         int n = nodes.size();
         List<Integer> left = new ArrayList<>();
         long there = 0;
@@ -143,13 +141,15 @@ public final class SecretRoute {
     private boolean follows(int a, int b) { return isSpot(a) && isSpot(b) && number[b] == number[a] + 1; }
 
     /** Estimated seconds from one place to another without stopping in between. */
-    private static double step(double[] a, double[] b, boolean seen, boolean known, boolean spot, boolean warp) {
+    private static double step(double[] a, double[] b, boolean seen, boolean known, boolean spot, double warp) {
         double flat = Math.hypot(a[0] - b[0], a[2] - b[2]), up = b[1] - a[1], d = dist(a, b);
         if (d < AT_SPOT || !spot && seen && d < CLICK_REACH) return 0.2;
-        double walk = 0.3 + flat * 0.12 + (up > 0 ? up * 0.35 : -up * 0.04);
+        // the sword that Etherwarps also has Instant Transmission (12 blocks a click), so open ground goes faster with it
+        boolean sword = warp > 0;
+        double walk = 0.3 + flat * (sword ? 0.07 : 0.12) + (up > 0 ? up * (sword ? 0.2 : 0.35) : -up * 0.04);
         // out of sight means a wall or a floor in between, so a detour
         if (!seen) walk = walk * 1.8 + 1.5;
-        if (!warp || d > WARP_RANGE) return walk;
+        if (d > warp) return walk;
         // next to a secret you still have to find a block to land on
         if (seen) return Math.min(walk, spot ? 0.7 : 1.3);
         // the maker's own jump: probably something to break in the way first
