@@ -49,7 +49,7 @@ public final class DungeonMapClient {
     /** Edges of wither doors, which are black and would vanish on the dark background. */
     private static final int WITHER_DOOR_EDGE = 0xFFB0B0B0;
     /** Size of the arrows for teammates and for you. */
-    private static final float MATE_SIZE = 0.8f, MY_SIZE = 1f;
+    private static final float MATE_SIZE = 1.2f, MY_SIZE = 1.5f;
     private static final int STRIPE = 0xFF2A2A2A, OUTLINE_DARK = 0xFF000000;
 
     private static DungeonMapFeature feature;
@@ -145,7 +145,7 @@ public final class DungeonMapClient {
             // marker positions are half map pixels from the middle of the map
             double col = ((d.x() + 128) / 2.0 - layout.startX) / (layout.roomSize + DungeonMapScanner.GAP);
             double row = ((d.y() + 128) / 2.0 - layout.startY) / (layout.roomSize + DungeonMapScanner.GAP);
-            if (col >= 0 && row >= 0 && col <= layout.cols && row <= layout.rows) 
+            if (col >= 0 && row >= 0 && col <= layout.cols && row <= layout.rows)
                 markers.add(new double[]{col, row, d.rot() * 22.5}); // 16 directions, 0 = south like yaw
         }
         String me = mc.player.getName().getString();
@@ -506,7 +506,7 @@ public final class DungeonMapClient {
 
     /** An arrowhead pointing up around (0,0), with a notch at the back: h is half its height, w half its width. */
     private static void arrowShape(GuiGraphicsExtractor g, int h, int w, int color) {
-        int notch = h / 2;
+        int notch = h * 2 / 3;
         for (int y = -h; y < h; y++) {
             int out = Math.max(1, Math.round(w * (y + h + 1) / (2f * h)));
             int in = y < notch ? 0 : Math.round(w * (y - notch + 1) / (float) (h - notch) * 0.7f);
