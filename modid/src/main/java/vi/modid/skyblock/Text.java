@@ -166,6 +166,7 @@ public final class Text {
             case "MYTHIC" -> 0xFFFF55FF;
             case "DIVINE" -> 0xFF55FFFF;
             case "SPECIAL", "VERY_SPECIAL" -> 0xFFFF5555;
+            case "ULTIMATE", "ADMIN" -> 0xFFAA0000;
             default -> 0xFFFFFFFF;
         };
     }
