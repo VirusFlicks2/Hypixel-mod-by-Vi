@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.65.0",
+    "title": "Arrows on the Dungeon Map",
+    "lines": [
+      "You and your teammates are now arrows on the Dungeon Map instead of dots. Each arrow points where that person is facing. Yours is white and a little bigger."
+    ]
+  },
+  {
     "version": "0.64.0",
     "title": "Colored and chroma enchants",
     "lines": [

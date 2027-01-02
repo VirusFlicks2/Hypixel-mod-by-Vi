@@ -48,6 +48,8 @@ public final class DungeonMapClient {
     private static final int BG_RGB = 0x0E0E10;
     /** Edges of wither doors, which are black and would vanish on the dark background. */
     private static final int WITHER_DOOR_EDGE = 0xFFB0B0B0;
+    /** Size of the arrows for teammates and for you. */
+    private static final float MATE_SIZE = 0.8f, MY_SIZE = 1f;
     private static final int STRIPE = 0xFF2A2A2A, OUTLINE_DARK = 0xFF000000;
 
     private static DungeonMapFeature feature;
@@ -143,7 +145,8 @@ public final class DungeonMapClient {
             // marker positions are half map pixels from the middle of the map
             double col = ((d.x() + 128) / 2.0 - layout.startX) / (layout.roomSize + DungeonMapScanner.GAP);
             double row = ((d.y() + 128) / 2.0 - layout.startY) / (layout.roomSize + DungeonMapScanner.GAP);
-            if (col >= 0 && row >= 0 && col <= layout.cols && row <= layout.rows) markers.add(new double[]{col, row});
+            if (col >= 0 && row >= 0 && col <= layout.cols && row <= layout.rows) 
+                markers.add(new double[]{col, row, d.rot() * 22.5}); // 16 directions, 0 = south like yaw
         }
         String me = mc.player.getName().getString();
         List<String> alive = new ArrayList<>();
@@ -163,8 +166,10 @@ public final class DungeonMapClient {
         }
     }
 
-    /** A player's real position, in rooms from the corner of the grid. */
-    private static double[] roomPos(Player pl) { return new double[]{(pl.getX() + 200) / 32.0, (pl.getZ() + 200) / 32.0}; }
+    /** A player's real position in rooms from the corner of the grid, and where they look: {col, row, yaw}. */
+    private static double[] roomPos(Player pl) {
+        return new double[]{(pl.getX() + 200) / 32.0, (pl.getZ() + 200) / 32.0, pl.getViewYRot(1f)};
+    }
 
     private static void scan(Minecraft mc) {
         MapItemSavedData data = mapData(mc);
@@ -471,27 +476,46 @@ public final class DungeonMapClient {
         Minecraft mc = Minecraft.getInstance();
         String me = mc.player.getName().getString();
         Set<String> drawn = new java.util.HashSet<>();
-        for (double[] p : people.unnamed()) dot(g, ox, oy, p, LABEL);
+        for (double[] p : people.unnamed()) arrow(g, ox, oy, p, MATE_SIZE, LABEL);
         for (Player pl : mc.level.players()) {
             String name = pl.getName().getString();
             if (name.equals(me) || !DungeonRun.party.containsKey(name)) continue;
             drawn.add(name);
-            dot(g, ox, oy, roomPos(pl), classColor(name));
+            arrow(g, ox, oy, roomPos(pl), MATE_SIZE, classColor(name));
         }
         for (DungeonRun.Member m : DungeonRun.party.values()) {
             double[] p = m.dead || drawn.contains(m.name) || m.name.equals(me) ? null : people.of(m.name);
-            if (p != null) dot(g, ox, oy, p, classColor(m.name));
+            if (p != null) arrow(g, ox, oy, p, MATE_SIZE, classColor(m.name));
         }
-        dot(g, ox, oy, roomPos(mc.player), WHITE);
+        arrow(g, ox, oy, roomPos(mc.player), MY_SIZE, WHITE);
     }
 
-    private static void dot(GuiGraphicsExtractor g, int ox, int oy, double[] pos, int color) {
-        int s = 2;
+    /** An arrow for one person, pointing where they face: pos is {col, row, yaw}. */
+    private static void arrow(GuiGraphicsExtractor g, int ox, int oy, double[] pos, float size, int color) {
         double gx = pos[0] * STRIDE, gy = pos[1] * STRIDE;
         if (gx < 0 || gy < 0 || gx > imgW || gy > imgH) return;
-        int x = ox + (int) gx, y = oy + (int) gy;
-        g.fill(x - s - 1, y - s - 1, x + s + 2, y + s + 2, OUTLINE_DARK);
-        g.fill(x - s, y - s, x + s + 1, y + s + 1, color);
+        g.pose().pushMatrix();
+        g.pose().translate((float) (ox + gx), (float) (oy + gy));
+        // the arrow is drawn pointing up (north on the map); yaw 0 is south, and both turn clockwise
+        g.pose().rotate((float) Math.toRadians(pos[2] + 180));
+        g.pose().scale(size / 2, size / 2); // drawn in half pixels, so the edges are smoother
+        arrowShape(g, 10, 9, OUTLINE_DARK);
+        arrowShape(g, 7, 6, color);
+        g.pose().popMatrix();
+    }
+
+    /** An arrowhead pointing up around (0,0), with a notch at the back: h is half its height, w half its width. */
+    private static void arrowShape(GuiGraphicsExtractor g, int h, int w, int color) {
+        int notch = h / 2;
+        for (int y = -h; y < h; y++) {
+            int out = Math.max(1, Math.round(w * (y + h + 1) / (2f * h)));
+            int in = y < notch ? 0 : Math.round(w * (y - notch + 1) / (float) (h - notch) * 0.7f);
+            if (in == 0) g.fill(-out, y, out, y + 1, color);
+            else if (in < out) {
+                g.fill(-out, y, -in, y + 1, color);
+                g.fill(in, y, out, y + 1, color);
+            }
+        }
     }
 
     private static String classLetter(String cls) { return cls.isEmpty() ? "?" : cls.substring(0, 1); }
