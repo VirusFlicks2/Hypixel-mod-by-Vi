@@ -37,7 +37,8 @@ import static vi.modid.hud.Panel.*;
  * Dungeon Profit: runs, reward chests, loot value, chest and reroll costs, per Session, Daily and Total.
  * A chest is only counted when its "CHEST REWARDS" chat line follows a menu we read, never from your inventory,
  * and coin values are stored as they were when you opened it.
- * Time only counts in a dungeon, or in the Dungeon Hub with a party of 3 or more. Chests and runs always count.
+ * Time only counts in a dungeon, or in the Dungeon Hub with a party of 3 or more once the
+ * Session has a finished run. Chests and runs always count.
  */
 public class DungeonProfitFeature extends DungeonFeature {
     private static final Logger LOGGER = LoggerFactory.getLogger("skyhub");
@@ -68,7 +69,8 @@ public class DungeonProfitFeature extends DungeonFeature {
     public DungeonProfitFeature() {
         super("dungeon_profit", "Dungeon Profit",
                 "Runs, chest loot value, chest and reroll costs, with coins/hour and profit per floor. Also counts "
-                        + "chests opened at Croesus. Time only counts in a dungeon, or in the Dungeon Hub with a party of 3 or more.", "Loot");
+                        + "chests opened at Croesus. Time only counts in a dungeon, or in the Dungeon Hub with a party of 3 or "
+                        + "more after the first finished run of the session.", "Loot");
     }
 
     public void install() {
@@ -111,13 +113,16 @@ public class DungeonProfitFeature extends DungeonFeature {
         inHub = SkyBlockLocation.island().toLowerCase(Locale.ROOT).contains("dungeon hub")
                 || "Dungeon Hub".equals(HypixelLocation.mapHere());
         if (inHub && !wasInHub) PartyTracker.requestRefreshSoon(); // in case a party change had no chat line we know
-        boolean counts = DungeonRun.inDungeon() || inHub && PartyTracker.size() >= HUB_PARTY;
+        boolean counts = DungeonRun.inDungeon() || inHub && PartyTracker.size() >= HUB_PARTY && ranThisSession();
         if (counts != timeCounts && debug.get()) {
-            LOGGER.info("[dungeon profit] time {}: in dungeon {}, in hub {}, party of {}", counts ? "counts" : "paused",
-                    DungeonRun.inDungeon(), inHub, PartyTracker.size());
+            LOGGER.info("[dungeon profit] time {}: in dungeon {}, in hub {}, party of {}, finished a run {}", counts ? "counts" : "paused",
+                    DungeonRun.inDungeon(), inHub, PartyTracker.size(), ranThisSession());
         }
         timeCounts = counts;
     }
+
+    /** A run was finished since the Session was last reset, whichever view the panel shows. */
+    private boolean ranThisSession() { return log.get(Views.SESSION).runs > 0; }
 
     private void readMenu(Minecraft mc, long now) {
         DungeonProfitLogic.Chest chest = ChestValueClient.openChest();
@@ -237,7 +242,9 @@ public class DungeonProfitFeature extends DungeonFeature {
             p.line("Profit", LABEL, Text.coins(profit), profit < 0 ? RED : GREEN, Text.rate(profit, active, true), AQUA);
             if (pile.timedRuns > 0) p.line("Average run", LABEL, Text.duration(pile.runMs / pile.timedRuns), WHITE, "", GRAY);
             p.line("Time", LABEL, Text.duration(active), WHITE, !timeCounts || log.paused(now) ? "Paused" : "", GRAY);
-            if (inHub && !timeCounts) p.note("Time needs a party of " + HUB_PARTY + "+ here", GRAY);
+            if (inHub && !timeCounts) {
+                p.note(ranThisSession() ? "Time needs a party of " + HUB_PARTY + "+ here" : "Time starts with your first run", GRAY);
+            }
             if (showFloors.get()) floors(p, pile);
             if (pile.unpriced > 0) p.note(Text.count(pile.unpriced) + " not priced", GRAY);
             if (!ItemPricer.pricesLoaded()) p.note(ItemPricer.priceStatus(), GRAY);

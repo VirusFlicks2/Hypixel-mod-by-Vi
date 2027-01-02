@@ -4,6 +4,7 @@
     "title": "Fairer Dungeon Profit per hour",
     "lines": [
       "Dungeon Profit's time now only runs inside a dungeon, or in the Dungeon Hub while you are in a party of 3 or more (you included). Everywhere else it pauses.",
+      "In the hub it also waits until you have finished the first run of the session. Reset Session starts that over.",
       "Runs and chests still count as before, also at Croesus."
     ]
   },
