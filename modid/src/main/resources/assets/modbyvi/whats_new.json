@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.68.0",
+    "title": "Fairer Dungeon Profit per hour",
+    "lines": [
+      "Dungeon Profit's time now only runs inside a dungeon, or in the Dungeon Hub while you are in a party of 3 or more (you included). Everywhere else it pauses.",
+      "Runs and chests still count as before, also at Croesus."
+    ]
+  },
+  {
     "version": "0.67.1",
     "title": "No more alerts in the lobby",
     "lines": [

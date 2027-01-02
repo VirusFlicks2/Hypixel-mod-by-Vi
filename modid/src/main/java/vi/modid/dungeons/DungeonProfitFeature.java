@@ -14,6 +14,8 @@ import vi.modid.core.Setting;
 import vi.modid.hud.HudManager;
 import vi.modid.hud.HudWidget;
 import vi.modid.hud.Panel;
+import vi.modid.lodestone.HypixelLocation;
+import vi.modid.party.PartyTracker;
 import vi.modid.skyblock.ChatFeed;
 import vi.modid.skyblock.ItemPricer;
 import vi.modid.skyblock.LowestBinPrices;
@@ -35,9 +37,11 @@ import static vi.modid.hud.Panel.*;
  * Dungeon Profit: runs, reward chests, loot value, chest and reroll costs, per Session, Daily and Total.
  * A chest is only counted when its "CHEST REWARDS" chat line follows a menu we read, never from your inventory,
  * and coin values are stored as they were when you opened it.
+ * Time only counts in a dungeon, or in the Dungeon Hub with a party of 3 or more. Chests and runs always count.
  */
 public class DungeonProfitFeature extends DungeonFeature {
     private static final Logger LOGGER = LoggerFactory.getLogger("skyhub");
+    private static final int HUB_PARTY = 3; // you included
 
     /** Off hides the panel only; counting depends on isEnabled(), so it keeps going. */
     public final Setting.Bool showPanel = add(new Setting.Bool("show_panel", "Show Panel (off = hidden, still counts)", true));
@@ -57,14 +61,14 @@ public class DungeonProfitFeature extends DungeonFeature {
     private final WhenPriced pricing = new WhenPriced();
     private String croesusFloor = "", lastLogged = "";
     private long lastEvent;
-    private boolean inHub;
+    private boolean inHub, timeCounts;
     private int ticks;
     private ItemStack icon;
 
     public DungeonProfitFeature() {
         super("dungeon_profit", "Dungeon Profit",
                 "Runs, chest loot value, chest and reroll costs, with coins/hour and profit per floor. Also counts "
-                        + "chests opened at Croesus.", "Loot");
+                        + "chests opened at Croesus. Time only counts in a dungeon, or in the Dungeon Hub with a party of 3 or more.", "Loot");
     }
 
     public void install() {
@@ -90,15 +94,29 @@ public class DungeonProfitFeature extends DungeonFeature {
         if (!isEnabled() || mc.player == null) return;
         long now = System.currentTimeMillis();
         readMenu(mc, now);
-        log.tick(now, TrackerUi.ms(idle), true);
+        if (++ticks % 20 == 0) whereAmI();
+        log.tick(now, TrackerUi.ms(idle), timeCounts);
         bookPriced(now);
-        if (++ticks % 20 != 0) return;
-        inHub = SkyBlockLocation.island().toLowerCase(Locale.ROOT).contains("dungeon hub");
+        if (ticks % 20 != 0) return;
         if (DungeonRun.running()) log.activity(now);
         if (DungeonRun.inDungeon() || inHub || !pricing.isEmpty()) {
             ItemPricer.tickShared();
             LowestBinPrices.SHARED.tick();
         }
+    }
+
+    /** Once a second: does time count here? */
+    private void whereAmI() {
+        boolean wasInHub = inHub;
+        inHub = SkyBlockLocation.island().toLowerCase(Locale.ROOT).contains("dungeon hub")
+                || "Dungeon Hub".equals(HypixelLocation.mapHere());
+        if (inHub && !wasInHub) PartyTracker.requestRefreshSoon(); // in case a party change had no chat line we know
+        boolean counts = DungeonRun.inDungeon() || inHub && PartyTracker.size() >= HUB_PARTY;
+        if (counts != timeCounts && debug.get()) {
+            LOGGER.info("[dungeon profit] time {}: in dungeon {}, in hub {}, party of {}", counts ? "counts" : "paused",
+                    DungeonRun.inDungeon(), inHub, PartyTracker.size());
+        }
+        timeCounts = counts;
     }
 
     private void readMenu(Minecraft mc, long now) {
@@ -218,7 +236,8 @@ public class DungeonProfitFeature extends DungeonFeature {
             p.divider();
             p.line("Profit", LABEL, Text.coins(profit), profit < 0 ? RED : GREEN, Text.rate(profit, active, true), AQUA);
             if (pile.timedRuns > 0) p.line("Average run", LABEL, Text.duration(pile.runMs / pile.timedRuns), WHITE, "", GRAY);
-            p.line("Time", LABEL, Text.duration(active), WHITE, log.paused(now) ? "Paused" : "", GRAY);
+            p.line("Time", LABEL, Text.duration(active), WHITE, !timeCounts || log.paused(now) ? "Paused" : "", GRAY);
+            if (inHub && !timeCounts) p.note("Time needs a party of " + HUB_PARTY + "+ here", GRAY);
             if (showFloors.get()) floors(p, pile);
             if (pile.unpriced > 0) p.note(Text.count(pile.unpriced) + " not priced", GRAY);
             if (!ItemPricer.pricesLoaded()) p.note(ItemPricer.priceStatus(), GRAY);
