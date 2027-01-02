@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.60.0",
+    "title": "No more potion effects beside your inventory",
+    "lines": [
+      "New: Hide Potion Effects In Inventory, under Misc. The boxes to the right of your inventory are gone. It is on from the start.",
+      "You still have the effects. To see the boxes again, turn it off."
+    ]
+  },
+  {
     "version": "0.59.0",
     "title": "Best route to the secrets you still need",
     "lines": [

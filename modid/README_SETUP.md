@@ -97,6 +97,12 @@ hidden, because the ones Hypixel sends can mean something (burrows, Wishing Comp
 "Smoke And Flames Around Blazes" (on by default) hides them within 10 blocks of a blaze or the Blaze slayer boss, also
 after it splits. "Log Particles Hypixel Sends Near Blazes" (Dev tab) writes what is left to the log as `[blaze particles]`.
 
+## Hide Potion Effects In Inventory (Misc)
+
+On by default. Leaves out the potion effect boxes the game draws to the right of your inventory. Only the drawing is
+changed: the effects stay, and the small icons in the top right of the screen are not touched. Devonian has the same
+switch (Hide Inventory Effects), so only one of the two is needed.
+
 ## What's new in this version
 
 - **Mod Settings tab** (top of the sidebar, opens by default): "Edit HUD" opens a screen where you drag overlays
