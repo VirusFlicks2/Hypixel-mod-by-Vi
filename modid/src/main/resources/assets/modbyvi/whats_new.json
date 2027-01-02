@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.60.1",
+    "title": "No Etherwarp in rooms that block it",
+    "lines": [
+      "Dungeon Waypoints: the secret route no longer tells you to Etherwarp in Three Weirdos, Old Trap and New Trap. It plans those rooms on foot."
+    ]
+  },
+  {
     "version": "0.60.0",
     "title": "No more potion effects beside your inventory",
     "lines": [

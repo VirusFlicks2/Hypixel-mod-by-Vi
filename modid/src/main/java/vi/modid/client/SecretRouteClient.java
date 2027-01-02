@@ -45,6 +45,8 @@ public final class SecretRouteClient {
     /** Standing this close to the next secret for this many ticks without it being taken: a teammate has it already. */
     private static final double WAIT_REACH = 4;
     private static final int WAIT_TICKS = 100;
+    /** Rooms where Hypixel blocks Etherwarp, as seen by players. Not written down by Hypixel. */
+    private static final Set<String> NO_WARP = Set.of("Three Weirdos", "Old Trap", "New Trap");
     private static final int COLOR = 0xFF55FFFF;
 
     private static DungeonWaypointsFeature feature;
@@ -105,13 +107,16 @@ public final class SecretRouteClient {
             taken[i] = route.isSpot(i) || skipped.contains(i) || SecretsTaken.taken(now.name(), route.node(i));
             iSee[i] = visible(mc, eye, i);
         }
-        plan = route.plan(me, at, iSee, sees, taken, feature.canWarp.get() ? feature.warpRange.get() : 0, plan);
+        plan = route.plan(me, at, iSee, sees, taken, warp(), plan);
         if (plan == null) { shown = Set.of(); log("nothing left in " + now.name()); return; }
         nextSeen = iSee[plan.stops().get(0)];
         shown = needed(p);
         skipIfGone(p);
         logPlan();
     }
+
+    /** How far you can Etherwarp in this room, 0 if not at all. */
+    private static double warp() { return feature.canWarp.get() && !NO_WARP.contains(room.name()) ? feature.warpRange.get() : 0; }
 
     private static boolean wanted() {
         if (route.size() == 0 || finished.contains(room) || state == DungeonMapScanner.State.ALL_SECRETS) return false;
@@ -219,7 +224,7 @@ public final class SecretRouteClient {
         frame.box(new AABB(b).inflate(0.03), COLOR, width);
         if (!f.titles.get()) return;
         double far = cam.distanceTo(to);
-        String what = route.isSpot(next) ? nextSeen && f.canWarp.get() && cam.distanceTo(to) <= f.warpRange.get() ? "Etherwarp here" : "Go here" : "Next secret";
+        String what = route.isSpot(next) ? nextSeen && cam.distanceTo(to) <= warp() ? "Etherwarp here" : "Go here" : "Next secret";
         frame.label(what, to.add(0, route.isSpot(next) ? 0.9 : 1.2, 0), (float) (f.titleSize.get() * 1.8 * Math.max(1, far / 14)), COLOR);
     }
 
@@ -234,7 +239,7 @@ public final class SecretRouteClient {
     }
 
     private static void logPlan() {
-        if (DungeonRun.debug()) log(room.name() + " map=" + state + " seen=" + nextSeen + " " + describe());
+        if (DungeonRun.debug()) log(room.name() + " map=" + state + " seen=" + nextSeen + " warp=" + warp() + " " + describe());
     }
 
     private static void log(String s) {
