@@ -6,7 +6,7 @@ import vi.modid.dungeons.*;
 import java.util.*;
 public class OdinShot implements FabricClientGameTest {
     static Object get(Class<?> k, String f) { try { var x = k.getDeclaredField(f); x.setAccessible(true); return x.get(null); } catch (Exception e) { throw new RuntimeException(e); } }
-    static void map(String m) { try { var x = vi.modid.lodestone.HypixelLocation.class.getDeclaredMethod("setMap", String.class); x.setAccessible(true); x.invoke(null, m); } catch (Exception e) { throw new RuntimeException(e); } }
+    static void map(String m) { try { var x = vi.modid.lodestone.HypixelLocation.class.getDeclaredMethod("setMap", String.class, Boolean.class); x.setAccessible(true); x.invoke(null, m, true); } catch (Exception e) { throw new RuntimeException(e); } }
     static String wp(int x, int y, int z, String color, boolean fill, String box, String title) { return "{\"blockPos\":{\"x\":"+x+",\"y\":"+y+",\"z\":"+z+"},\"color\":\""+color+"\",\"filled\":"+fill+",\"depth\":false,\"aabb\":"+box+",\"title\":\""+title+"\"}"; }
     static String sec(int x, int y, int z, String title) { return wp(x, y, z, "#76FF55FF", false, FULL, title).replace("\"title\"", "\"type\":\"SECRET\",\"title\""); }
     static String left(String... all) { var r = DungeonRooms.current(); StringBuilder b = new StringBuilder(); for (var x : Features.DUNGEON_WAYPOINTS.in(r.name())) if (x.secret() && !vi.modid.client.SecretsTaken.taken(r.name(), x)) b.append(x.title()).append(','); return b.toString(); }
@@ -48,12 +48,17 @@ public class OdinShot implements FabricClientGameTest {
             c.waitTicks(15);
             c.runOnClient(mc -> { name(14, "Test One", "1x1");
                 mc.keyboardHandler.setClipboard("{\"Test One\":[" + wp(15,75,15,"#F600FFFF",true,FULL,"t2") + "," + wp(15,70,24,"#FE3C3CFF",false,FULL,"") + "," + wp(15,71,24,"#FE3C3CFF",false,FULL,"") + ","
-                  + sec(4,70,6,"s1") + "," + sec(6,70,24,"s3") + "]}");
+                  + sec(4,70,6,"s1") + "," + sec(6,70,24,"s3") + "," + sec(24,71,6,"s4 bat (hyp)") + "," + wp(26,71,9,"#F600FFFF",false,FULL,"t8 bat (hyp)") + "]}");
                 mc.player.connection.sendCommand("vidwp import"); });
             c.waitTicks(60); c.runOnClient(mc -> say("walking, wall with 2 blocks to break")); c.takeScreenshot("odin-line1");
             s.runCommand("fill -130 70 -121 -130 71 -121 air"); c.waitTicks(40); c.runOnClient(mc -> say("broken (want break=0)")); c.takeScreenshot("odin-line2");
             s.runCommand("tp @a -124 70 -125 120 15"); c.waitTicks(40); c.runOnClient(mc -> say("other side")); c.takeScreenshot("odin-line3");
             s.runCommand("fill -134 70 -126 -120 74 -126 polished_andesite"); s.runCommand("tp @a -124 70 -124 90 15"); c.waitTicks(40); c.runOnClient(mc -> say("second wall, go round")); c.takeScreenshot("odin-line4");
+            s.runCommand("summon bat -112 71 -110 {NoAI:1b,attributes:[{id:\"minecraft:max_health\",base:100}],Health:100f}"); s.runCommand("summon bat -131 71 -107 {NoAI:1b}");
+            s.runCommand("tp @a -122 70 -118 -140 5"); c.waitTicks(30);
+            c.runOnClient(mc -> { for (var e : mc.level.entitiesForRendering()) if (e instanceof net.minecraft.world.entity.ambient.Bat b) System.out.println("ODINCHECK route bat hp=" + b.getMaxHealth() + " glow=" + mc.shouldEntityAppearGlowing(b)); });
+            c.takeScreenshot("odin-line7");
+            c.runOnClient(mc -> bat(mc, -112, 71, -110, .1f)); s.runCommand("kill @e[type=bat]"); c.waitTicks(30); c.takeScreenshot("odin-line8");
             c.runOnClient(mc -> Features.DUNGEON_WAYPOINTS.canWarp.set(true)); s.runCommand("tp @a -124 70 -112 180 -20"); c.waitTicks(40); c.runOnClient(mc -> say("with Etherwarp, t2 in view"));  c.takeScreenshot("odin-line5");
             s.runCommand("fill -126 70 -114 -122 72 -114 glass"); s.runCommand("setblock -121 76 -121 glass"); s.runCommand("fill -128 73 -116 -114 78 -116 stone"); c.waitTicks(40); c.runOnClient(mc -> say("t2 hidden, go where it can be seen"));  c.takeScreenshot("odin-line6");
         }
