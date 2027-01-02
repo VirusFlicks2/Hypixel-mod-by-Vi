@@ -35,6 +35,7 @@ public class DungeonWaypointsFeature extends DungeonFeature {
     public final Setting.Bool route = add(new Setting.Bool("route", "Best Route To The Secrets Left", true));
     public final Setting.Bool routeCleared = add(new Setting.Bool("route_cleared", "Route: Only Once The Room Is Cleared", true));
     public final Setting.Bool routeOnly = add(new Setting.Bool("route_only", "Route: Hide Waypoints It Doesn't Need", true));
+    public final Setting.Bool outline = add(new Setting.Bool("route_outline", "Route: Outline The Next Secret", true));
     public final Setting.Bool canWarp = add(new Setting.Bool("route_etherwarp", "Route: I Can Etherwarp", true));
     public final Setting.Slider warpRange = add(new Setting.Slider("route_range", "Route: Etherwarp Range (Blocks)", 61, 57, 61, 1));
     public final Setting.Bool titles = add(new Setting.Bool("titles", "Show Waypoint Names", true));

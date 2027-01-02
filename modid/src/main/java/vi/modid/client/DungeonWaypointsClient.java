@@ -54,13 +54,12 @@ public final class DungeonWaypointsClient {
                 frame.box(m.box, w.argb(), width);
                 if (w.filled()) frame.filledBox(m.box, (w.argb() & 0xFFFFFF) | (w.argb() >>> 24) * 2 / 5 << 24);
             }
-            String name = SecretRouteClient.name(w);
-            if (name == null || !f.titles.get()) continue;
+            if (w.title() == null || !f.titles.get()) continue;
             // Move the name out of its block towards you, or the block would hide it.
             Vec3 c = m.box.getCenter(), to = cam.subtract(c);
             double far = to.length();
             Vec3 at = c.add(to.normalize().scale(Math.max(0, Math.min(0.9, far - 0.5))));
-            frame.label(name, at, (float) (f.titleSize.get() * Math.max(1, far / 14)), 0xFFFFFFFF);
+            frame.label(w.title(), at, (float) (f.titleSize.get() * Math.max(1, far / 14)), 0xFFFFFFFF);
         }
         SecretRouteClient.draw(f, frame);
     }

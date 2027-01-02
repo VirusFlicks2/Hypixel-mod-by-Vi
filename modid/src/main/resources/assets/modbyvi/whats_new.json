@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.71.0",
+    "title": "Clearer line to the next dungeon secret",
+    "lines": [
+      "Dungeon Waypoints: the blue line now goes around walls instead of through them, to the stop or to a place you can Etherwarp to it from.",
+      "Blocks you need to break on the way are orange and say Break.",
+      "The secret the line leads to has a green outline. Only that one is shown, with how many are left after it."
+    ]
+  },
+  {
     "version": "0.70.0",
     "title": "Daily view for the Diana panels",
     "lines": [

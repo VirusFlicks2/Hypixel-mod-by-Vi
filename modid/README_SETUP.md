@@ -650,10 +650,14 @@ list, sidebar and menus, and only draw panels, tooltips and alerts. Nothing clic
 **Dungeon Waypoints (beta, Map)**
 
 **Best Route To The Secrets Left** (on by default) works once the map shows the room as cleared, or if the map can't be read. A blue line goes to
-the next stop ("Etherwarp here", "Go here" or "Next secret") and on to the next secret, and the secrets left are numbered in the
+the next stop ("Etherwarp here", "Go here" or "Next secret") and on to the next secret. The secrets left are taken in the
 quickest order from where you stand. It is worked out again as you move, as secrets are taken and as walls are broken. Set your own Etherwarp range
 (57 to 61 blocks) if it isn't 61. In Three Weirdos, Old Trap and New Trap it plans on foot, because Etherwarp is blocked there. Times are estimates: it knows what can be seen from where, not where the floor is. It stops when the map shows a green check or the action bar
 says all secrets are found. A secret you stand next to for 5 seconds without it being taken is skipped until you come back. Log lines: `[dungeon] route`.
+
+If a wall is in the way, the line is a walking path (`dungeons/RoutePath`) to the stop or to a place it can be Etherwarped to from. Blocks the
+route marks to break (red waypoints, and cracked bricks next to a "boom" waypoint) can be part of the way: they turn orange and say Break.
+**Route: Outline The Next Secret** outlines the chest, lever, item or bat the line leads to, and hides behind blocks like the rest.
 
 Comes with a route for 126 rooms (`assets/modbyvi/dungeons/default_route.txt`), used until you import your own. The route is by 3ppopka,
 improved by swavy, inspired by flameofwar (see `DEFAULT_ROUTE_CREDITS.txt`). **Use The

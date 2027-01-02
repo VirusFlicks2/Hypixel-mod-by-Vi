@@ -47,7 +47,7 @@ public final class SecretRouteClient {
     private static final int WAIT_TICKS = 100;
     /** Rooms where Hypixel blocks Etherwarp, as seen by players. Not written down by Hypixel. */
     private static final Set<String> NO_WARP = Set.of("Three Weirdos", "Old Trap", "New Trap");
-    private static final int COLOR = 0xFF55FFFF;
+    private static final int COLOR = 0xFF55FFFF, BREAK_COLOR = 0xFFFFAA00, BREAK_FILL = 0x66FFAA00, SECRET_COLOR = 0xFF55FF55, SECRET_FILL = 0x4055FF55;
 
     private static DungeonWaypointsFeature feature;
     private static DungeonRooms.Current room;
@@ -96,6 +96,10 @@ public final class SecretRouteClient {
         }
         if (!wanted()) { plan = null; return; }
         look(mc);
+        if (plan != null) {
+            int next = plan.stops().get(0);
+            SecretPathClient.tick(mc, BlockPos.containing(at[next][0], route.node(next).y(), at[next][2]), at[next], route.isSpot(next), warp());
+        }
         int n = route.size();
         if (checked < n * n || ticks % 5 != 0) return;
 
@@ -135,6 +139,7 @@ public final class SecretRouteClient {
             at[i] = new double[]{now.placement().blockX(w) + 0.5, w.y() + (route.isSpot(i) ? 1 : 0.5), now.placement().blockZ(w) + 0.5};
         }
         sees = new boolean[n][n];
+        SecretPathClient.enter(now.placement(), list, Minecraft.getInstance());
         checked = 0;
         inRoom = 0;
         plan = null;
@@ -178,13 +183,13 @@ public final class SecretRouteClient {
 
     private static Vec3 point(int node) { return new Vec3(at[node][0], at[node][1], at[node][2]); }
 
-    /** The waypoints that matter right now: the way to the next secret, what is near it, and the secrets after it. */
+    /** The waypoints that matter right now: the way to the next secret, and what is near it. */
     private static Set<OdinWaypoint> needed(Vec3 me) {
         Set<OdinWaypoint> out = Collections.newSetFromMap(new IdentityHashMap<>());
         Set<OdinWaypoint> nodes = Collections.newSetFromMap(new IdentityHashMap<>());
         for (int i = 0; i < route.size(); i++) nodes.add(route.node(i));
         for (int i : plan.stops()) out.add(route.node(i));
-        for (int i : plan.secrets()) out.add(route.node(i));
+        out.add(route.node(plan.secrets().get(0)));
         for (OdinWaypoint w : source) {
             if (nodes.contains(w)) continue;
             Vec3 c = new Vec3(room.placement().blockX(w) + 0.5, w.y() + 0.5, room.placement().blockZ(w) + 0.5), a = me.add(0, 1, 0);
@@ -199,33 +204,107 @@ public final class SecretRouteClient {
     }
 
     /** True if this waypoint should be left out because the route doesn't need it now. */
-    static boolean hides(OdinWaypoint w) { return plan != null && feature.routeOnly.get() && !shown.contains(w); }
-
-    /** A waypoint's name, with its place in the order in front if it is one of the secrets left. */
-    static String name(OdinWaypoint w) {
-        if (plan != null && w.secret()) for (int i = 0; i < plan.secrets().size(); i++)
-            if (route.node(plan.secrets().get(i)) == w) return (i + 1) + ". " + (w.title() == null ? "secret" : w.title());
-        return w.title();
+    static boolean hides(OdinWaypoint w) {
+        if (plan == null) return false;
+        // drawn by the route itself, as an outline and as blocks to break
+        return feature.routeOnly.get() && !shown.contains(w) || feature.outline.get() && w == route.node(plan.secrets().get(0))
+                || broken(w);
     }
 
-    /** The line to the next secret, and what to do first. */
+    /** A block to break that is gone already. */
+    private static boolean broken(OdinWaypoint w) {
+        Minecraft mc = Minecraft.getInstance();
+        return SecretPathClient.isBreak(w) && mc.level != null
+                && mc.level.getBlockState(new BlockPos(room.placement().blockX(w), w.y(), room.placement().blockZ(w))).isAir();
+    }
+
+    /** The line to the next stop, what to do there, the blocks to break first, and the next secret's outline. */
     static void draw(DungeonWaypointsFeature f, WorldRender.Frame frame) {
         Minecraft mc = Minecraft.getInstance();
-        if (plan == null || mc.player == null) return;
+        if (plan == null || mc.player == null || mc.level == null) return;
         float width = f.width.get().floatValue() + 1;
         int next = plan.stops().get(0);
         Vec3 cam = frame.cameraPos(), to = point(next).add(0, route.isSpot(next) ? 0.05 : 0, 0);
-        Vec3 look = Vec3.directionFromRotation(mc.player.getXRot(), mc.player.getYRot());
-        frame.line(cam.add(look.scale(1.5)).add(0, -0.4, 0), to, COLOR, width);
-        List<Vec3> after = new ArrayList<>();
-        for (int i : plan.stops()) after.add(point(i).add(0, route.isSpot(i) ? 0.05 : 0, 0));
-        frame.line(after, (COLOR & 0xFFFFFF) | 0x90000000, width - 1);
-        BlockPos b = BlockPos.containing(at[next][0], route.node(next).y(), at[next][2]);
-        frame.box(new AABB(b).inflate(0.03), COLOR, width);
-        if (!f.titles.get()) return;
-        double far = cam.distanceTo(to);
-        String what = route.isSpot(next) ? nextSeen && cam.distanceTo(to) <= warp() ? "Etherwarp here" : "Go here" : "Next secret";
-        frame.label(what, to.add(0, route.isSpot(next) ? 0.9 : 1.2, 0), (float) (f.titleSize.get() * 1.8 * Math.max(1, far / 14)), COLOR);
+        Vec3 start = cam.add(Vec3.directionFromRotation(mc.player.getXRot(), mc.player.getYRot()).scale(1.5)).add(0, -0.4, 0);
+        if (SecretPathClient.direct()) {
+            frame.line(start, to, COLOR, width);
+        } else {
+            // start a few blocks ahead, so the line doesn't run through your feet
+            List<Vec3> way = SecretPathClient.line(mc.player.position());
+            int i = 0;
+            while (i < way.size() - 1 && way.get(i).distanceTo(mc.player.position()) < 3) i++;
+            if (!way.isEmpty()) {
+                List<Vec3> line = new ArrayList<>(way.subList(i, way.size()));
+                line.add(0, start);
+                frame.line(line, COLOR, width);
+                if (SecretPathClient.arrives() && route.isSpot(next) && way.get(way.size() - 1).distanceTo(to) > 3)
+                    label(f, frame, "Etherwarp from here", way.get(way.size() - 1).add(0, 1, 0), COLOR);
+            }
+        }
+        // the jumps after that, where one stop can be seen from the other
+        for (int k = 0; k + 1 < plan.stops().size(); k++) {
+            int a = plan.stops().get(k), b = plan.stops().get(k + 1);
+            if (sees[a][b]) frame.line(point(a).add(0, 0.05, 0), point(b), (COLOR & 0xFFFFFF) | 0x90000000, width - 1);
+        }
+        if (route.isSpot(next)) {
+            frame.box(new AABB(BlockPos.containing(at[next][0], route.node(next).y(), at[next][2])).inflate(0.03), COLOR, width);
+            label(f, frame, nextSeen && cam.distanceTo(to) <= warp() ? "Etherwarp here" : "Go here", to.add(0, 0.9, 0), COLOR);
+        }
+        drawBreaks(mc, f, frame, width);
+        drawSecret(mc, f, frame, width);
+    }
+
+    private static void drawBreaks(Minecraft mc, DungeonWaypointsFeature f, WorldRender.Frame frame, float width) {
+        Vec3 cam = frame.cameraPos(), nearest = null;
+        for (BlockPos b : SecretPathClient.breaks(mc)) {
+            AABB box = new AABB(b).inflate(0.01);
+            frame.filledBox(box, BREAK_FILL);
+            frame.box(box, BREAK_COLOR, width);
+            Vec3 c = Vec3.atCenterOf(b);
+            if (nearest == null || cam.distanceTo(c) < cam.distanceTo(nearest)) nearest = c;
+        }
+        if (nearest == null) return;
+        Vec3 out = cam.subtract(nearest);
+        label(f, frame, "Break", nearest.add(out.normalize().scale(Math.clamp(out.length() - 0.5, 0, 1))), BREAK_COLOR);
+    }
+
+    /** Only the secret the line leads to: the chest, lever or skull itself, the item lying there, or the bat. */
+    private static void drawSecret(Minecraft mc, DungeonWaypointsFeature f, WorldRender.Frame frame, float width) {
+        int goal = plan.secrets().get(0);
+        OdinWaypoint w = route.node(goal);
+        if (f.outline.get()) {
+            AABB box = secretBox(mc, w, BlockPos.containing(at[goal][0], w.y(), at[goal][2])).inflate(0.02);
+            frame.filledBox(box, SECRET_FILL);
+            frame.box(box, SECRET_COLOR, width + 1);
+        }
+        int more = plan.secrets().size() - 1;
+        label(f, frame, (w.title() == null ? "Next secret" : "Next secret: " + w.title()) + (more > 0 ? " (" + more + " more)" : ""),
+                point(goal).add(0, 1.2, 0), SECRET_COLOR);
+    }
+
+    private static AABB secretBox(Minecraft mc, OdinWaypoint w, BlockPos b) {
+        var shape = mc.level.getBlockState(b).getShape(mc.level, b);
+        if (!shape.isEmpty()) return shape.bounds().move(b);
+        Vec3 c = Vec3.atCenterOf(b);
+        boolean bat = w.title() != null && w.title().toLowerCase(java.util.Locale.ROOT).contains("bat");
+        net.minecraft.world.entity.Entity best = null;
+        double near = bat ? 10 : 2;
+        for (var e : mc.level.entitiesForRendering()) {
+            if (!(bat ? e instanceof net.minecraft.world.entity.ambient.Bat : e instanceof net.minecraft.world.entity.item.ItemEntity)) continue;
+            double d = e.position().distanceTo(c);
+            if (d < near) { near = d; best = e; }
+        }
+        return best == null ? new AABB(b) : best.getBoundingBox().inflate(0.1);
+    }
+
+    private static void label(DungeonWaypointsFeature f, WorldRender.Frame frame, String text, Vec3 at, int color) {
+        if (f.titles.get()) frame.label(text, at, (float) (f.titleSize.get() * 1.8 * Math.max(1, frame.cameraPos().distanceTo(at) / 14)), color);
+    }
+
+    /** For checks: blocks to break now, and whether the line goes straight there. */
+    public static String describeWay() {
+        return plan == null ? "none" : "direct=" + SecretPathClient.direct() + " arrives=" + SecretPathClient.arrives() + " break="
+                + SecretPathClient.breaks(Minecraft.getInstance()).size();
     }
 
     /** For the log and for checks: the stops to the next secret and the order of the secrets left. */
@@ -239,7 +318,7 @@ public final class SecretRouteClient {
     }
 
     private static void logPlan() {
-        if (DungeonRun.debug()) log(room.name() + " map=" + state + " seen=" + nextSeen + " warp=" + warp() + " " + describe());
+        if (DungeonRun.debug()) log(room.name() + " map=" + state + " seen=" + nextSeen + " warp=" + warp() + " way=" + (SecretPathClient.direct() ? "straight" : SecretPathClient.arrives() ? "around" : "unknown") + " " + describe());
     }
 
     private static void log(String s) {
