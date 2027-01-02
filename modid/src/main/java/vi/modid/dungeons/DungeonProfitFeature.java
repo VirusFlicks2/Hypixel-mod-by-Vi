@@ -15,7 +15,6 @@ import vi.modid.hud.HudManager;
 import vi.modid.hud.HudWidget;
 import vi.modid.hud.Panel;
 import vi.modid.lodestone.HypixelLocation;
-import vi.modid.party.PartyTracker;
 import vi.modid.skyblock.ChatFeed;
 import vi.modid.skyblock.ItemPricer;
 import vi.modid.skyblock.LowestBinPrices;
@@ -37,12 +36,10 @@ import static vi.modid.hud.Panel.*;
  * Dungeon Profit: runs, reward chests, loot value, chest and reroll costs, per Session, Daily and Total.
  * A chest is only counted when its "CHEST REWARDS" chat line follows a menu we read, never from your inventory,
  * and coin values are stored as they were when you opened it.
- * Time only counts in a dungeon, or in the Dungeon Hub with a party of 3 or more once the
- * Session has a finished run. Chests and runs always count.
+ * Time only counts in a dungeon, or in the Dungeon Hub once the Session has a finished run. Chests and runs always count.
  */
 public class DungeonProfitFeature extends DungeonFeature {
     private static final Logger LOGGER = LoggerFactory.getLogger("skyhub");
-    private static final int HUB_PARTY = 3; // you included
 
     /** Off hides the panel only; counting depends on isEnabled(), so it keeps going. */
     public final Setting.Bool showPanel = add(new Setting.Bool("show_panel", "Show Panel (off = hidden, still counts)", true));
@@ -69,8 +66,8 @@ public class DungeonProfitFeature extends DungeonFeature {
     public DungeonProfitFeature() {
         super("dungeon_profit", "Dungeon Profit",
                 "Runs, chest loot value, chest and reroll costs, with coins/hour and profit per floor. Also counts "
-                        + "chests opened at Croesus. Time only counts in a dungeon, or in the Dungeon Hub with a party of 3 or "
-                        + "more after the first finished run of the session.", "Loot");
+                        + "chests opened at Croesus. Time only counts in a dungeon, or in the Dungeon Hub after the "
+                        + "first finished run of the session.", "Loot");
     }
 
     public void install() {
@@ -109,14 +106,12 @@ public class DungeonProfitFeature extends DungeonFeature {
 
     /** Once a second: does time count here? */
     private void whereAmI() {
-        boolean wasInHub = inHub;
         inHub = SkyBlockLocation.island().toLowerCase(Locale.ROOT).contains("dungeon hub")
                 || "Dungeon Hub".equals(HypixelLocation.mapHere());
-        if (inHub && !wasInHub) PartyTracker.requestRefreshSoon(); // in case a party change had no chat line we know
-        boolean counts = DungeonRun.inDungeon() || inHub && PartyTracker.size() >= HUB_PARTY && ranThisSession();
+        boolean counts = DungeonRun.inDungeon() || inHub && ranThisSession();
         if (counts != timeCounts && debug.get()) {
-            LOGGER.info("[dungeon profit] time {}: in dungeon {}, in hub {}, party of {}, finished a run {}", counts ? "counts" : "paused",
-                    DungeonRun.inDungeon(), inHub, PartyTracker.size(), ranThisSession());
+            LOGGER.info("[dungeon profit] time {}: in dungeon {}, in hub {}, finished a run {}", counts ? "counts" : "paused",
+                    DungeonRun.inDungeon(), inHub, ranThisSession());
         }
         timeCounts = counts;
     }
@@ -242,9 +237,7 @@ public class DungeonProfitFeature extends DungeonFeature {
             p.line("Profit", LABEL, Text.coins(profit), profit < 0 ? RED : GREEN, Text.rate(profit, active, true), AQUA);
             if (pile.timedRuns > 0) p.line("Average run", LABEL, Text.duration(pile.runMs / pile.timedRuns), WHITE, "", GRAY);
             p.line("Time", LABEL, Text.duration(active), WHITE, !timeCounts || log.paused(now) ? "Paused" : "", GRAY);
-            if (inHub && !timeCounts) {
-                p.note(ranThisSession() ? "Time needs a party of " + HUB_PARTY + "+ here" : "Time starts with your first run", GRAY);
-            }
+            if (inHub && !timeCounts) p.note("Time starts with your first run", GRAY);
             if (showFloors.get()) floors(p, pile);
             if (pile.unpriced > 0) p.note(Text.count(pile.unpriced) + " not priced", GRAY);
             if (!ItemPricer.pricesLoaded()) p.note(ItemPricer.priceStatus(), GRAY);

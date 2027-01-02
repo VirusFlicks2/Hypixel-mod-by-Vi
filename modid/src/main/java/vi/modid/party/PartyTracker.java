@@ -54,19 +54,6 @@ public final class PartyTracker {
 
     public static boolean isEmpty() { return names.isEmpty() && uuids.isEmpty(); }
 
-    /**
-     * How many people are in your party, you included; 0 when you are not in one. The Mod API's list is used alone when
-     * there is one: chat only gives names, so adding those up as well would count people twice.
-     */
-    public static int size() {
-        var player = net.minecraft.client.Minecraft.getInstance().player;
-        if (isEmpty() || player == null) return 0;
-        long others = uuids.isEmpty()
-                ? names.stream().filter(n -> !n.equalsIgnoreCase(player.getGameProfile().name())).count()
-                : uuids.stream().filter(u -> !u.equals(player.getUUID())).count();
-        return (int) others + 1;
-    }
-
     public static Set<String> names() { return Collections.unmodifiableSet(names); }
 
     public static void clear() {
@@ -86,8 +73,8 @@ public final class PartyTracker {
         refreshAt = System.currentTimeMillis();
     }
 
-    /** After (re)joining Hypixel or arriving in the Dungeon Hub: ask the Mod API once things have settled. */
-    public static void requestRefreshSoon() {
+    /** After (re)joining Hypixel: ask the Mod API once things have settled. */
+    static void requestRefreshSoon() {
         if (PartyModApi.available()) refreshAt = System.currentTimeMillis() + 2000;
     }
 
