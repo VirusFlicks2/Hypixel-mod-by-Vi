@@ -45,6 +45,8 @@ public final class HypixelLocation {
 	private static volatile String currentMap;
 	/** The world currentMap was sent for. Until the next one arrives, a new world still has the old map name. */
 	private static Object mapWorld;
+	/** Whether that world is a SkyBlock one, null if Hypixel did not say. */
+	private static Boolean mapSkyBlock;
 	private static boolean modApi;
 	private static boolean locrawPending;
 	private static int ticksSinceJoin;
@@ -109,11 +111,12 @@ public final class HypixelLocation {
 		return "Dungeon Hub".equals(currentMap);
 	}
 
-	private static void setMap(String map) {
+	private static void setMap(String map, Boolean skyBlock) {
 		if (!Objects.equals(map, currentMap)) {
 			LOGGER.info("[LodestoneLocation] map changed: \"{}\" -> \"{}\"", currentMap, map);
 		}
 		currentMap = map;
+		mapSkyBlock = skyBlock;
 		mapWorld = Minecraft.getInstance().level;
 	}
 
@@ -121,6 +124,12 @@ public final class HypixelLocation {
 	public static String mapHere() {
 		Object world = Minecraft.getInstance().level;
 		return world != null && world == mapWorld ? currentMap : null;
+	}
+
+	/** Whether Hypixel said the world you are in right now is SkyBlock, or null while that isn't known. */
+	public static Boolean skyBlockHere() {
+		Object world = Minecraft.getInstance().level;
+		return world != null && world == mapWorld ? mapSkyBlock : null;
 	}
 
 	private static void tickFallback(Minecraft client) {
@@ -160,7 +169,8 @@ public final class HypixelLocation {
 		}
 		try {
 			JsonObject json = JsonParser.parseString(text).getAsJsonObject();
-			setMap(json.has("map") ? json.get("map").getAsString() : null);
+			setMap(json.has("map") ? json.get("map").getAsString() : null,
+					json.has("gametype") ? "SKYBLOCK".equalsIgnoreCase(json.get("gametype").getAsString()) : null);
 		} catch (JsonParseException | IllegalStateException | UnsupportedOperationException e) {
 			LOGGER.warn("[LodestoneLocation] failed to parse locraw response: \"{}\"", text, e);
 			return true;
@@ -177,7 +187,8 @@ public final class HypixelLocation {
 			var type = net.hypixel.modapi.packet.impl.clientbound.event.ClientboundLocationPacket.class;
 			api.createHandler(type, packet -> {
 				String map = packet.getMap().orElse(null);
-				Minecraft.getInstance().execute(() -> setMap(map));
+				Boolean skyBlock = packet.getServerType().map(t -> "SKYBLOCK".equalsIgnoreCase(t.name())).orElse(null);
+				Minecraft.getInstance().execute(() -> setMap(map, skyBlock));
 			});
 			api.subscribeToEventPacket(type);
 		}

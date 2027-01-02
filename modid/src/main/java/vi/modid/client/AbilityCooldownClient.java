@@ -19,6 +19,7 @@ import vi.modid.hud.HudManager;
 import vi.modid.hud.HudWidget;
 import vi.modid.hud.Panel;
 import vi.modid.skyblock.Sidebar;
+import vi.modid.skyblock.SkyBlockLocation;
 import vi.modid.skyblock.Text;
 
 import java.util.ArrayList;
@@ -377,7 +378,7 @@ public final class AbilityCooldownClient {
     // ---------------------------------------------------------------- hotbar
 
     private static void hotbar(GuiGraphicsExtractor g, DeltaTracker dt) {
-        if (feature == null || !feature.isEnabled() || !feature.hotbar.get() || readyAt.isEmpty()) return;
+        if (feature == null || !feature.isEnabled() || !feature.hotbar.get() || readyAt.isEmpty() || !SkyBlockLocation.onSkyBlock()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.isSpectator()) return;
         Inventory inv = mc.player.getInventory();
