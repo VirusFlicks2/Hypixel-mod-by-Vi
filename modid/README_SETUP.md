@@ -839,3 +839,12 @@ Open it from Farming > Greenhouse Planner or with `/lodestone greenhouse`. Displ
 ## Kuudra pet (0.38.0)
 - Open the Pets menu page that has your Kuudra pet. The bonus is saved per profile and only goes up.
 - To use your own number, or after selling the pet, turn off "Read Kuudra Pet From The Pets Menu" and use the slider.
+
+# Enchant Colors (Items & Pets > Enchant Colors, 0.64.0)
+
+Colors the enchants in an item's text by their level: chroma (moving rainbow) when maxed, gold above the enchanting
+table's best level, blue at that level, gray below it, pink for ultimates. Every color can be changed, and the rainbow has a
+speed and a width. Turn off SkyHanni's own enchant colors (Enchant Parsing) so the two don't both color the same text.
+
+Max levels come from SkyHanni-REPO (`data/enchant_levels.json`, MIT). An enchant that isn't in that list keeps Hypixel's
+color; turn on the debug switch on the Dev tab to log its name.

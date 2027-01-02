@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.64.0",
+    "title": "Colored and chroma enchants",
+    "lines": [
+      "New: Enchant Colors, under Items & Pets. Enchants on your items are colored by their level, and maxed ones get a moving rainbow (chroma). It is on from the start.",
+      "Gold is better than the enchanting table gives, blue is the table's best, gray is lower. Ultimate enchants stay pink.",
+      "You can change every color, and how fast and how wide the rainbow is."
+    ]
+  },
+  {
     "version": "0.60.1",
     "title": "No Etherwarp in rooms that block it",
     "lines": [

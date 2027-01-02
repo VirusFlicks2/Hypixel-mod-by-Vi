@@ -112,6 +112,7 @@ public final class Features {
     public static RoutesFeature MINING_ROUTES;
     public static RoutesFeature FORAGING_ROUTES;
     public static PriceTooltipFeature PRICE_TOOLTIP;
+    public static vi.modid.items.EnchantColorsFeature ENCHANT_COLORS;
     public static vi.modid.auction.ListingPriceFeature LISTING_PRICE;
     public static MiningInfoFeature MINING_INFO;
     public static PetDisplayFeature PET_DISPLAY;
@@ -305,6 +306,7 @@ public final class Features {
         CALENDAR = FeatureRegistry.register(new CalendarFeature());
         STONKS_REMINDER = FeatureRegistry.register(new vi.modid.stonks.StonksReminderFeature(vi.modid.client.StonksReminderClient::preview));
         PRICE_TOOLTIP = FeatureRegistry.register(new PriceTooltipFeature());
+        ENCHANT_COLORS = FeatureRegistry.register(new vi.modid.items.EnchantColorsFeature());
         LISTING_PRICE = FeatureRegistry.register(new vi.modid.auction.ListingPriceFeature());
         PET_DISPLAY = FeatureRegistry.register(new PetDisplayFeature());
         PET_WHEEL = FeatureRegistry.register(new vi.modid.pets.PetWheelFeature(() -> {
