@@ -122,8 +122,8 @@ public final class SecretRoute {
         List<Integer> stops = new ArrayList<>();
         stops.add(start[goal]);
         if (start[goal] != goal) { between(start[goal], goal, via, stops); stops.add(goal); }
-        // stops you are already standing on
-        while (stops.size() > 1 && dist(me, at[stops.get(0)]) < AT_SPOT) stops.remove(0);
+        // if you already stand on one of the stops, go on from there
+        for (int i = stops.size() - 2; i >= 0; i--) if (dist(me, at[stops.get(i)]) < AT_SPOT) { stops.subList(0, i + 1).clear(); break; }
         double sum = from[goal] + (goal == keepSecret ? KEEP_SECRET : 0);
         for (int i = 1; i < order.size(); i++) sum += t[order.get(i - 1)][order.get(i)];
         return new Plan(List.copyOf(stops), order, sum);
