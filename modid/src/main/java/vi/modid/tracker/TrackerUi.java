@@ -19,12 +19,11 @@ public final class TrackerUi {
     }
 
     /**
-     * The Diana panels: Event (the current mayor term, "Mayor Term" in older versions), Total or Session.
-     * They had Daily before; a panel left on that shows Event now.
+     * The Diana panels: Event (the current mayor term, "Mayor Term" in older versions), Daily, Total or Session.
      */
     public static Setting.Choice eventView(String id) {
-        Setting.Choice c = new Setting.Choice(id, "Panel Shows", List.of(Views.EVENT, Views.TOTAL, Views.SESSION), Views.EVENT)
-                .alias("Mayor Term", Views.EVENT).alias(Views.DAILY, Views.EVENT);
+        Setting.Choice c = new Setting.Choice(id, "Panel Shows", List.of(Views.EVENT, Views.DAILY, Views.TOTAL, Views.SESSION), Views.EVENT)
+                .alias("Mayor Term", Views.EVENT);
         c.hide();
         return c;
     }
