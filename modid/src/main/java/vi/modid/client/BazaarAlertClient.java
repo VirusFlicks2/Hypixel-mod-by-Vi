@@ -18,6 +18,7 @@ import vi.modid.client.gui.BazaarAlertsScreen;
 import vi.modid.client.gui.BazaarPickerScreen;
 import vi.modid.mining.BazaarPrices;
 import vi.modid.skyblock.ItemPricer;
+import vi.modid.skyblock.SkyBlockLocation;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -71,8 +72,8 @@ public final class BazaarAlertClient {
         if (!feature.isEnabled() || !AlertStore.anyEnabled()) return;
         ItemPricer.tickShared();
         BazaarPrices bz = ItemPricer.bazaar();
-        // only fire where the chat line can be seen, so nothing is used up on the title screen
-        if (mc.player == null || !bz.isLoaded()) return;
+        // only fire on SkyBlock, so nothing is used up on the title screen or in a lobby
+        if (mc.player == null || !bz.isLoaded() || !SkyBlockLocation.loadedIn()) return;
         boolean newFire = false;
         if (dirty || bz.lastOk() != checked) {
             checked = bz.lastOk();

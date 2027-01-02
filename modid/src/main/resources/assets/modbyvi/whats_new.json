@@ -1,10 +1,19 @@
 [
   {
+    "version": "0.67.1",
+    "title": "No more alerts in the lobby",
+    "lines": [
+      "Alerts and their sounds no longer go off in the Hypixel lobby or in other games.",
+      "If your Ubik's Cube gets ready, a minion runs out of fuel or a price alert is reached while you are away, you are told a few seconds after you join SkyBlock.",
+      "Alerts that would be old news by then, like an ability being ready, are skipped."
+    ]
+  },
+  {
     "version": "0.67.0",
     "title": "No more trackers in the lobby",
     "lines": [
       "Panels like Mining Profit, Diana Stats and Ubik's Cube now only show on SkyBlock. They hide in the Hypixel lobby and in other games, and come back when you join SkyBlock.",
-      "Your saved numbers are not changed. Short alerts can still pop up in the lobby."
+      "Your saved numbers are not changed."
     ]
   },
   {

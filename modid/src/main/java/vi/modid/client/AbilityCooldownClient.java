@@ -322,6 +322,7 @@ public final class AbilityCooldownClient {
     }
 
     private static void remind(String name) {
+        if (!SkyBlockLocation.onSkyBlock()) return; // old news by the time you are back
         if (feature.readyAlert.get()) Alerts.show(name + " ready!", GREEN, false);
         if (feature.readySound.get()) Alerts.ding(1.4f);
         if (feature.readyChat.get()) Chat.say("§a" + name + " §7is ready");

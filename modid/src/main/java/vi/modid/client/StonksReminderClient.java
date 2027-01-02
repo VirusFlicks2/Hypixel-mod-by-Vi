@@ -227,8 +227,15 @@ public final class StonksReminderClient {
         if (mc.player == null) { urgentLeft = 0; return; }
         if (urgentLeft-- % FLASH_TICKS != 0) return;
         boolean odd = urgentLeft / FLASH_TICKS % 2 == 0;
-        if (feature.screen.get()) Alerts.show(urgentText, odd ? 0xFFFFFF55 : RED, false);
-        if (feature.sound.get()) Alerts.ding(odd ? 1.6f : 0.8f);
+        int color = odd ? 0xFFFFFF55 : RED;
+        float pitch = odd ? 1.6f : 0.8f;
+        if (previewing) { // the "Show" button works anywhere
+            if (feature.screen.get()) Alerts.preview(urgentText, color, false);
+            if (feature.sound.get()) Alerts.previewDing(pitch);
+            return;
+        }
+        if (feature.screen.get()) Alerts.show(urgentText, color, false);
+        if (feature.sound.get()) Alerts.ding(pitch);
     }
 
     private static Component warp() {

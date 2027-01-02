@@ -32,6 +32,9 @@ public final class SkyBlockLocation {
     private static final long SWITCH_MS = 5000; // how long a server switch may take to say where you are
     private static boolean onSkyBlock;
     private static long skyBlockSeenAt;
+    private static final long LOAD_MS = 3000; // after the first sign of SkyBlock, until the loading screen is surely gone
+    private static Object skyBlockWorld;
+    private static long skyBlockWorldAt;
 
     private SkyBlockLocation() {}
 
@@ -55,6 +58,10 @@ public final class SkyBlockLocation {
         if (Boolean.TRUE.equals(told) || title.contains("SKYBLOCK") || (mc.level == islandWorld && !island.isEmpty())) {
             onSkyBlock = true;
             skyBlockSeenAt = now;
+            if (mc.level != skyBlockWorld) {
+                skyBlockWorld = mc.level;
+                skyBlockWorldAt = now;
+            }
         } else if (told != null || !title.isBlank() || now - skyBlockSeenAt > SWITCH_MS) {
             onSkyBlock = false;
         }
@@ -68,6 +75,12 @@ public final class SkyBlockLocation {
 
     /** True while you are on SkyBlock: false in Hypixel's lobbies, its other games and on other servers. */
     public static boolean onSkyBlock() { return onSkyBlock; }
+
+    /** True once you have been in this SkyBlock world for a few seconds. Reminders that can wait, wait for this. */
+    public static boolean loadedIn() {
+        return onSkyBlock && Minecraft.getInstance().level == skyBlockWorld
+                && System.currentTimeMillis() - skyBlockWorldAt >= LOAD_MS;
+    }
 
     private static String readIsland(ClientPacketListener conn) {
         for (PlayerInfo info : conn.getListedOnlinePlayers()) {

@@ -83,7 +83,7 @@ public final class HudManager {
      * now -- the one real runtime gate on top of each widget's own `active` supplier, so a
      * widget tagged e.g. MINING only ever shows in the places it's tagged for, not everywhere
      * its feature happens to be enabled. Where.ANYWHERE always passes. Outside SkyBlock (Hypixel's lobbies
-     * and other games) only alerts show. On SkyBlock, when the tab list gives no location at all, nothing
+     * and other games) only a tried-out alert shows. On SkyBlock, when the tab list gives no location at all, nothing
      * is hidden: a panel in the wrong place beats one that never shows. */
     private static boolean showsHere(HudWidget wd) {
         if (Minecraft.getInstance().hasSingleplayerServer() && !FabricLoader.getInstance().isDevelopmentEnvironment()) return false;

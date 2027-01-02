@@ -26,6 +26,7 @@ import vi.modid.minions.MinionFuel;
 import vi.modid.minions.MinionFuelFeature;
 import vi.modid.minions.MinionStore;
 import vi.modid.minions.MinionStore.Minion;
+import vi.modid.skyblock.SkyBlockLocation;
 import vi.modid.skyblock.Text;
 
 import java.time.Instant;
@@ -315,6 +316,7 @@ public final class MinionClient {
     // ------------------------------------------------------------------ alerts
 
     private static void checkAlerts(Minecraft mc) {
+        if (!SkyBlockLocation.loadedIn()) return; // told once you are on SkyBlock
         long now = System.currentTimeMillis();
         List<Minion> out = new ArrayList<>();
         for (Minion m : MinionStore.all()) {
