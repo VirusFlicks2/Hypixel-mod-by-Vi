@@ -134,6 +134,7 @@ public final class Features {
     public static BloodCampFeature BLOOD_CAMP;
     public static LividFinderFeature LIVID_FINDER;
     public static vi.modid.dungeons.DoorHighlightFeature DOOR_HIGHLIGHT;
+    public static vi.modid.dungeons.StarredMobsFeature STARRED_MOBS;
     public static DeathSaveFeature DEATH_SAVE;
     public static DeathTrackerFeature DEATH_TRACKER;
     public static PartyFinderFeature PARTY_FINDER;
@@ -275,6 +276,7 @@ public final class Features {
         PUZZLE_SOLVERS = FeatureRegistry.register(new PuzzleSolversFeature(vi.modid.client.puzzles.PuzzleSolversClient::reset));
         DUNGEON_ALERTS = FeatureRegistry.register(new DungeonAlertsFeature());
         BLOOD_CAMP = FeatureRegistry.register(new BloodCampFeature());
+        STARRED_MOBS = FeatureRegistry.register(new vi.modid.dungeons.StarredMobsFeature());
         DOOR_HIGHLIGHT = FeatureRegistry.register(new vi.modid.dungeons.DoorHighlightFeature());
         LIVID_FINDER = FeatureRegistry.register(new LividFinderFeature());
         DEATH_TRACKER = FeatureRegistry.register(new DeathTrackerFeature());

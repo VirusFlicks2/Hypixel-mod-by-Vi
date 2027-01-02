@@ -686,6 +686,13 @@ Both off until you turn them on. They only draw, and their marks hide behind blo
 - Names, times, distances and head skins are from Odin (BSD 3-Clause, `assets/modbyvi/dungeons/ODIN_LICENSE.txt`).
 - Debug: `[dungeon] livid` and `[dungeon] blood` lines with the Dungeon Debug Log on.
 
+**Starred Mob Highlight (Run)**
+
+On from the start. Mobs with a ✯ in their nametag (the ones a room needs dead to be cleared) glow yellow around the model, and
+minibosses glow pink. Both colors can be changed. They glow only while in view, and invisible mobs are never shown.
+- Off in the boss room. Mobs in the Blood room have no star, so they don't glow.
+- Debug: `[dungeon] mob tag` lines with the Dungeon Debug Log on say which nametags were read and which mob each belongs to.
+
 **Door Highlight (beta, Run)**
 
 Off until you turn it on. Boxes every locked Wither door and the Blood door, hidden behind blocks: red while your party has no

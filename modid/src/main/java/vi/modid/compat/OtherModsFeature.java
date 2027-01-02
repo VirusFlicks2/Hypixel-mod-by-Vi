@@ -48,12 +48,14 @@ public class OtherModsFeature extends Feature {
                     "Mining: turn off the Crystal Hollows Map, Wishing Compass Solver, Treasure Chest Highlighter, Powder Mining Tracker and Metal Detector Helper (we have them)",
                     "Helpers: turn off Copy Underbid Price if Auction Listing Price is on (both fill your clipboard)",
                     "Dungeons, Puzzle Solvers: if ours is on, turn off the ones we have. Keep Trivia and Teleport Maze on, ours has no answers for those",
+                    "Dungeons: turn off Starred Mob Glow and Starred Mob Bounding Boxes if Starred Mob Highlight is on",
                     "Dungeons: turn off Blood Camp Helper and the Livid glow and box if ours are on. Its Livid Color Text writes in party chat",
                     "Slayer, Dungeons, Fishing: hide panels that duplicate ours"}),
             new Advice("odin", "Odin", "config/odin/", new String[]{
                     "Chat Commands / party auto-replies: OFF (auto party chat is against your rules)",
                     "Puzzle Solvers: if ours is on, turn off the ones we have. Keep Quiz and TP Maze on, ours has no answers for those",
                     "Livid Solver, Blood Camp: turn them off if ours are on",
+                    "Highlight: turn off Highlight Starred Mobs if ours is on",
                     "Splits, Party Finder, Leap overlays: keep one set (ours or Odin's)"}),
             new Advice("skyocean", "SkyOcean", "config/skyocean/", new String[]{
                     "Chat cleanup: turn off hiding [Sacks] and RARE DROP lines",
@@ -65,7 +67,8 @@ public class OtherModsFeature extends Feature {
                     "Stacking repeated lines is fine (we read lines before it), but turn off any filter that hides [Sacks] or drop lines"}),
             new Advice("devonian", "Devonian", "config/devonian/", new String[]{
                     "Chat filters: keep [Sacks], RARE DROP, slayer and fishing catch lines visible",
-                    "Livid Solver: turn it off if our Livid Finder is on"}),
+                    "Livid Solver: turn it off if our Livid Finder is on",
+                    "Box Star Mob: turn it off if Starred Mob Highlight is on"}),
             new Advice("feesh", "Feesh", "config/feesh/", new String[]{
                     "Compact catch messages: OFF (our fishing tracker reads the catch lines)"}),
             new Advice("iq", "IQ Addons", "config/", new String[]{
