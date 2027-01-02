@@ -30,8 +30,8 @@ Where to look. Paths are under `src/main/java/vi/modid/`. Open the files named f
 | `slayer/`, `combat/` | slayer timer, loot, highlights, Sven T5, boss helper, mini-bosses, RNG meter; deployables, cooldowns, quiver |
 | `fishing/`, `foraging/`, `hunting/`, `chocolate/` | those skills, shards and the planner |
 | `farming/`, `greenhouse/`, `minions/` | pests, visitors, contests, crop milestones and composter (`client/GardenClient` reads the game, `Crop`, `CropMilestones`, `JacobContests` and `Composter` are plain Java); greenhouse planner; minion fuel and profit |
-| `items/`, `itemsearch/`, `bazaar/` | price breakdown and tooltips; item search, shopping list; price alerts, alerts for your own orders (`BazaarOrders`) |
 | `pets/`, `misc/`, `party/`, `rift/`, `cakes/`, `calendar/`, `stonks/` | pet display and wheel; buffs, rare drops and the compact tab list (`TabSections` is plain Java, `client/CompactTabClient` draws it); party glow; rift and Split or Steal; Stonks Auction reminder |
+| `items/`, `itemsearch/`, `bazaar/` | price breakdown and tooltips, enchant colors; rarity background (`ItemRarity` is plain Java, `client/ItemRarityClient` draws); item search, shopping list; price alerts, alerts for your own orders (`BazaarOrders`) |
 | `whatsnew/`, `compat/` | patch notes screen; other mod checks |
 
 ## Where to add notes after a change

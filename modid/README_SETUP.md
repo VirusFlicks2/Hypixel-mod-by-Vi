@@ -112,6 +112,13 @@ Hypixel sends at most 80 lines and picks them with `/widget`. A section that had
 /widget": turn off a section you don't need there, or the empty lines between sections. Skyblocker's own tab list, if you
 switch to it, is shown instead of this one. Debug tag `[compact tab]`.
 
+## Item Rarity Background (Items & Pets)
+
+On by default. Colors the slot behind each item by its rarity in the inventory, in menus and on the hotbar. The rarity comes
+from the item's rarity line, or from the color of the name for pets in the Pets menu. Menu buttons and items without a rarity stay plain.
+Skyblocker and Devonian have the same feature, so only keep one on. "Log Items Without A Rarity" (Dev tab) writes
+`[item rarity]` lines.
+
 ## What's new in this version
 
 - **Mod Settings tab** (top of the sidebar, opens by default): "Edit HUD" opens a screen where you drag overlays

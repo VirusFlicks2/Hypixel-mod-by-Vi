@@ -16,6 +16,7 @@
     "FriendsKeyMixin",
     "HideParticlesMixin",
     "HollowsPacketMixin",
+    "HotbarRarityMixin",
     "InventoryEffectsMixin",
     "MinecraftGlowMixin",
     "PetWheelHideChestMixin",
@@ -23,6 +24,7 @@
     "PlayerTabOverlayAccessor",
     "ServerParticleMixin",
     "ServerPingMixin",
+    "SlotRarityMixin",
     "TeleportMixin",
     "TitleMixin"
   ],
