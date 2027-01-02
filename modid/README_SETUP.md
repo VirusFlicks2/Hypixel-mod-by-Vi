@@ -103,6 +103,15 @@ On by default. Leaves out the potion effect boxes the game draws to the right of
 changed: the effects stay, and the small icons in the top right of the screen are not touched. Devonian has the same
 switch (Hide Inventory Effects), so only one of the two is needed.
 
+## Compact Tab List (Misc)
+
+On by default, only in SkyBlock. Packs the tab list into short columns: one list of players, then each section, then the
+effects, cookie and upgrades from under the list. Blank lines, an empty second player column and Hypixel's adverts are left
+out. Only the drawing changes, so features that read the tab list still work. It shrinks by itself if it doesn't fit.
+Hypixel sends at most 80 lines and picks them with `/widget`. A section that had no room left says "No room left, see
+/widget": turn off a section you don't need there, or the empty lines between sections. Skyblocker's own tab list, if you
+switch to it, is shown instead of this one. Debug tag `[compact tab]`.
+
 ## What's new in this version
 
 - **Mod Settings tab** (top of the sidebar, opens by default): "Edit HUD" opens a screen where you drag overlays

@@ -176,6 +176,7 @@ public final class Features {
     public static vi.modid.misc.BuffTimersFeature BUFF_TIMERS;
     public static vi.modid.misc.HideParticlesFeature HIDE_PARTICLES;
     public static vi.modid.misc.HideEffectsFeature HIDE_EFFECTS;
+    public static vi.modid.misc.CompactTabFeature COMPACT_TAB;
     public static vi.modid.mining.ForgeTimersFeature FORGE_TIMERS;
 
     private Features() {}
@@ -185,6 +186,7 @@ public final class Features {
         MISC_SETTINGS = FeatureRegistry.register(new MiscSettingsFeature());
         HIDE_PARTICLES = FeatureRegistry.register(new vi.modid.misc.HideParticlesFeature());
         HIDE_EFFECTS = FeatureRegistry.register(new vi.modid.misc.HideEffectsFeature());
+        COMPACT_TAB = FeatureRegistry.register(new vi.modid.misc.CompactTabFeature());
         ALERTS = FeatureRegistry.register(new AlertsFeature());
         OTHER_MODS = FeatureRegistry.register(new vi.modid.compat.OtherModsFeature());
         OTHER_MODS.settingsOnly();
